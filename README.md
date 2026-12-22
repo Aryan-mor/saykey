@@ -26,7 +26,16 @@
 
 ---
 
-> **Status: early development.** Saykey is not usable yet. The design is in [PLAN.md](PLAN.md); the list below describes the target for the first Windows release.
+## Install
+
+**[Download Saykey for Windows](https://github.com/Aryan-mor/saykey/releases/latest/download/Saykey-windows-x64-setup.exe)** (Windows 10 and 11, 64-bit)
+
+1. Run the installer. It installs for your user only, without administrator rights.
+2. The installer is not signed yet, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**. Each [release](https://github.com/Aryan-mor/saykey/releases) has checksums and a build attestation you can check.
+3. Pick your languages. Saykey downloads their speech models once.
+4. Hold `Ctrl+Win` in any app, speak, and let go.
+
+> **Status: early preview.** Expect rough edges. Accuracy with real Persian and German speech has not been measured yet, and insertion has not been tested in every app. [Tell us](https://github.com/Aryan-mor/saykey/issues) what works and what does not. There is no Linux or macOS version yet: the hotkey and text insertion are only written for Windows.
 
 ## What it does
 
@@ -68,6 +77,8 @@ cargo clippy --workspace -- -D warnings
 cargo test --workspace
 ```
 
+To release, set the version in the root `Cargo.toml`, commit, and push a tag with the same version (`git tag v0.2.0 && git push origin v0.2.0`). The [release workflow](.github/workflows/release.yml) builds the installer, installs and starts it on a clean Windows machine, and publishes it only if that works. Run the workflow by hand to try a build without publishing.
+
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by commitlint.
 
 ## Roadmap
@@ -82,4 +93,4 @@ See [PLAN.md](PLAN.md) for the full plan.
 
 ## License
 
-Saykey is licensed under the GNU General Public License v3.0 or later. Third-party notices will be generated into `THIRD_PARTY_NOTICES.md`.
+Saykey is licensed under the GNU General Public License v3.0 or later. The installer includes the notices of the third-party software it uses (`pnpm notices` generates them).
