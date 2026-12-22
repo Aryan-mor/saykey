@@ -14,6 +14,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Aryan-mor/saykey/actions/workflows/ci.yml"><img src="https://github.com/Aryan-mor/saykey/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/Aryan-mor/saykey/releases/latest"><img src="https://img.shields.io/github/v/release/Aryan-mor/saykey" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Aryan-mor/saykey" alt="Licence: GPL-3.0"></a>
+</p>
+
+<p align="center">
   <a href="https://aryanmoradi.com/work/saykey">
     <img src="https://aryanmoradi.com/video/saykey.gif?v=3" alt="A cartoon on a desk: a smiling coral key says a sentence, the word um floats away, and the sentence is typed into an app" width="90%">
   </a>
@@ -110,6 +116,10 @@ cargo test --workspace
 To release, set the version in the root `Cargo.toml`, commit, and push a tag with the same version (`git tag v0.2.0 && git push origin v0.2.0`). The [release workflow](.github/workflows/release.yml) builds the installers on Windows, macOS and Linux, installs and starts Saykey on each, and publishes only if all three work. Run the workflow by hand to try a build without publishing.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by commitlint.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Roadmap
 
