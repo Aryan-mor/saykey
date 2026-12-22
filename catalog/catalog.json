@@ -1,0 +1,1350 @@
+{
+  "schema": 1,
+  "catalogVersion": "2026.12.1",
+  "source": {
+    "repo": "TelegramMessenger/TinyASR",
+    "revision": "444b8ff30da9237f4b0e9532bf483d158dde40cb",
+    "pathPrefix": "models"
+  },
+  "artifacts": [
+    {
+      "id": "vad/silero",
+      "kind": "vad",
+      "file": "silero_vad.onnx.gz",
+      "langs": [],
+      "gz": {
+        "bytes": 1936861,
+        "sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13"
+      },
+      "raw": {
+        "bytes": 2204103,
+        "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+      },
+      "ramMiB": 2.1,
+      "wer": {},
+      "dedicated": false,
+      "required": true,
+      "license": "MIT"
+    },
+    {
+      "id": "lid/tinylid",
+      "kind": "lid",
+      "file": "tinylid.bin.gz",
+      "langs": [],
+      "gz": {
+        "bytes": 3877996,
+        "sha256": "40237963d6012b31ac8a62a3efe887f0a1a1a07ed6dd99bf0b3e48b739029876"
+      },
+      "raw": {
+        "bytes": 4443098,
+        "sha256": "fd4535843d26625a3267b5ca269e145007c62188da718672930bb409653e64bc"
+      },
+      "ramMiB": 4.2,
+      "wer": {},
+      "dedicated": false,
+      "required": true,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "para/tinypar",
+      "kind": "para",
+      "file": "tinypar.tpar.gz",
+      "langs": [],
+      "gz": {
+        "bytes": 714826,
+        "sha256": "cc84c450dd4e4fd84932e09f1e4154cced22ce2026a2e949d26ceeca072a4d50"
+      },
+      "raw": {
+        "bytes": 809036,
+        "sha256": "0a1d94dd4580a67ba3a38946ff66681e2640bf02e411604410a12b6103896ac9"
+      },
+      "ramMiB": 0.8,
+      "wer": {},
+      "dedicated": false,
+      "required": true,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/am",
+      "kind": "asr",
+      "file": "am.tzf.gz",
+      "langs": [
+        "am"
+      ],
+      "gz": {
+        "bytes": 36730123,
+        "sha256": "51a75b6df8bdc1b1d220015c5a9849499dfe63b8e1c59b7e9d4fa5777f6bb827"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "am": 17.8
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/ar",
+      "kind": "asr",
+      "file": "ar.tzf.gz",
+      "langs": [
+        "ar"
+      ],
+      "gz": {
+        "bytes": 31288180,
+        "sha256": "ab77dcb6a17fd2b4b0d0ecf1534f6b1147ab28dbabcd6e5a4c4340bdd5eeb4e3"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "ar": 5.0
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/be",
+      "kind": "asr",
+      "file": "be.tzf.gz",
+      "langs": [
+        "be"
+      ],
+      "gz": {
+        "bytes": 36771925,
+        "sha256": "550c75a2e67f7d9a8f9a294a30d174ea3d4e6823035ce7905581f034c406f744"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "be": 10.6
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/bg-sr-hr-bs-sl-mk",
+      "kind": "asr",
+      "file": "bg-sr-hr-bs-sl-mk.tzf.gz",
+      "langs": [
+        "bg",
+        "sr",
+        "hr",
+        "bs",
+        "sl",
+        "mk"
+      ],
+      "gz": {
+        "bytes": 36792910,
+        "sha256": "5a0818f88129b4ca15a6e5684901329a056661d9b8b8025d69ac8bb242d9d189"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "sr": 6.4,
+        "bg": 9.2,
+        "hr": 8.7,
+        "sl": 10.3,
+        "bs": 8.2,
+        "mk": 6.0
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/bn",
+      "kind": "asr",
+      "file": "bn.tzf.gz",
+      "langs": [
+        "bn"
+      ],
+      "gz": {
+        "bytes": 35834382,
+        "sha256": "acf676cdf33b97072f83224a5af7af105f1a4d86d7e448b6a4afc5d387cba791"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "bn": 14.4
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/el",
+      "kind": "asr",
+      "file": "el.tzf.gz",
+      "langs": [
+        "el"
+      ],
+      "gz": {
+        "bytes": 35845004,
+        "sha256": "d3f8672c1908d2bcc34c92ee33b32ea89deea0c0e94559b923d5b4a7f3cc2361"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "el": 10.6
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/en-es-it-pt",
+      "kind": "asr",
+      "file": "en-es-it-pt.tzf.gz",
+      "langs": [
+        "en",
+        "es",
+        "it",
+        "pt"
+      ],
+      "gz": {
+        "bytes": 32201841,
+        "sha256": "7f2dcfcf16abd076769291aff538afa48ae08697c1ec69b90c7b9896f28b2e20"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "es": 5.7,
+        "pt": 6.5,
+        "it": 4.9
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/en-fa",
+      "kind": "asr",
+      "file": "en-fa.tzf.gz",
+      "langs": [
+        "en",
+        "fa"
+      ],
+      "gz": {
+        "bytes": 30111631,
+        "sha256": "026ec5da9f9eede7619f2c18e1fe2766a389dd6368f998572d2edc7cb9e36411"
+      },
+      "raw": {
+        "bytes": 34619127,
+        "sha256": "35464d05b0f542c898a1194fb7d5abcb99f2743760abcf4dc48934e08a0583c8"
+      },
+      "ramMiB": 46,
+      "wer": {},
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/en-km",
+      "kind": "asr",
+      "file": "en-km.tzf.gz",
+      "langs": [
+        "en",
+        "km"
+      ],
+      "gz": {
+        "bytes": 30127841,
+        "sha256": "3c967ecf85208ef859f8610084df306b844f01a82f072aeda1413f960774d590"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "km": 8.6
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/en-ru-uk",
+      "kind": "asr",
+      "file": "en-ru-uk.tzf.gz",
+      "langs": [
+        "en",
+        "ru",
+        "uk"
+      ],
+      "gz": {
+        "bytes": 33400935,
+        "sha256": "5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "en": 7.8,
+        "ru": 5.1,
+        "uk": 6.5
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/fa",
+      "kind": "asr",
+      "file": "fa.tzf.gz",
+      "langs": [
+        "fa"
+      ],
+      "gz": {
+        "bytes": 35815690,
+        "sha256": "88dce8f9af55e337f325834222808017fe5764a35e5a8ac52375b4779808e71f"
+      },
+      "raw": {
+        "bytes": 40114515,
+        "sha256": "a80a02ad9ebf8d07b44ab748f7117a76406dab060b4db24d919095e4aab18d8e"
+      },
+      "ramMiB": 46,
+      "wer": {
+        "fa": 5.5
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/fr-de",
+      "kind": "asr",
+      "file": "fr-de.tzf.gz",
+      "langs": [
+        "fr",
+        "de"
+      ],
+      "gz": {
+        "bytes": 32274593,
+        "sha256": "bad824503ae2250abab9004e36e863746e540209e01200a2294314e185a6b226"
+      },
+      "raw": {
+        "bytes": 37013290,
+        "sha256": "18d414e8063fc51930fde88790432d1072043f8a23962c494371471d3cdbb4dc"
+      },
+      "ramMiB": 46,
+      "wer": {
+        "fr": 8.8,
+        "de": 7.7
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/gu-bn-pa-si-or-as",
+      "kind": "asr",
+      "file": "gu-bn-pa-si-or-as.tzf.gz",
+      "langs": [
+        "gu",
+        "bn",
+        "pa",
+        "si",
+        "or",
+        "as"
+      ],
+      "gz": {
+        "bytes": 38290793,
+        "sha256": "5199fb8981ed019731d7baa1b078043607814b9c10ee76f0ef741a4583d9c83d"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "pa": 16.6,
+        "gu": 17.6,
+        "or": 19.7,
+        "as": 19.5
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/he",
+      "kind": "asr",
+      "file": "he.tzf.gz",
+      "langs": [
+        "he"
+      ],
+      "gz": {
+        "bytes": 37799563,
+        "sha256": "dcda824d137c690816796803af6dfccaab82beb3a1d9387e446803b12aa2d365"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "he": 20.3
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/hi-mr-ur",
+      "kind": "asr",
+      "file": "hi-mr-ur.tzf.gz",
+      "langs": [
+        "hi",
+        "mr",
+        "ur"
+      ],
+      "gz": {
+        "bytes": 31845582,
+        "sha256": "e3e961db0dfb0fc7508b70015280a1e7aae97d5a458840ca08b7d475e59a94ed"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "hi": 10.4,
+        "ur": 13.1,
+        "mr": 18.2
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/hu-fi-et",
+      "kind": "asr",
+      "file": "hu-fi-et.tzf.gz",
+      "langs": [
+        "hu",
+        "fi",
+        "et"
+      ],
+      "gz": {
+        "bytes": 37774766,
+        "sha256": "1a9748a89206e1dd0d34111d36e9c26e6ce81118da9258287601adcaaebca353"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "hu": 13.6,
+        "fi": 9.1,
+        "et": 9.7
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/id-ms",
+      "kind": "asr",
+      "file": "id-ms.tzf.gz",
+      "langs": [
+        "id",
+        "ms"
+      ],
+      "gz": {
+        "bytes": 31307736,
+        "sha256": "5f4dc3a9a59b4ffbac3dfcef3cbd487c1859cb3967f38c1400e7a85230ae7eac"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "id": 5.9,
+        "ms": 8.5
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/ja",
+      "kind": "asr",
+      "file": "ja.tzf.gz",
+      "langs": [
+        "ja"
+      ],
+      "gz": {
+        "bytes": 38764152,
+        "sha256": "a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "ja": 7.7
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/ka-hy",
+      "kind": "asr",
+      "file": "ka-hy.tzf.gz",
+      "langs": [
+        "ka",
+        "hy"
+      ],
+      "gz": {
+        "bytes": 36813389,
+        "sha256": "28977ea8f4dae34968e1bc8f717dc8c34773fdbad97e5991c4fa369e22e5d73b"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "hy": 13.5,
+        "ka": 13.2
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/kk-ky",
+      "kind": "asr",
+      "file": "kk-ky.tzf.gz",
+      "langs": [
+        "kk",
+        "ky"
+      ],
+      "gz": {
+        "bytes": 37766858,
+        "sha256": "9af0bc3bb49824d7c5e02a9f81118b19d5d8984af75479a8ab18e8e0ccc7bd12"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "kk": 7.9,
+        "ky": 10.4
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/ko",
+      "kind": "asr",
+      "file": "ko.tzf.gz",
+      "langs": [
+        "ko"
+      ],
+      "gz": {
+        "bytes": 37771646,
+        "sha256": "90628502ceb88b0d06f7d47a0d01f2a2c5be7ff5df940050c8a58837396a24f0"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "ko": 5.5
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/ku",
+      "kind": "asr",
+      "file": "ku.tzf.gz",
+      "langs": [
+        "ku"
+      ],
+      "gz": {
+        "bytes": 36787158,
+        "sha256": "142e1985f19571e75761fecd7d40d27d67f6c21090e4245cdebbb28205b08ae8"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "ku": 34.8
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/lt-lv",
+      "kind": "asr",
+      "file": "lt-lv.tzf.gz",
+      "langs": [
+        "lt",
+        "lv"
+      ],
+      "gz": {
+        "bytes": 36807639,
+        "sha256": "908d833e27a77289c20ff114b9567e45836d33eb7b79af037df649906b7d6991"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "lt": 12.1,
+        "lv": 6.8
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/mn",
+      "kind": "asr",
+      "file": "mn.tzf.gz",
+      "langs": [
+        "mn"
+      ],
+      "gz": {
+        "bytes": 36715471,
+        "sha256": "4ad0c074a4996f2e7de27a96504b5967fb53dc218b1c701c7c7b34d87f50f295"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "mn": 11.9
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/my",
+      "kind": "asr",
+      "file": "my.tzf.gz",
+      "langs": [
+        "my"
+      ],
+      "gz": {
+        "bytes": 35838550,
+        "sha256": "d0deec7b8c745e5f66424c3b98e745d300b0c5f881372a040216dfcbdffda7ce"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "my": 6.8
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/nl-sv-no-da-is-af",
+      "kind": "asr",
+      "file": "nl-sv-no-da-is-af.tzf.gz",
+      "langs": [
+        "nl",
+        "sv",
+        "no",
+        "da",
+        "is",
+        "af"
+      ],
+      "gz": {
+        "bytes": 38278216,
+        "sha256": "f3953e13b986071c11fc333ae6d9ca973fc0a67e9364fb5203e4ac7082e8d234"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "nl": 11.3,
+        "af": 18.8,
+        "sv": 14.5,
+        "da": 16.8,
+        "no": 9.5,
+        "is": 10.8
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/pl-cs-sk",
+      "kind": "asr",
+      "file": "pl-cs-sk.tzf.gz",
+      "langs": [
+        "pl",
+        "cs",
+        "sk"
+      ],
+      "gz": {
+        "bytes": 31813763,
+        "sha256": "66ecf9a7b787e9dc77e8b1eb56357e38f309101ea8c531825b34961f8da891fd"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "pl": 7.0,
+        "cs": 7.5,
+        "sk": 5.6
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/ro-sq",
+      "kind": "asr",
+      "file": "ro-sq.tzf.gz",
+      "langs": [
+        "ro",
+        "sq"
+      ],
+      "gz": {
+        "bytes": 36809390,
+        "sha256": "3ded1e7a2330cf38ebabbf1521d90f91ab6f3c32fbf01be009910fc190546d91"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "ro": 10.9
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/ta-te-kn-ml",
+      "kind": "asr",
+      "file": "ta-te-kn-ml.tzf.gz",
+      "langs": [
+        "ta",
+        "te",
+        "kn",
+        "ml"
+      ],
+      "gz": {
+        "bytes": 38749394,
+        "sha256": "650a602c38c3472f0edc7aed79419fa059dc1b8887dc2e49e2333503add04853"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "te": 21.2,
+        "ta": 25.0,
+        "kn": 19.0,
+        "ml": 18.7
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/tg",
+      "kind": "asr",
+      "file": "tg.tzf.gz",
+      "langs": [
+        "tg"
+      ],
+      "gz": {
+        "bytes": 36742394,
+        "sha256": "362f72d70df36b7c7dfeb78b440165d2c3035468dcb39eed0997aa371ebe2f69"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "tg": 11.8
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/th-lo",
+      "kind": "asr",
+      "file": "th-lo.tzf.gz",
+      "langs": [
+        "th",
+        "lo"
+      ],
+      "gz": {
+        "bytes": 36804870,
+        "sha256": "0293cfe94a3a344c308365e348570427d6436f7bcc737da961d69eedc4c2b7d8"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "th": 8.7,
+        "lo": 15.0
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/tk",
+      "kind": "asr",
+      "file": "tk.tzf.gz",
+      "langs": [
+        "tk"
+      ],
+      "gz": {
+        "bytes": 36778359,
+        "sha256": "17c8a03f92f6a80f3d20536fea81b685b8fe801f7b2226c767cf0f27fb27c967"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {},
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/tr-az",
+      "kind": "asr",
+      "file": "tr-az.tzf.gz",
+      "langs": [
+        "tr",
+        "az"
+      ],
+      "gz": {
+        "bytes": 31313496,
+        "sha256": "8c24de3262e4615cb0734a32be7ebf9e48eaddf60d9a9bfd4f95d16bb0691a78"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "tr": 7.5,
+        "az": 10.6
+      },
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/tt-ba",
+      "kind": "asr",
+      "file": "tt-ba.tzf.gz",
+      "langs": [
+        "tt",
+        "ba"
+      ],
+      "gz": {
+        "bytes": 37754681,
+        "sha256": "3417ec872ce7cd9fff0935534a01d788d05b66d5c3e1b6c84f2b46d020442052"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {},
+      "dedicated": false,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/uz",
+      "kind": "asr",
+      "file": "uz.tzf.gz",
+      "langs": [
+        "uz"
+      ],
+      "gz": {
+        "bytes": 34192838,
+        "sha256": "28593eb4d94907077162a508c3953913e25ee1ae7e1c49888812e86e4a955546"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "uz": 10.1
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/vi",
+      "kind": "asr",
+      "file": "vi.tzf.gz",
+      "langs": [
+        "vi"
+      ],
+      "gz": {
+        "bytes": 36794068,
+        "sha256": "57435cb0ccc03aabd571b15fe550dcb5474f7abc75d4e7f541aaa7d5cf6d25fe"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "vi": 6.8
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/yue",
+      "kind": "asr",
+      "file": "yue.tzf.gz",
+      "langs": [
+        "yue"
+      ],
+      "gz": {
+        "bytes": 39728127,
+        "sha256": "8e7cce5aed5c546930259bb7f0eb5073b72194c2a403775b5b30e00c32fec29e"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "yue": 11.1
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "id": "asr/zh",
+      "kind": "asr",
+      "file": "zh.tzf.gz",
+      "langs": [
+        "zh"
+      ],
+      "gz": {
+        "bytes": 37248428,
+        "sha256": "533cd1ccf30fc6f4e0308dfa81f80f0323bacc51a927c1850a24e7a8e176bb59"
+      },
+      "raw": null,
+      "ramMiB": 46,
+      "wer": {
+        "zh": 10.0
+      },
+      "dedicated": true,
+      "required": false,
+      "license": "GPL-3.0-or-later"
+    }
+  ],
+  "languages": [
+    {
+      "code": "af",
+      "name": "Afrikaans",
+      "nativeName": "Afrikaans",
+      "rtl": false
+    },
+    {
+      "code": "sq",
+      "name": "Albanian",
+      "nativeName": "Shqip",
+      "rtl": false
+    },
+    {
+      "code": "am",
+      "name": "Amharic",
+      "nativeName": "አማርኛ",
+      "rtl": false
+    },
+    {
+      "code": "ar",
+      "name": "Arabic",
+      "nativeName": "العربية",
+      "rtl": true
+    },
+    {
+      "code": "hy",
+      "name": "Armenian",
+      "nativeName": "Հայերեն",
+      "rtl": false
+    },
+    {
+      "code": "as",
+      "name": "Assamese",
+      "nativeName": "অসমীয়া",
+      "rtl": false
+    },
+    {
+      "code": "az",
+      "name": "Azerbaijani",
+      "nativeName": "Azərbaycan",
+      "rtl": false
+    },
+    {
+      "code": "ba",
+      "name": "Bashkir",
+      "nativeName": "Башҡорт",
+      "rtl": false
+    },
+    {
+      "code": "be",
+      "name": "Belarusian",
+      "nativeName": "Беларуская",
+      "rtl": false
+    },
+    {
+      "code": "bn",
+      "name": "Bengali",
+      "nativeName": "বাংলা",
+      "rtl": false
+    },
+    {
+      "code": "bs",
+      "name": "Bosnian",
+      "nativeName": "Bosanski",
+      "rtl": false
+    },
+    {
+      "code": "bg",
+      "name": "Bulgarian",
+      "nativeName": "Български",
+      "rtl": false
+    },
+    {
+      "code": "my",
+      "name": "Burmese",
+      "nativeName": "မြန်မာ",
+      "rtl": false
+    },
+    {
+      "code": "yue",
+      "name": "Cantonese",
+      "nativeName": "粵語",
+      "rtl": false
+    },
+    {
+      "code": "zh",
+      "name": "Chinese",
+      "nativeName": "中文",
+      "rtl": false
+    },
+    {
+      "code": "hr",
+      "name": "Croatian",
+      "nativeName": "Hrvatski",
+      "rtl": false
+    },
+    {
+      "code": "cs",
+      "name": "Czech",
+      "nativeName": "Čeština",
+      "rtl": false
+    },
+    {
+      "code": "da",
+      "name": "Danish",
+      "nativeName": "Dansk",
+      "rtl": false
+    },
+    {
+      "code": "nl",
+      "name": "Dutch",
+      "nativeName": "Nederlands",
+      "rtl": false
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "nativeName": "English",
+      "rtl": false
+    },
+    {
+      "code": "et",
+      "name": "Estonian",
+      "nativeName": "Eesti",
+      "rtl": false
+    },
+    {
+      "code": "fi",
+      "name": "Finnish",
+      "nativeName": "Suomi",
+      "rtl": false
+    },
+    {
+      "code": "fr",
+      "name": "French",
+      "nativeName": "Français",
+      "rtl": false
+    },
+    {
+      "code": "ka",
+      "name": "Georgian",
+      "nativeName": "ქართული",
+      "rtl": false
+    },
+    {
+      "code": "de",
+      "name": "German",
+      "nativeName": "Deutsch",
+      "rtl": false
+    },
+    {
+      "code": "el",
+      "name": "Greek",
+      "nativeName": "Ελληνικά",
+      "rtl": false
+    },
+    {
+      "code": "gu",
+      "name": "Gujarati",
+      "nativeName": "ગુજરાતી",
+      "rtl": false
+    },
+    {
+      "code": "he",
+      "name": "Hebrew",
+      "nativeName": "עברית",
+      "rtl": true
+    },
+    {
+      "code": "hi",
+      "name": "Hindi",
+      "nativeName": "हिन्दी",
+      "rtl": false
+    },
+    {
+      "code": "hu",
+      "name": "Hungarian",
+      "nativeName": "Magyar",
+      "rtl": false
+    },
+    {
+      "code": "is",
+      "name": "Icelandic",
+      "nativeName": "Íslenska",
+      "rtl": false
+    },
+    {
+      "code": "id",
+      "name": "Indonesian",
+      "nativeName": "Bahasa Indonesia",
+      "rtl": false
+    },
+    {
+      "code": "it",
+      "name": "Italian",
+      "nativeName": "Italiano",
+      "rtl": false
+    },
+    {
+      "code": "ja",
+      "name": "Japanese",
+      "nativeName": "日本語",
+      "rtl": false
+    },
+    {
+      "code": "kn",
+      "name": "Kannada",
+      "nativeName": "ಕನ್ನಡ",
+      "rtl": false
+    },
+    {
+      "code": "kk",
+      "name": "Kazakh",
+      "nativeName": "Қазақ",
+      "rtl": false
+    },
+    {
+      "code": "km",
+      "name": "Khmer",
+      "nativeName": "ខ្មែរ",
+      "rtl": false
+    },
+    {
+      "code": "ko",
+      "name": "Korean",
+      "nativeName": "한국어",
+      "rtl": false
+    },
+    {
+      "code": "ku",
+      "name": "Kurdish",
+      "nativeName": "Kurdî",
+      "rtl": false
+    },
+    {
+      "code": "ky",
+      "name": "Kyrgyz",
+      "nativeName": "Кыргызча",
+      "rtl": false
+    },
+    {
+      "code": "lo",
+      "name": "Lao",
+      "nativeName": "ລາວ",
+      "rtl": false
+    },
+    {
+      "code": "lv",
+      "name": "Latvian",
+      "nativeName": "Latviešu",
+      "rtl": false
+    },
+    {
+      "code": "lt",
+      "name": "Lithuanian",
+      "nativeName": "Lietuvių",
+      "rtl": false
+    },
+    {
+      "code": "mk",
+      "name": "Macedonian",
+      "nativeName": "Македонски",
+      "rtl": false
+    },
+    {
+      "code": "ms",
+      "name": "Malay",
+      "nativeName": "Bahasa Melayu",
+      "rtl": false
+    },
+    {
+      "code": "ml",
+      "name": "Malayalam",
+      "nativeName": "മലയാളം",
+      "rtl": false
+    },
+    {
+      "code": "mr",
+      "name": "Marathi",
+      "nativeName": "मराठी",
+      "rtl": false
+    },
+    {
+      "code": "mn",
+      "name": "Mongolian",
+      "nativeName": "Монгол",
+      "rtl": false
+    },
+    {
+      "code": "no",
+      "name": "Norwegian",
+      "nativeName": "Norsk",
+      "rtl": false
+    },
+    {
+      "code": "or",
+      "name": "Odia",
+      "nativeName": "ଓଡ଼ିଆ",
+      "rtl": false
+    },
+    {
+      "code": "fa",
+      "name": "Persian",
+      "nativeName": "فارسی",
+      "rtl": true
+    },
+    {
+      "code": "pl",
+      "name": "Polish",
+      "nativeName": "Polski",
+      "rtl": false
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "nativeName": "Português",
+      "rtl": false
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi",
+      "nativeName": "ਪੰਜਾਬੀ",
+      "rtl": false
+    },
+    {
+      "code": "ro",
+      "name": "Romanian",
+      "nativeName": "Română",
+      "rtl": false
+    },
+    {
+      "code": "ru",
+      "name": "Russian",
+      "nativeName": "Русский",
+      "rtl": false
+    },
+    {
+      "code": "sr",
+      "name": "Serbian",
+      "nativeName": "Српски",
+      "rtl": false
+    },
+    {
+      "code": "si",
+      "name": "Sinhala",
+      "nativeName": "සිංහල",
+      "rtl": false
+    },
+    {
+      "code": "sk",
+      "name": "Slovak",
+      "nativeName": "Slovenčina",
+      "rtl": false
+    },
+    {
+      "code": "sl",
+      "name": "Slovenian",
+      "nativeName": "Slovenščina",
+      "rtl": false
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "rtl": false
+    },
+    {
+      "code": "sv",
+      "name": "Swedish",
+      "nativeName": "Svenska",
+      "rtl": false
+    },
+    {
+      "code": "tg",
+      "name": "Tajik",
+      "nativeName": "Тоҷикӣ",
+      "rtl": false
+    },
+    {
+      "code": "ta",
+      "name": "Tamil",
+      "nativeName": "தமிழ்",
+      "rtl": false
+    },
+    {
+      "code": "tt",
+      "name": "Tatar",
+      "nativeName": "Татар",
+      "rtl": false
+    },
+    {
+      "code": "te",
+      "name": "Telugu",
+      "nativeName": "తెలుగు",
+      "rtl": false
+    },
+    {
+      "code": "th",
+      "name": "Thai",
+      "nativeName": "ไทย",
+      "rtl": false
+    },
+    {
+      "code": "tr",
+      "name": "Turkish",
+      "nativeName": "Türkçe",
+      "rtl": false
+    },
+    {
+      "code": "tk",
+      "name": "Turkmen",
+      "nativeName": "Türkmen",
+      "rtl": false
+    },
+    {
+      "code": "uk",
+      "name": "Ukrainian",
+      "nativeName": "Українська",
+      "rtl": false
+    },
+    {
+      "code": "ur",
+      "name": "Urdu",
+      "nativeName": "اردو",
+      "rtl": true
+    },
+    {
+      "code": "uz",
+      "name": "Uzbek",
+      "nativeName": "Oʻzbek",
+      "rtl": false
+    },
+    {
+      "code": "vi",
+      "name": "Vietnamese",
+      "nativeName": "Tiếng Việt",
+      "rtl": false
+    }
+  ],
+  "langAliases": {
+    "fa": [
+      "pes",
+      "prs"
+    ]
+  }
+}

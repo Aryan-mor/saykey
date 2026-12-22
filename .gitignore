@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+
+# Rust
+target
+
+# Build outputs
+dist
+apps/desktop/src-tauri/gen
+*.tsbuildinfo
+coverage
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# Debug
+npm-debug.log*
+pnpm-debug.log*
+
+# Misc
+.DS_Store
+Thumbs.db
+*.pem

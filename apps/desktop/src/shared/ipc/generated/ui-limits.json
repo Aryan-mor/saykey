@@ -1,0 +1,35 @@
+{
+  "holdThresholdMs": {
+    "min": 150.0,
+    "max": 500.0
+  },
+  "eouSilenceMs": {
+    "min": 500.0,
+    "max": 5000.0
+  },
+  "lidConfidence": {
+    "min": 0.5,
+    "max": 0.99
+  },
+  "restoreDelayMs": {
+    "min": 100.0,
+    "max": 1000.0
+  },
+  "threads": {
+    "min": 1.0,
+    "max": 16.0
+  },
+  "beam": {
+    "min": 1.0,
+    "max": 8.0
+  },
+  "maxLanguages": 8,
+  "dictionaryMaxEntries": 2000,
+  "dictionaryFieldMaxChars": 200,
+  "appRulesMax": 200,
+  "voicePhrasesMax": 10,
+  "voicePhraseMaxChars": 60,
+  "historyPageMax": 200,
+  "maxUtteranceSecs": 300,
+  "keepAllMinRamBytes": 17179869184
+}

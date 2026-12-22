@@ -1,0 +1,69 @@
+{
+  "onboardingDone": false,
+  "general": {
+    "startWithWindows": true,
+    "launchHidden": true,
+    "sounds": false,
+    "hudPosition": "bottom",
+    "theme": "system"
+  },
+  "hotkey": {
+    "binding": {
+      "ctrl": true,
+      "win": true,
+      "alt": false,
+      "shift": false,
+      "key": null
+    },
+    "holdThresholdMs": 250,
+    "mode": "holdAndTap",
+    "eouAutoStop": true,
+    "eouSilenceMs": 1500,
+    "paused": false,
+    "mouseChord": false
+  },
+  "microphone": {
+    "deviceId": null,
+    "keepWarm": false
+  },
+  "languages": {
+    "selected": [],
+    "preferQuality": false,
+    "residency": "keepAll",
+    "lidConfidence": 0.8,
+    "pinned": null,
+    "appLanguages": []
+  },
+  "text": {
+    "punctuation": true,
+    "fillers": true,
+    "stutterCollapse": false,
+    "faNormalize": true,
+    "faZwnj": true,
+    "faPunctuation": true,
+    "faDigits": false,
+    "trailingSpace": true
+  },
+  "voiceCommands": {
+    "deleteSentence": [],
+    "cancel": []
+  },
+  "dictionary": [],
+  "insertion": {
+    "method": "auto",
+    "restoreClipboard": true,
+    "restoreDelayMs": 250,
+    "appRules": []
+  },
+  "history": {
+    "retention": "days30"
+  },
+  "privacy": {
+    "updateChecks": true
+  },
+  "advanced": {
+    "threads": 4,
+    "lowCpuOnBattery": true,
+    "beam": 4
+  }
+}

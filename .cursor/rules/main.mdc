@@ -1,0 +1,6 @@
+---
+description: Project rules for this repo
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repo root. Read it before you change code.

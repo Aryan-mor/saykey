@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0388f" />
+      <stop offset="1" stop-color="#6a2fd0" />
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9fd0" />
+      <stop offset="0.45" stop-color="#ff6fb7" />
+      <stop offset="1" stop-color="#a86bff" />
+    </linearGradient>
+    <linearGradient id="dish" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff62ae" />
+      <stop offset="1" stop-color="#9a57f5" />
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.75" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <path
+      id="s"
+      d="M640 338C620 274 570 246 508 246C432 246 384 288 384 344C384 410 440 430 512 450C584 470 644 494 644 560C644 618 594 658 514 658C450 658 400 628 380 566"
+      fill="none"
+      stroke-linecap="round"
+    />
+    <mask id="cane"><use href="#s" stroke="#fff" stroke-width="116" /></mask>
+  </defs>
+  <rect x="40" y="96" width="944" height="900" rx="262" fill="url(#side)" />
+  <rect x="40" y="28" width="944" height="872" rx="256" fill="url(#top)" />
+  <rect x="134" y="104" width="756" height="694" rx="196" fill="url(#dish)" />
+  <path d="M296 58H728C812 58 876 92 916 150C850 112 790 104 728 104H296C234 104 174 112 108 150C148 92 212 58 296 58Z" fill="url(#gloss)" />
+  <g stroke-width="50" stroke-linecap="round">
+    <path d="M196 424V480" stroke="#ffe066" />
+    <path d="M274 372V532" stroke="#6ff0c8" />
+    <path d="M750 372V532" stroke="#6fdcff" />
+    <path d="M828 424V480" stroke="#ffe066" />
+  </g>
+  <use href="#s" stroke="#5a1a9c" stroke-opacity="0.35" stroke-width="116" transform="translate(0 20)" />
+  <g mask="url(#cane)">
+    <rect x="300" y="160" width="424" height="584" fill="#fff" />
+    <path
+      d="M260 330L560 130M260 450L760 117M260 570L760 237M260 690L760 357M260 810L760 477M360 863L760 597"
+      stroke="#ff8cc6"
+      stroke-width="38"
+    />
+  </g>
+</svg>

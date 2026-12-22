@@ -1,0 +1,5 @@
+packages:
+  - apps/*
+minimumReleaseAgeExclude:
+  - "@vitejs/plugin-react@6.4.0"
+  - lucide-react@1.95.0

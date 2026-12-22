@@ -1,0 +1,59 @@
+import { CheckCircle2Icon, MicIcon } from "lucide-react";
+import { useApp } from "@/shared/state/app-store";
+import { Callout } from "@/shared/ui/callout";
+import { PageHeader } from "@/shared/ui/page-header";
+import { SettingRow, SettingsSection } from "@/shared/ui/settings-section";
+import { LevelMeter } from "./level-meter";
+import { MicPicker } from "./mic-picker";
+import { useMicTest } from "./use-mic-test";
+
+const DeviceCheck = ({ deviceId }: { deviceId: string | null }) => {
+  const test = useMicTest(deviceId);
+  if (test.error !== null) {
+    return (
+      <Callout tone="danger" title="This microphone is not working">
+        {test.error}. Check that it is plugged in and that apps may use the microphone in Windows
+        Settings → Privacy & security → Microphone.
+      </Callout>
+    );
+  }
+  return (
+    <div className="flex flex-col gap-2.5">
+      <LevelMeter level={test.level} />
+      <p className="flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
+        {test.heard ? (
+          <>
+            <CheckCircle2Icon className="size-3.5 text-success" /> Sounds good. Saykey can hear you.
+          </>
+        ) : (
+          <>
+            <MicIcon className="size-3.5" /> Say something to test your microphone.
+          </>
+        )}
+      </p>
+    </div>
+  );
+};
+
+/** The live level of the chosen microphone, with a hint. */
+export const MicCheck = () => {
+  const { settings } = useApp();
+  const deviceId = settings.microphone.deviceId;
+  return <DeviceCheck key={deviceId ?? "default"} deviceId={deviceId} />;
+};
+
+/** Input device and a live test. */
+export const MicrophonePage = () => (
+  <>
+    <PageHeader title="Microphone" description="Saykey listens only while you hold the hotkey." />
+    <SettingsSection title="Input">
+      <SettingRow label="Microphone">
+        <MicPicker />
+      </SettingRow>
+      <div className="px-4 py-4">
+        <MicCheck />
+      </div>
+    </SettingsSection>
+    <Callout>A headset or a close microphone gives the best accuracy in noisy rooms.</Callout>
+  </>
+);
