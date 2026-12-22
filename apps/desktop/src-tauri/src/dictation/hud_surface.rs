@@ -87,7 +87,7 @@ impl HudSurface {
 
     fn place(&self, top: bool) -> tauri::Result<()> {
         // The window's own size is wrong until it has been on screen.
-        let size = tauri::LogicalSize::from(HUD_SIZE).to_physical::<i32>(self.window.scale_factor()?);
+        let size = tauri::LogicalSize::<f64>::from(HUD_SIZE).to_physical::<i32>(self.window.scale_factor()?);
         let (x, y) = hud_window::position((size.width, size.height), top, MARGIN_PX);
         self.window.set_position(tauri::PhysicalPosition::new(x, y))
     }
