@@ -18,3 +18,6 @@ apps/desktop/src-tauri/gen
 apps/desktop/src/shared/ipc/generated
 catalog/catalog.json
 PLAN.md
+
+# Whitespace is part of the generated text
+about.hbs

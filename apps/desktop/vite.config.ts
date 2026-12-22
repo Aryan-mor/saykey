@@ -19,6 +19,7 @@ export default defineConfig({
   },
   build: {
     target: "es2022",
+    license: true,
     rolldownOptions: {
       input: { main: `${root}index.html`, hud: `${root}hud.html` },
     },

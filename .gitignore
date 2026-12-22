@@ -9,6 +9,7 @@ dist
 apps/desktop/src-tauri/gen
 *.tsbuildinfo
 coverage
+THIRD_PARTY_NOTICES.md
 
 # Local env files
 .env
