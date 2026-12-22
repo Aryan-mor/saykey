@@ -1,12 +1,10 @@
 //! Windows and monitors.
 
-use x11rb::connection::Connection as _;
 use x11rb::protocol::randr::ConnectionExt as _;
-use x11rb::protocol::xproto::{ChangeWindowAttributesAux, ConnectionExt as _, Window};
+use x11rb::protocol::xproto::{ConnectionExt as _, Window};
 
 use super::{X11, shared};
-use crate::linux::os_err;
-use crate::types::{Foreground, PlatformError, Rect};
+use crate::types::{Foreground, Rect};
 
 fn active_window(x: &X11) -> Option<Window> {
     let window = x.numbers(x.root, x.atoms._NET_ACTIVE_WINDOW)?.first().copied()?;
@@ -48,18 +46,6 @@ pub fn clipboard_owner() -> u32 {
         Some(reply.owner)
     };
     owner().unwrap_or(0)
-}
-
-/// Unmanaged windows are placed exactly, stay out of every list and never get the focus.
-pub fn bypass_manager(window: Window) -> Result<(), PlatformError> {
-    let x = shared()?;
-    let unmanaged = ChangeWindowAttributesAux::new().override_redirect(1);
-    x.conn
-        .change_window_attributes(window, &unmanaged)
-        .map_err(os_err)?
-        .check()
-        .map_err(os_err)?;
-    x.conn.flush().map_err(os_err)
 }
 
 fn centre_of(x: &X11, window: Window) -> Option<(i32, i32)> {

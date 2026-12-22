@@ -24,7 +24,8 @@ jobs:
           # The oldest Ubuntu runner, so the build also runs on older distributions.
           - os: ubuntu-22.04
             name: linux
-          - os: macos-latest
+          # Intel: the Apple silicon runners are often all taken, and a job that waits too long is dropped.
+          - os: macos-15-intel
             name: macos
             args: --target universal-apple-darwin
     runs-on: ${{ matrix.os }}
@@ -43,7 +44,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           ./scripts/linux-deps.sh
-          sudo apt-get install -y --no-install-recommends imagemagick openbox rpm xdotool xvfb
+          sudo apt-get install -y --no-install-recommends imagemagick openbox picom rpm xdotool xvfb
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:

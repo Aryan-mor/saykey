@@ -9,7 +9,8 @@ use crate::events::NAVIGATE;
 pub const MAIN: &str = "main";
 pub const HUD: &str = "hud";
 
-const HUD_SIZE: (f64, f64) = (480.0, 84.0);
+/// Logical px.
+pub const HUD_SIZE: (f64, f64) = (480.0, 84.0);
 
 /// Creates the hidden HUD window, which never takes the focus.
 pub fn create_hud(app: &AppHandle) -> tauri::Result<HudSurface> {
