@@ -82,7 +82,12 @@ pub fn set_private_text(text: &str, retries: u32, delay: Duration) -> Result<(),
     let mut clipboard = open()?;
     retry(retries, delay, || {
         clipboard.set().exclude_from_history().text(text)
-    })
+    })?;
+    if !is_wayland() {
+        // `sequence` asks on another connection; reading back makes the server take the copy first.
+        let _ = clipboard.get_text();
+    }
+    Ok(())
 }
 
 /// Puts a snapshot back.
