@@ -13,6 +13,17 @@
   Windows first · Linux and macOS later · GPL-3.0-or-later
 </p>
 
+<p align="center">
+  <a href="https://aryanmoradi.com/work/saykey">
+    <img src="https://aryanmoradi.com/video/saykey.gif" alt="A candy-land cartoon: a smiling key says a sentence, the word um floats away, and the sentence is typed into an app" width="90%">
+  </a>
+</p>
+
+<p align="center">
+  ▶ <a href="https://aryanmoradi.com/video/saykey.mp4">Watch the 30-second video with sound</a> ·
+  <a href="https://aryanmoradi.com/work/saykey">What Saykey is, on aryanmoradi.com</a>
+</p>
+
 ---
 
 > **Status: early development.** Saykey is not usable yet. The design is in [PLAN.md](PLAN.md); the list below describes the target for the first Windows release.
