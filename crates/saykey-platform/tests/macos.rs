@@ -2,29 +2,23 @@
 //! only runs when asked: `cargo test -p saykey-platform --test macos -- --ignored --test-threads=1`.
 #![cfg(target_os = "macos")]
 
+use std::path::Path;
 use std::process::Command;
 use std::sync::mpsc::channel;
 use std::thread::sleep;
 use std::time::{Duration, Instant};
 
-use objc2_core_graphics::{CGEvent, CGEventTapLocation};
+use objc2_core_graphics::{CGEvent, CGEventFlags, CGEventTapLocation};
 use saykey_platform::hook::InputHook;
 use saykey_platform::types::{HookResponse, KeyEvent, MouseResponse, TypingPermission};
-use saykey_platform::{clipboard, focus, inject, permission, system};
+use saykey_platform::{clipboard, inject, permission, system};
 
 const DELAY: Duration = Duration::from_millis(20);
 const SETTLE: Duration = Duration::from_millis(700);
 
-fn script(source: &str) -> String {
-    let out = Command::new("osascript")
-        .args(["-e", source])
-        .output()
-        .expect("osascript");
-    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
-    String::from_utf8(out.stdout)
-        .expect("utf-8")
-        .trim_end()
-        .to_string()
+fn output(program: &str, args: &[&str]) -> String {
+    let out = Command::new(program).args(args).output().expect(program);
+    String::from_utf8_lossy(&out.stdout).into_owned()
 }
 
 fn pasteboard_text() -> String {
@@ -37,11 +31,35 @@ fn pasteboard_text() -> String {
 
 /// An untagged key press, as if it came from the keyboard.
 fn press(keycode: u16) {
+    press_with(keycode, CGEventFlags::empty());
+}
+
+fn press_with(keycode: u16, modifiers: CGEventFlags) {
     for down in [true, false] {
         let event = CGEvent::new_keyboard_event(None, keycode, down).expect("event");
+        if !modifiers.is_empty() {
+            CGEvent::set_flags(Some(&event), modifiers);
+        }
         CGEvent::post(CGEventTapLocation::HIDEventTap, Some(&event));
         sleep(DELAY);
     }
+}
+
+/// Opens `file` in `TextEdit`. Asks no app by script, because macOS would ask the user to allow that.
+fn open_in_text_edit(file: &Path) {
+    output("open", &["-a", "TextEdit", &file.to_string_lossy()]);
+    let until = Instant::now() + Duration::from_secs(60);
+    // `focus` is only updated by a running main loop, which a test does not have.
+    while !output(
+        "lsappinfo",
+        &["info", "-only", "name", output("lsappinfo", &["front"]).trim()],
+    )
+    .contains("TextEdit")
+    {
+        assert!(Instant::now() < until, "TextEdit never came to the front");
+        sleep(SETTLE);
+    }
+    sleep(SETTLE * 4);
 }
 
 #[test]
@@ -95,20 +113,21 @@ fn the_hook_sees_keys_and_holds_them_back() {
 #[test]
 #[ignore = "types into TextEdit, and needs the Accessibility permission"]
 fn text_reaches_the_focused_app() {
-    script("tell application \"TextEdit\"\nactivate\nmake new document\nend tell");
-    let until = Instant::now() + Duration::from_secs(15);
-    // The front app is only updated by a running main loop, which a test does not have.
-    while script("tell application \"TextEdit\" to get frontmost") != "true" {
-        assert!(Instant::now() < until, "TextEdit never came to the front");
-        sleep(SETTLE);
-    }
-    println!("in front: {:?}", focus::foreground());
+    const S_KEY: u16 = 1;
+    // Its letters tell TextEdit that the file is UTF-8.
+    let before = "سلام";
+    let file = std::env::temp_dir().join("saykey-test.txt");
+    std::fs::write(&file, before).expect("written");
+    open_in_text_edit(&file);
     let typed = "Aa1! ß سلام 😀 the quick brown fox.";
     inject::type_text(typed, 50).expect("typed");
     clipboard::set_private_text(" Pasted, سلام.", 1, DELAY).expect("written");
     inject::release_modifiers(Duration::from_millis(100));
     inject::send_paste().expect("pasted");
     sleep(SETTLE * 2);
-    let text = script("tell application \"TextEdit\" to get text of document 1");
-    assert_eq!(text, format!("{typed} Pasted, سلام."));
+    press_with(S_KEY, CGEventFlags::MaskCommand);
+    sleep(SETTLE * 3);
+    let text = std::fs::read_to_string(&file).expect("read");
+    output("pkill", &["-x", "TextEdit"]);
+    assert_eq!(text, format!("{typed} Pasted, سلام.{before}"));
 }
