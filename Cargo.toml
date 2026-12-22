@@ -10,6 +10,7 @@ rust-version = "1.89"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/Aryan-mor/saykey"
 authors = ["Aryan"]
+publish = false
 
 [workspace.dependencies]
 tinyasr = { path = "vendor/tinyasr" }
