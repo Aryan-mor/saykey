@@ -29,7 +29,7 @@ export const DoneStep = ({
   return (
     <div className="flex flex-col gap-6 animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
       <div className="flex flex-col items-center gap-3 text-center">
-        <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-from to-brand-to text-white shadow-lg">
+        <span className="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-from to-brand-to text-primary-foreground shadow-lg">
           <PartyPopperIcon className="size-7" />
         </span>
         <h1 className="font-display text-[26px] font-semibold tracking-tight">You’re all set</h1>

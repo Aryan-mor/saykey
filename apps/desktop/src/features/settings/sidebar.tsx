@@ -24,18 +24,16 @@ const NavButton = ({ item, active, collapsed, onSelect }: NavButtonProps) => {
       aria-label={collapsed ? item.label : undefined}
       onClick={onSelect}
       className={cn(
-        "group flex h-9 items-center gap-2.5 rounded-lg px-1.5 text-[13.5px] text-foreground/80 transition-colors outline-none hover:bg-accent/60 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] text-foreground/80 transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50",
         active && "bg-accent font-semibold text-accent-foreground hover:bg-accent",
       )}
     >
-      <span
+      <Icon
         className={cn(
-          "grid size-6 shrink-0 place-items-center rounded-lg text-candy-ink transition-transform group-hover:scale-110 group-hover:-rotate-6",
-          item.tone,
+          "size-4.5 shrink-0 text-muted-foreground",
+          active && "text-accent-foreground",
         )}
-      >
-        <Icon className="size-3.5" strokeWidth={2.4} />
-      </span>
+      />
       {collapsed ? null : <span className="truncate">{item.label}</span>}
     </button>
   );
@@ -86,7 +84,7 @@ export const Sidebar = ({
       {NAV.map((group) => (
         <div key={group.title} className="flex flex-col gap-0.5">
           {collapsed ? null : (
-            <p className="px-1.5 pb-1 text-xs font-medium text-muted-foreground">{group.title}</p>
+            <p className="px-2.5 pb-1 text-xs font-medium text-muted-foreground">{group.title}</p>
           )}
           {group.items.map((item) => (
             <NavButton

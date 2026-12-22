@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9493c" />
+      <stop offset="1" stop-color="#a92f25" />
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9385" />
+      <stop offset="1" stop-color="#ff6b5e" />
+    </linearGradient>
+    <linearGradient id="dish" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f45b4e" />
+      <stop offset="1" stop-color="#ff7a6c" />
+    </linearGradient>
+  </defs>
+  <rect x="40" y="96" width="944" height="900" rx="262" fill="url(#side)" />
+  <rect x="40" y="28" width="944" height="872" rx="256" fill="url(#top)" />
+  <path
+    transform="translate(-184 -152) scale(1.36)"
+    d="M640 338C620 274 570 246 508 246C432 246 384 288 384 344C384 410 440 430 512 450C584 470 644 494 644 560C644 618 594 658 514 658C450 658 400 628 380 566"
+    fill="none"
+    stroke="#fff8ef"
+    stroke-linecap="round"
+    stroke-width="118"
+  />
+</svg>

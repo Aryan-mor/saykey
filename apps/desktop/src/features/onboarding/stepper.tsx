@@ -24,7 +24,7 @@ export const Stepper = ({ steps, current }: { steps: readonly string[]; current:
               className={cn(
                 "grid size-5 place-items-center rounded-full border text-[10.5px] font-semibold transition-colors",
                 done && "border-primary bg-primary text-primary-foreground",
-                active && "border-primary text-primary",
+                active && "border-primary text-accent-foreground",
                 !done && !active && "text-muted-foreground",
               )}
             >

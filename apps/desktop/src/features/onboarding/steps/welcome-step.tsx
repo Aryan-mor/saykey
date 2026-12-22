@@ -13,7 +13,7 @@ const Feature = ({
   children: ReactNode;
 }) => (
   <li className="flex gap-3 rounded-xl border bg-card/70 p-3.5 text-start shadow-xs backdrop-blur">
-    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-primary [&_svg]:size-[18px]">
+    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground [&_svg]:size-[18px]">
       {icon}
     </span>
     <div>

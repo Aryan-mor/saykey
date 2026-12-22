@@ -23,7 +23,7 @@ const Pledge = ({
   children: ReactNode;
 }) => (
   <div className="flex gap-3">
-    <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-primary [&_svg]:size-[18px]">
+    <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground [&_svg]:size-[18px]">
       {icon}
     </div>
     <div>

@@ -53,7 +53,9 @@ const ModePicker = () => {
               checked && "border-primary ring-1 ring-primary",
             )}
           >
-            <span className={cn("text-muted-foreground", checked && "text-primary")}>{m.icon}</span>
+            <span className={cn("text-muted-foreground", checked && "text-accent-foreground")}>
+              {m.icon}
+            </span>
             <span className="text-sm font-medium">{m.title}</span>
             <span className="text-[12.5px] leading-snug text-muted-foreground">{m.body}</span>
           </button>

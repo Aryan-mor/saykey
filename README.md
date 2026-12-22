@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/desktop/src/shared/ui/logo-mark.svg" alt="Saykey logo: a candy keycap with a striped S" width="160">
+  <img src="apps/desktop/src/shared/ui/logo-mark.svg" alt="Saykey logo: a coral keycap with a cream S" width="160">
 </p>
 
 <h1 align="center">Saykey</h1>
@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://aryanmoradi.com/work/saykey">
-    <img src="https://aryanmoradi.com/video/saykey.gif" alt="A candy-land cartoon: a smiling key says a sentence, the word um floats away, and the sentence is typed into an app" width="90%">
+    <img src="https://aryanmoradi.com/video/saykey.gif?v=2" alt="A cartoon on a desk: a smiling coral key says a sentence, the word um floats away, and the sentence is typed into an app" width="90%">
   </a>
 </p>
 

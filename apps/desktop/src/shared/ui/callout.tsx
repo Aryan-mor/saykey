@@ -9,7 +9,8 @@ const calloutVariants = cva(
     variants: {
       tone: {
         info: "border-border bg-muted/60 text-foreground [&>svg]:text-muted-foreground",
-        brand: "border-primary/20 bg-accent/60 text-accent-foreground [&>svg]:text-primary",
+        brand:
+          "border-primary/20 bg-accent/60 text-accent-foreground [&>svg]:text-accent-foreground",
         warning: "border-warning/30 bg-warning/10 text-foreground [&>svg]:text-warning",
         danger: "border-destructive/30 bg-destructive/8 text-foreground [&>svg]:text-destructive",
       },

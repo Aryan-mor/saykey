@@ -12,7 +12,7 @@ export const Waveform = ({
     {levels.map((l, i) => (
       <span
         key={i}
-        className="w-[3px] rounded-full bg-gradient-to-t from-candy-sky via-candy-grape to-candy-pink transition-[height] duration-75 ease-out"
+        className="w-[3px] rounded-full bg-brand-from transition-[height] duration-75 ease-out"
         style={{ height: `${Math.round(4 + Math.min(1, l * 1.8) * 24)}px` }}
       />
     ))}

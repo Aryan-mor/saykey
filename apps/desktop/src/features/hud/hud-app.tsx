@@ -123,7 +123,7 @@ const LangChip = ({ view }: { view: HudView }) => (
     onClick={() => void call("cycleLanguage")}
     className={cn(
       "inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-white/10 px-2 text-[11px] font-semibold tracking-wide text-white/85 uppercase transition-colors enabled:hover:bg-white/20",
-      view.switches > 0 && "animate-in zoom-in-75 duration-300 bg-candy-pink/25 text-candy-pink",
+      view.switches > 0 && "animate-in zoom-in-75 duration-300 bg-primary/25 text-brand-from",
       view.lang === null && "text-white/60",
     )}
   >
@@ -154,7 +154,7 @@ const Live = ({ view, levels }: { view: HudView; levels: number[] }) => (
   <>
     <div className="grid w-12 shrink-0 place-items-center">
       {view.phase === "processing" ? (
-        <Spinner className="size-5 text-candy-pink" />
+        <Spinner className="size-5 text-brand-from" />
       ) : (
         <Waveform levels={levels} />
       )}

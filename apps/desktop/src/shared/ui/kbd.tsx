@@ -13,7 +13,7 @@ export const Kbd = ({
 }) => (
   <kbd
     className={cn(
-      "inline-flex items-center justify-center rounded-md border border-b-2 bg-card font-sans font-medium text-foreground shadow-xs",
+      "inline-flex items-center justify-center rounded-md border bg-card font-sans font-medium text-foreground shadow-[0_2px_0_var(--key-edge)]",
       size === "lg" ? "h-11 min-w-11 px-3.5 text-base" : "h-6 min-w-6 px-1.5 text-xs",
       className,
     )}

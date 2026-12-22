@@ -65,7 +65,7 @@ export const HotkeyRecorder = ({ className }: { className?: string }) => {
     >
       {recording ? (
         <>
-          <div className="grid size-11 animate-pulse place-items-center rounded-full bg-accent text-primary">
+          <div className="grid size-11 animate-pulse place-items-center rounded-full bg-accent text-accent-foreground">
             <KeyboardIcon className="size-5" />
           </div>
           <div>

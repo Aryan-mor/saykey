@@ -14,12 +14,11 @@ import {
 } from "lucide-react";
 import type { SettingsPage } from "@/app/routes";
 
-/** One sidebar entry; `tone` is the candy colour behind its icon. */
+/** One sidebar entry. */
 export interface NavItem {
   page: SettingsPage;
   label: string;
   icon: LucideIcon;
-  tone: string;
 }
 
 interface NavGroup {
@@ -32,27 +31,27 @@ export const NAV: readonly NavGroup[] = [
   {
     title: "Dictation",
     items: [
-      { page: "general", label: "General", icon: SlidersHorizontalIcon, tone: "bg-candy-pink" },
-      { page: "hotkey", label: "Hotkey", icon: KeyboardIcon, tone: "bg-candy-lemon" },
-      { page: "microphone", label: "Microphone", icon: MicIcon, tone: "bg-candy-mint" },
-      { page: "languages", label: "Languages & models", icon: LanguagesIcon, tone: "bg-candy-sky" },
+      { page: "general", label: "General", icon: SlidersHorizontalIcon },
+      { page: "hotkey", label: "Hotkey", icon: KeyboardIcon },
+      { page: "microphone", label: "Microphone", icon: MicIcon },
+      { page: "languages", label: "Languages & models", icon: LanguagesIcon },
     ],
   },
   {
     title: "Text",
     items: [
-      { page: "text", label: "Text & cleanup", icon: TypeIcon, tone: "bg-candy-grape" },
-      { page: "dictionary", label: "Dictionary", icon: BookTextIcon, tone: "bg-candy-pink" },
-      { page: "insertion", label: "Insertion", icon: MousePointerClickIcon, tone: "bg-candy-mint" },
+      { page: "text", label: "Text & cleanup", icon: TypeIcon },
+      { page: "dictionary", label: "Dictionary", icon: BookTextIcon },
+      { page: "insertion", label: "Insertion", icon: MousePointerClickIcon },
     ],
   },
   {
     title: "Data & system",
     items: [
-      { page: "history", label: "History", icon: HistoryIcon, tone: "bg-candy-lemon" },
-      { page: "privacy", label: "Privacy", icon: ShieldCheckIcon, tone: "bg-candy-sky" },
-      { page: "advanced", label: "Advanced", icon: CpuIcon, tone: "bg-candy-grape" },
-      { page: "about", label: "About", icon: InfoIcon, tone: "bg-candy-pink" },
+      { page: "history", label: "History", icon: HistoryIcon },
+      { page: "privacy", label: "Privacy", icon: ShieldCheckIcon },
+      { page: "advanced", label: "Advanced", icon: CpuIcon },
+      { page: "about", label: "About", icon: InfoIcon },
     ],
   },
 ];

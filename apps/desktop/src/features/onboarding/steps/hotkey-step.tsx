@@ -17,7 +17,7 @@ const Way = ({
   children: ReactNode;
 }) => (
   <div className="flex gap-3 rounded-xl border bg-card p-3.5 shadow-xs">
-    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent text-primary [&_svg]:size-4">
+    <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground [&_svg]:size-4">
       {icon}
     </span>
     <div className="text-[13px] leading-relaxed">
