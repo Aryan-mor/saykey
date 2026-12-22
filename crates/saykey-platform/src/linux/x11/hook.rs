@@ -32,6 +32,23 @@ fn with_locks(modifiers: ModMask) -> [ModMask; 4] {
     ]
 }
 
+/// Every combination of modifiers, one by one: a single grab for "any" fails as a whole when another
+/// program holds one of them, and window managers often hold Alt+Escape.
+fn any_modifiers() -> Vec<ModMask> {
+    let bits = [
+        ModMask::SHIFT,
+        ModMask::LOCK,
+        ModMask::CONTROL,
+        ModMask::M1,
+        ModMask::M2,
+        ModMask::M4,
+        ModMask::M5,
+    ];
+    bits.iter().fold(vec![ModMask::from(0u16)], |all, &bit| {
+        all.iter().flat_map(|&m| [m, m | bit]).collect()
+    })
+}
+
 fn modifiers_of(chord: Chord) -> ModMask {
     let bits = [
         (chord.ctrl, ModMask::CONTROL),
@@ -84,7 +101,7 @@ impl KeyWatcher {
     /// overview when Super is released.
     pub fn set_recording(&self, on: bool) {
         let wanted = if on {
-            self.grabs(VK_ESCAPE, &[ModMask::ANY])
+            self.grabs(VK_ESCAPE, &any_modifiers())
         } else {
             Vec::new()
         };
@@ -181,6 +198,7 @@ fn select_events(x: &X11) -> Result<Window, PlatformError> {
 }
 
 fn run(x: &X11, mut keys: Keys, mut on_key: KeyHandler) {
+    let mut pressed = [false; 256];
     loop {
         let (event, down) = match x.conn.wait_for_event() {
             Ok(Event::XinputRawKeyPress(e)) => (e, true),
@@ -202,6 +220,11 @@ fn run(x: &X11, mut keys: Keys, mut on_key: KeyHandler) {
             continue;
         };
         if input::was_ours(keycode, down) {
+            continue;
+        }
+        let was_pressed = std::mem::replace(&mut pressed[usize::from(keycode)], down);
+        // The server can report one release twice.
+        if !down && !was_pressed {
             continue;
         }
         if let Some(vk) = keys.vk(keycode) {
