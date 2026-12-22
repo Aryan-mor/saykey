@@ -28,15 +28,26 @@ jobs:
       - run: pnpm --filter @apps/desktop build:web
 
   rust:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest Ubuntu runner, so the Linux build also runs on older distributions.
+        os: [windows-latest, ubuntu-22.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: ./scripts/linux-deps.sh
       # The toolchain comes from rust-toolchain.toml.
       - run: rustup show
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all -- --check
       # tauri::generate_context! needs frontendDist to exist; it is a gitignored build output.
-      - run: mkdir -Force apps/desktop/dist
+      - run: mkdir -p apps/desktop/dist
       - run: cargo clippy --workspace --no-deps --all-targets -- -D warnings
       - run: cargo test --workspace
       - name: Generated IPC types are committed
