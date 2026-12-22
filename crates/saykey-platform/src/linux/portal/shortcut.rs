@@ -4,7 +4,10 @@
 use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
-use ashpd::desktop::global_shortcuts::{GlobalShortcuts, NewShortcut, Shortcut};
+use ashpd::desktop::CreateSessionOptions;
+use ashpd::desktop::global_shortcuts::{
+    BindShortcutsOptions, GlobalShortcuts, ListShortcutsOptions, NewShortcut, Shortcut,
+};
 use futures_util::StreamExt;
 use futures_util::stream::select;
 
@@ -66,7 +69,7 @@ async fn run(on_key: &mut KeyHandler) -> Result<(), ashpd::Error> {
         Closed,
     }
     let portal = GlobalShortcuts::new().await?;
-    let session = portal.create_session(Default::default()).await?;
+    let session = portal.create_session(CreateSessionOptions::default()).await?;
     let down = portal.receive_activated().await?;
     let up = portal.receive_deactivated().await?;
     let changed = portal.receive_shortcuts_changed().await?;
@@ -74,7 +77,7 @@ async fn run(on_key: &mut KeyHandler) -> Result<(), ashpd::Error> {
 
     let wanted = NewShortcut::new(ID, "Dictate while held").preferred_trigger(PREFERRED);
     let bound = portal
-        .bind_shortcuts(&session, &[wanted], None, Default::default())
+        .bind_shortcuts(&session, &[wanted], None, BindShortcutsOptions::default())
         .await?
         .response()?;
     remember(bound.shortcuts());
@@ -102,7 +105,9 @@ async fn run(on_key: &mut KeyHandler) -> Result<(), ashpd::Error> {
                 });
             }
             Event::Changed => {
-                let listed = portal.list_shortcuts(&session, Default::default()).await?;
+                let listed = portal
+                    .list_shortcuts(&session, ListShortcutsOptions::default())
+                    .await?;
                 remember(listed.response()?.shortcuts());
             }
             Event::Closed => break,

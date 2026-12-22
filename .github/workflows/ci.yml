@@ -50,6 +50,14 @@ jobs:
       - run: mkdir -p apps/desktop/dist
       - run: cargo clippy --workspace --no-deps --all-targets -- -D warnings
       - run: cargo test --workspace
+      - name: Hotkey, clipboard and typing on a real X server
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y --no-install-recommends openbox xclip xdotool xvfb zenity
+          xvfb-run -a ./scripts/test-x11.sh
+      - name: Hotkey, clipboard and typing on macOS
+        if: runner.os == 'macOS'
+        run: cargo test -p saykey-platform --test macos -- --ignored --test-threads=1 --nocapture
       - name: Generated IPC types are committed
         run: git diff --exit-code -- apps/desktop/src/shared/ipc/generated
 

@@ -9,9 +9,12 @@ use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError};
 use std::time::Duration;
 
-use ashpd::desktop::clipboard::{Clipboard, SetSelectionOptions};
-use ashpd::desktop::remote_desktop::{DeviceType, KeyState, RemoteDesktop, SelectDevicesOptions};
-use ashpd::desktop::{PersistMode, Session};
+use ashpd::desktop::clipboard::{Clipboard, RequestClipboardOptions, SetSelectionOptions};
+use ashpd::desktop::remote_desktop::{
+    DeviceType, KeyState, NotifyKeyboardKeycodeOptions, NotifyKeyboardKeysymOptions, RemoteDesktop,
+    SelectDevicesOptions, StartOptions,
+};
+use ashpd::desktop::{CreateSessionOptions, PersistMode, Session};
 use futures_util::StreamExt;
 use tokio::time::sleep;
 
@@ -132,19 +135,23 @@ pub fn open_in_background() {
 
 async fn open() -> Result<Remote, ashpd::Error> {
     let desktop = RemoteDesktop::new().await?;
-    let session = desktop.create_session(Default::default()).await?;
+    let session = desktop.create_session(CreateSessionOptions::default()).await?;
     let token = saved_token();
     let devices = SelectDevicesOptions::default()
-        .set_devices(DeviceType::from(DeviceType::KEYBOARD))
+        .set_devices(DeviceType::KEYBOARD)
         .set_persist_mode(PersistMode::ExplicitlyRevoked)
         .set_restore_token(token.as_deref());
     desktop.select_devices(&session, devices).await?.response()?;
     let clipboard = match Clipboard::new().await {
-        Ok(c) => c.request(&session, Default::default()).await.map(|()| c).ok(),
+        Ok(c) => c
+            .request(&session, RequestClipboardOptions::default())
+            .await
+            .map(|()| c)
+            .ok(),
         Err(_) => None,
     };
     let answer = desktop
-        .start(&session, None, Default::default())
+        .start(&session, None, StartOptions::default())
         .await?
         .response()?;
     save_token(answer.restore_token());
@@ -295,12 +302,12 @@ async fn send(remote: &Remote, key: &Key, state: KeyState) -> Result<(), ashpd::
     match *key {
         Key::Code(code) => {
             desktop
-                .notify_keyboard_keycode(session, code, state, Default::default())
+                .notify_keyboard_keycode(session, code, state, NotifyKeyboardKeycodeOptions::default())
                 .await
         }
         Key::Symbol(symbol) => {
             desktop
-                .notify_keyboard_keysym(session, symbol, state, Default::default())
+                .notify_keyboard_keysym(session, symbol, state, NotifyKeyboardKeysymOptions::default())
                 .await
         }
     }
