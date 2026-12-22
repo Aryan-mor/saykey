@@ -137,7 +137,7 @@ export const HistoryPage = () => {
     <>
       <PageHeader
         title="History"
-        description="Everything you dictated, stored only on this PC."
+        description="Everything you dictated, stored only on this computer."
         action={
           <Select
             ariaLabel="Keep history"
@@ -187,7 +187,7 @@ export const HistoryPage = () => {
         open={confirming}
         onOpenChange={setConfirming}
         title="Clear all history?"
-        description="Every saved transcript is deleted from this PC. This cannot be undone."
+        description="Every saved transcript is deleted from this computer. This cannot be undone."
         footer={
           <>
             <Button

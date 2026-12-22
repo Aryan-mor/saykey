@@ -9,7 +9,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 use super::{focus, hwnd};
-use crate::types::{PlatformError, Rect};
+use crate::types::PlatformError;
 
 unsafe extern "system" fn no_activate(
     hwnd: HWND,
@@ -48,16 +48,8 @@ fn size(raw: isize) -> (i32, i32) {
 
 /// Where the HUD goes: centred on the work area of the foreground window's monitor, `margin` px from the
 /// bottom (above the taskbar) or the top.
-pub fn position(raw: isize, top: bool, margin: i32) -> (i32, i32) {
-    let area: Rect = focus::work_area(None);
-    let (width, height) = size(raw);
-    let x = area.left + (area.right - area.left - width) / 2;
-    let y = if top {
-        area.top + margin
-    } else {
-        area.bottom - height - margin
-    };
-    (x, y)
+fn position(raw: isize, top: bool, margin: i32) -> (i32, i32) {
+    focus::work_area(None).place(size(raw), top, margin)
 }
 
 /// Shows the HUD at its position without activating it.

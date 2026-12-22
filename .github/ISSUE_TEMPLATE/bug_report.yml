@@ -1,0 +1,62 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Also say what you expected instead. Do not paste private dictation.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Hold the shortcut and say …
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options:
+        - Windows
+        - macOS (Apple silicon)
+        - macOS (Intel)
+        - Linux with X11
+        - Linux with Wayland
+    validations:
+      required: true
+  - type: input
+    id: system-version
+    attributes:
+      label: System version and desktop
+      placeholder: Windows 11, macOS 15.2, Ubuntu 24.04 with GNOME
+  - type: input
+    id: version
+    attributes:
+      label: Saykey version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App you were typing in
+      placeholder: Notepad, Firefox, Terminal
+  - type: input
+    id: languages
+    attributes:
+      label: Languages
+      description: The ones selected in Saykey, and the one you spoke.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        In Settings, open Advanced and choose "Open logs". The logs do not contain what you said,
+        but read them before you attach them.

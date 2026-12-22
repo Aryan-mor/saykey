@@ -6,6 +6,7 @@ pub mod hook;
 pub mod hud_window;
 pub mod inject;
 mod mouse_hook;
+pub mod permission;
 pub mod system;
 pub mod uipi;
 

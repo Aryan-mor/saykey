@@ -2,6 +2,8 @@ import { PlusIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 import type { InsertMethod } from "@/shared/ipc/generated/InsertMethod";
+import type { Os } from "@/shared/ipc/generated/Os";
+import { OS_NAMES } from "@/shared/lib/os-names";
 import { useApp } from "@/shared/state/app-store";
 import { Button } from "@/shared/ui/button";
 import { Callout } from "@/shared/ui/callout";
@@ -26,11 +28,15 @@ const METHODS: SelectOption<InsertMethod>[] = [
   { value: "type", label: "Type" },
 ];
 
-const exeSchema = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .regex(/^[\w .()-]+\.exe$/, "Enter a program file name, like notepad.exe");
+const programSchema = (os: Os) =>
+  z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(
+      os === "windows" ? /^[\w .()-]+\.exe$/ : /^[\w .()+-]+$/,
+      `Enter a program file name, like ${OS_NAMES[os].programExample}`,
+    );
 
 const AddRuleDialog = ({
   open,
@@ -40,13 +46,14 @@ const AddRuleDialog = ({
   onOpenChange: (open: boolean) => void;
 }) => {
   const { settings, patch, boot } = useApp();
+  const { os } = boot.system;
   const [exe, setExe] = useState("");
   const [method, setMethod] = useState<InsertMethod>("type");
   const [error, setError] = useState<string | null>(null);
   const rules = settings.insertion.appRules;
 
   const submit = () => {
-    const parsed = exeSchema.safeParse(exe);
+    const parsed = programSchema(os).safeParse(exe);
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? "Invalid name");
       return;
@@ -93,7 +100,7 @@ const AddRuleDialog = ({
           Program
           <Input
             autoFocus
-            placeholder="notepad.exe"
+            placeholder={OS_NAMES[os].programExample}
             value={exe}
             aria-invalid={error !== null}
             onChange={(e) => {
@@ -112,6 +119,25 @@ const AddRuleDialog = ({
       </form>
     </Dialog>
   );
+};
+
+/** What this system keeps Saykey from doing. */
+const SystemLimits = () => {
+  const { os, desktopShortcut } = useApp().boot.system;
+  if (os === "windows") {
+    return (
+      <Callout title="Apps running as administrator">
+        Windows does not let normal apps type into elevated windows. Saykey copies the text instead
+        and tells you to press Ctrl+V.
+      </Callout>
+    );
+  }
+  return desktopShortcut ? (
+    <Callout title="App rules on Wayland">
+      Wayland does not tell Saykey which app you are using, so rules only work in older (X11) apps.
+      In a terminal, press Ctrl+Shift+V to paste the text yourself.
+    </Callout>
+  ) : null;
 };
 
 /** How text gets into apps, and per-app exceptions. */
@@ -222,10 +248,7 @@ export const InsertionPage = () => {
           ))
         )}
       </SettingsSection>
-      <Callout title="Apps running as administrator">
-        Windows does not let normal apps type into elevated windows. Saykey copies the text instead
-        and tells you to press Ctrl+V.
-      </Callout>
+      <SystemLimits />
       <AddRuleDialog open={adding} onOpenChange={setAdding} />
     </>
   );

@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -28,17 +31,36 @@ jobs:
       - run: pnpm --filter @apps/desktop build:web
 
   rust:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest Ubuntu runner, so the Linux build also runs on older distributions.
+        os: [windows-latest, ubuntu-22.04, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v7
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: ./scripts/linux-deps.sh
       # The toolchain comes from rust-toolchain.toml.
       - run: rustup show
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all -- --check
       # tauri::generate_context! needs frontendDist to exist; it is a gitignored build output.
-      - run: mkdir -Force apps/desktop/dist
+      - run: mkdir -p apps/desktop/dist
       - run: cargo clippy --workspace --no-deps --all-targets -- -D warnings
       - run: cargo test --workspace
+      - name: Hotkey, clipboard and typing on a real X server
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y --no-install-recommends openbox xclip xdotool xvfb zenity
+          xvfb-run -a ./scripts/test-x11.sh
+      - name: Hotkey, clipboard and typing on macOS
+        if: runner.os == 'macOS'
+        run: cargo test -p saykey-platform --test macos -- --ignored --test-threads=1 --nocapture
       - name: Generated IPC types are committed
         run: git diff --exit-code -- apps/desktop/src/shared/ipc/generated
 
@@ -49,3 +71,16 @@ jobs:
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
           command: check licenses bans sources
+
+  # The one check that branch protection requires, so that changing the jobs above never blocks main.
+  ci-ok:
+    if: always()
+    needs: [web, rust, licenses]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do [ "$result" = success ] || exit 1; done

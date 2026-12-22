@@ -3,6 +3,7 @@ import {
   use,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -98,7 +99,8 @@ const useSavedSettings = (initial: Settings) => {
 };
 
 const useTheme = (theme: Settings["general"]["theme"]) => {
-  useEffect(() => {
+  // Before the first paint: otherwise the light theme shows for a moment.
+  useLayoutEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
       const dark = theme === "dark" || (theme === "system" && media.matches);

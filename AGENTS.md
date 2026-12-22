@@ -64,7 +64,7 @@ changes.
   commands working there too.
 - **Features own their folder** (`features/<name>/`), shared UI primitives are in `shared/ui`.
 - **Rust:** `thiserror` errors in libraries, no `unwrap()` outside tests, no `unsafe` outside
-  `crates/saykey-platform/src/windows`. Platform code is behind `saykey-platform`'s API, with
-  stubs for other OSes. The hook callback must return in well under a millisecond: hand work
+  `crates/saykey-platform/src/windows` and `src/macos` (AppKit and CoreGraphics need it; Linux does
+  not). Platform code is behind `saykey-platform`'s API, with the same functions on every OS. The hook callback must return in well under a millisecond: hand work
   to the dispatcher thread.
 - **Licence:** GPL-3.0-or-later. New dependencies must be compatible (`cargo deny check`).

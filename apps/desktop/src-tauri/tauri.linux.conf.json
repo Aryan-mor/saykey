@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": ["appimage", "deb", "rpm"],
+    "category": "Utility",
+    "linux": {
+      "deb": { "depends": ["libasound2"], "recommends": ["xdg-desktop-portal"] },
+      "rpm": { "depends": ["alsa-lib"], "recommends": ["xdg-desktop-portal"] }
+    }
+  }
+}

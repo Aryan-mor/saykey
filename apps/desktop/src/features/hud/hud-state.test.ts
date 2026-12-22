@@ -25,7 +25,7 @@ describe("reduceHud", () => {
     expect(v.switches).toBe(1);
     expect(v.rtl).toBe(true);
     expect(v.phase).toBe("final");
-    expect(v.final?.title).toContain("Ctrl+V");
+    expect(v.final?.title).toContain("paste");
   });
 
   it("clears the previous transcript when a new recording starts", () => {

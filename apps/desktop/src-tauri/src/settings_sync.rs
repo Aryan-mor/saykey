@@ -28,10 +28,10 @@ pub fn apply(state: &Arc<AppState>, next: Settings) -> Result<Settings, String> 
     if prev.hotkey != next.hotkey {
         let hk = &next.hotkey;
         let mut machine = lock(&state.machine);
-        machine.configure(hk.binding, hk.mode, hk.hold_threshold_ms);
+        machine.configure(hotkey::active_binding(hk), hk.mode, hk.hold_threshold_ms);
         machine.set_paused(hk.paused);
         drop(machine);
-        hotkey::sync_mouse(state, hk);
+        hotkey::sync(state, hk);
     }
     let plan_changed = prev.languages.selected != next.languages.selected
         || prev.languages.prefer_quality != next.languages.prefer_quality;

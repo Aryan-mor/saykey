@@ -2,6 +2,7 @@ import type { ArtifactStatus } from "./generated/ArtifactStatus";
 import type { Bootstrap } from "./generated/Bootstrap";
 import type { DeviceInfo } from "./generated/DeviceInfo";
 import type { HistoryEntry } from "./generated/HistoryEntry";
+import type { InputStatus } from "./generated/InputStatus";
 import type { Plan } from "./generated/Plan";
 import type { Settings } from "./generated/Settings";
 
@@ -19,6 +20,7 @@ export interface Commands {
     result: HistoryEntry[];
   };
   hudCancel: { args: undefined; result: null };
+  inputStatus: { args: undefined; result: InputStatus };
   installModels: { args: undefined; result: null };
   lastTranscript: { args: undefined; result: string | null };
   listMicrophones: { args: undefined; result: DeviceInfo[] };
@@ -33,6 +35,7 @@ export interface Commands {
   recordHotkeyCancel: { args: undefined; result: null };
   recordHotkeyStart: { args: undefined; result: null };
   removeModel: { args: { id: string }; result: null };
+  requestTyping: { args: undefined; result: null };
   saveSettings: { args: { settings: Settings }; result: Settings };
   setPractice: { args: { active: boolean }; result: null };
   verifyModels: { args: undefined; result: string[] };

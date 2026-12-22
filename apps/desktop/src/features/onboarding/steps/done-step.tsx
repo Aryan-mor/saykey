@@ -1,8 +1,9 @@
 import { PartyPopperIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { languageName } from "@/features/languages/language-utils";
-import { bindingKeys } from "@/shared/lib/hotkey-label";
+import { OS_NAMES } from "@/shared/lib/os-names";
 import { useApp } from "@/shared/state/app-store";
+import { useHotkeyKeys } from "@/shared/state/use-hotkey-keys";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { Kbd, KeyCombo } from "@/shared/ui/kbd";
@@ -24,7 +25,8 @@ export const DoneStep = ({
   onSettings: () => void;
 }) => {
   const { settings, patch, boot } = useApp();
-  const keys = bindingKeys(settings.hotkey.binding);
+  const keys = useHotkeyKeys();
+  const names = OS_NAMES[boot.system.os];
   const langs = settings.languages.selected.map((l) => languageName(boot.catalog, l)).join(", ");
   return (
     <div className="flex flex-col gap-6 animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
@@ -34,20 +36,23 @@ export const DoneStep = ({
         </span>
         <h1 className="font-display text-[26px] font-semibold tracking-tight">You’re all set</h1>
         <p className="max-w-md text-[14px] text-muted-foreground">
-          Saykey lives in the notification area. Dictate in {langs || "your languages"} from any
-          app.
+          Saykey lives in the {names.tray}. Dictate in {langs || "your languages"} from any app.
         </p>
       </div>
       <Card className="divide-y">
         <Tip keys={<KeyCombo keys={keys} />}>Hold to dictate</Tip>
-        <Tip keys={<Kbd>Esc</Kbd>}>Cancel while recording</Tip>
-        <Tip keys={<KeyCombo keys={[...keys, "Shift"]} />}>Switch language</Tip>
+        {boot.system.desktopShortcut ? null : (
+          <>
+            <Tip keys={<Kbd>Esc</Kbd>}>Cancel while recording</Tip>
+            <Tip keys={<KeyCombo keys={[...keys, "Shift"]} />}>Switch language</Tip>
+          </>
+        )}
         <div className="flex items-center justify-between gap-4 px-4 py-3">
-          <label htmlFor="start-with-windows" className="text-[13px] font-medium">
-            Start Saykey with Windows
+          <label htmlFor="autostart" className="text-[13px] font-medium">
+            {names.autostart}
           </label>
           <Switch
-            id="start-with-windows"
+            id="autostart"
             checked={settings.general.startWithWindows}
             onCheckedChange={(v) => {
               patch("general", { startWithWindows: v });

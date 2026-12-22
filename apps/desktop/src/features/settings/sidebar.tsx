@@ -1,7 +1,7 @@
 import type { Route, SettingsPage } from "@/app/routes";
 import { cn } from "@/shared/lib/cn";
-import { bindingKeys } from "@/shared/lib/hotkey-label";
 import { useApp } from "@/shared/state/app-store";
+import { useHotkeyKeys } from "@/shared/state/use-hotkey-keys";
 import { KeyCombo } from "@/shared/ui/kbd";
 import { Logo } from "@/shared/ui/logo";
 import { Tooltip } from "@/shared/ui/tooltip";
@@ -42,12 +42,13 @@ const NavButton = ({ item, active, collapsed, onSelect }: NavButtonProps) => {
 
 const HotkeyHint = () => {
   const { settings } = useApp();
+  const keys = useHotkeyKeys();
   return (
     <div className="m-3 mt-0 rounded-xl border bg-card p-3">
       <p className="text-[11.5px] text-muted-foreground">
         {settings.hotkey.paused ? "Hotkey paused" : "Hold to dictate"}
       </p>
-      <KeyCombo keys={bindingKeys(settings.hotkey.binding)} className="mt-1.5" />
+      <KeyCombo keys={keys} className="mt-1.5" />
     </div>
   );
 };

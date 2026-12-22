@@ -55,7 +55,7 @@ export const AdvancedPage = () => {
       <SettingsSection title="Performance">
         <SettingRow
           label="CPU threads"
-          description={`This PC has ${boot.system.cpuThreads} logical processors.`}
+          description={`This computer has ${boot.system.cpuThreads} logical processors.`}
         >
           <Slider
             ariaLabel="CPU threads"

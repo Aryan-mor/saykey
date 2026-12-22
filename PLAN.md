@@ -1,6 +1,6 @@
 # Saykey
 
-**Open-source, local, multilingual voice dictation for the desktop.** Windows first, Linux and macOS later. GPL-3.0-or-later.
+**Open-source, local, multilingual voice dictation for the desktop.** Built for Windows first; the first Linux and macOS versions came with 0.2.0. GPL-3.0-or-later.
 Owner: Aryan. Reference machine: i7-13700H, 64 GB RAM, RTX 4070 (unused, because the engine is CPU-only). Languages: English, Persian, German.
 
 > Conventions. Anything marked **[V]** must be verified in Phase 0 before anything is built on it. "Pack" means one TinyASR `.tzf` model. Sizes are gzip download sizes unless marked otherwise.

@@ -9,7 +9,7 @@ import { Tooltip } from "@/shared/ui/tooltip";
 
 const DEFAULT = "__default__";
 
-/** Chooses the input device; "System default" follows Windows. */
+/** Chooses the input device; "System default" follows the system. */
 export const MicPicker = () => {
   const { settings, patch } = useApp();
   const [devices, setDevices] = useState<DeviceInfo[]>([]);
