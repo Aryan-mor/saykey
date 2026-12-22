@@ -6,16 +6,16 @@
 
 <p align="center">
   <strong>Open-source, local, multilingual voice dictation for the desktop.</strong><br>
-  Hold a hotkey, speak, and the text appears in whatever app you are typing in. Nothing leaves your PC.
+  Hold a hotkey, speak, and the text appears in whatever app you are typing in. Nothing leaves your computer.
 </p>
 
 <p align="center">
-  Windows first · Linux and macOS later · GPL-3.0-or-later
+  Windows · macOS · Linux · 73 languages · GPL-3.0-or-later
 </p>
 
 <p align="center">
   <a href="https://aryanmoradi.com/work/saykey">
-    <img src="https://aryanmoradi.com/video/saykey.gif?v=2" alt="A cartoon on a desk: a smiling coral key says a sentence, the word um floats away, and the sentence is typed into an app" width="90%">
+    <img src="https://aryanmoradi.com/video/saykey.gif?v=3" alt="A cartoon on a desk: a smiling coral key says a sentence, the word um floats away, and the sentence is typed into an app" width="90%">
   </a>
 </p>
 
@@ -28,19 +28,37 @@
 
 ## Install
 
-**[Download Saykey for Windows](https://github.com/Aryan-mor/saykey/releases/latest/download/Saykey-windows-x64-setup.exe)** (Windows 10 and 11, 64-bit)
+| System                              | Download                                                                                                                                                                                                                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Windows 10 and 11 (64-bit)          | [Installer](https://github.com/Aryan-mor/saykey/releases/latest/download/Saykey-windows-x64-setup.exe)                                                                                                                                                                                     |
+| macOS 13 or later (Apple and Intel) | [Disk image](https://github.com/Aryan-mor/saykey/releases/latest/download/Saykey-macos-universal.dmg)                                                                                                                                                                                      |
+| Linux (x64)                         | [AppImage](https://github.com/Aryan-mor/saykey/releases/latest/download/Saykey-linux-x64.AppImage) · [.deb](https://github.com/Aryan-mor/saykey/releases/latest/download/Saykey-linux-x64.deb) · [.rpm](https://github.com/Aryan-mor/saykey/releases/latest/download/Saykey-linux-x64.rpm) |
 
-1. Run the installer. It installs for your user only, without administrator rights.
-2. The installer is not signed yet, so Windows may show "Windows protected your PC". Choose **More info**, then **Run anyway**. Each [release](https://github.com/Aryan-mor/saykey/releases) has checksums and a build attestation you can check.
-3. Choose the [languages](#languages) you speak, one or several. Saykey downloads their speech models once.
-4. Hold `Ctrl+Win` in any app, speak, and let go.
+1. Install Saykey. The builds are not signed by a paid certificate yet, so your system may warn you:
+   - **Windows:** at "Windows protected your PC", choose **More info**, then **Run anyway**. It installs for your user only, without administrator rights.
+   - **macOS:** drag Saykey to Applications and open it. When macOS blocks it, open System Settings → Privacy & Security and choose **Open Anyway**.
+   - **Linux:** install the `.deb` or `.rpm`, or make the AppImage executable and run it.
+2. Choose the [languages](#languages) you speak. English is already selected; every other language is optional. Saykey downloads their speech models once.
+3. On macOS, and on Linux with Wayland, allow Saykey to type for you when it asks.
+4. Hold the shortcut in any app, speak, and let go.
 
-> **Status: early preview.** Expect rough edges. Recognition has only been measured here with synthetic English speech, and insertion has not been tested in every app. [Tell us](https://github.com/Aryan-mor/saykey/issues) what works and what does not. There is no Linux or macOS version yet: the hotkey and text insertion are only written for Windows.
+| System             | Shortcut                                                      |
+| ------------------ | ------------------------------------------------------------- |
+| Windows            | `Ctrl+Win`                                                    |
+| macOS              | `Control+Command`                                             |
+| Linux with X11     | `Ctrl+Super`                                                  |
+| Linux with Wayland | `Ctrl+Super+Space`, or what you choose when your desktop asks |
+
+Each [release](https://github.com/Aryan-mor/saykey/releases) has checksums and a build attestation you can check.
+
+> **Status: early preview.** Expect rough edges. The macOS and Linux versions are new: they pass automated tests on real macOS and Linux (X11) systems, but have had little use on people's own computers, and the Wayland part has not been tried on a real desktop yet. Recognition has only been measured here with synthetic English speech. [Tell us](https://github.com/Aryan-mor/saykey/issues) what works and what does not.
+
+**Known limits on Wayland:** the desktop needs the GlobalShortcuts and RemoteDesktop portals. Saykey cannot see which app you are in, so per-app rules do not apply, and you cancel with the button on the bar instead of `Esc`. Without the typing permission, the text is copied and you paste it.
 
 ## What it does
 
-- **Push to talk anywhere.** Hold `Ctrl+Win` and speak, release to insert. Tap the chord for hands-free mode. `Esc` cancels.
-- **Runs offline.** Speech recognition runs on the CPU with [TinyASR](vendor/tinyasr) models stored on your machine. After the one-time model download, nothing leaves your PC.
+- **Push to talk anywhere.** Hold the shortcut and speak, release to insert. Tap it for hands-free mode. `Esc` cancels.
+- **Runs offline.** Speech recognition runs on the CPU with [TinyASR](vendor/tinyasr) models stored on your machine. After the one-time model download, nothing leaves your computer.
 - **73 languages with automatic detection.** Choose the ones you speak; Saykey detects which one you are speaking and uses the right model. See the [full list](#languages).
 - **Stays out of your way.** A small HUD pill shows a live waveform and a streaming preview without taking focus from the app you are typing in.
 - **Clean text.** Post-processing removes filler words, applies your dictionary and adds punctuation. Persian also gets its own letters, half-spaces and punctuation marks.
@@ -73,12 +91,12 @@ Accuracy differs between languages. The error rates the model authors published 
 
 ## Development
 
-Requirements: Node ≥ 24, pnpm, and the Rust toolchain pinned in `rust-toolchain.toml` (installed automatically by rustup). On Windows you also need the MSVC build tools and WebView2.
+Requirements: Node ≥ 24, pnpm, and the Rust toolchain pinned in `rust-toolchain.toml` (installed automatically by rustup). On Windows you also need the MSVC build tools and WebView2, on macOS the Xcode command line tools, and on Debian or Ubuntu the libraries that `scripts/linux-deps.sh` installs.
 
 ```sh
 pnpm install
 pnpm dev            # run the desktop app with hot reload
-pnpm build          # build the Windows installer (NSIS)
+pnpm build          # build the installers for the system you are on
 ```
 
 Quality checks:
@@ -89,17 +107,15 @@ cargo clippy --workspace -- -D warnings
 cargo test --workspace
 ```
 
-To release, set the version in the root `Cargo.toml`, commit, and push a tag with the same version (`git tag v0.2.0 && git push origin v0.2.0`). The [release workflow](.github/workflows/release.yml) builds the installer, installs and starts it on a clean Windows machine, and publishes it only if that works. Run the workflow by hand to try a build without publishing.
+To release, set the version in the root `Cargo.toml`, commit, and push a tag with the same version (`git tag v0.2.0 && git push origin v0.2.0`). The [release workflow](.github/workflows/release.yml) builds the installers on Windows, macOS and Linux, installs and starts Saykey on each, and publishes only if all three work. Run the workflow by hand to try a build without publishing.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and are checked by commitlint.
 
 ## Roadmap
 
-1. **Spikes:** verify engine speed, language detection accuracy and Windows input behaviour.
-2. **Windows MVP:** hotkey, HUD, streaming dictation, onboarding, installer.
-3. **Quality:** dictionary, history, per-app language hints, optional grammar fix.
-4. **v1.0 for Windows:** signed installer, auto-update, winget and Scoop.
-5. **Linux**, then **macOS**.
+1. **Three systems, tried by people:** fix what testers find on Windows, macOS, X11 and Wayland.
+2. **Quality:** recognition measured with real recordings in more languages, optional grammar fix.
+3. **v1.0:** signed installers, auto-update, and packages for winget, Scoop, Homebrew and Flathub.
 
 See [PLAN.md](PLAN.md) for the full plan.
 
