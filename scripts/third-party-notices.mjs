@@ -3,18 +3,20 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 
-const MAX_BYTES = 64 * 1024 * 1024;
+const OUTPUT = "THIRD_PARTY_NOTICES.md";
 const APP = "apps/desktop";
 
-const crates = execFileSync(
+// cargo-about refuses to write to a pipe under PowerShell, so it goes through the output file.
+execFileSync(
   "cargo",
-  ["about", "generate", "--fail", "--manifest-path", `${APP}/src-tauri/Cargo.toml`, "about.hbs"],
-  { encoding: "utf8", maxBuffer: MAX_BYTES },
+  ["about", "generate", "--fail", "-m", `${APP}/src-tauri/Cargo.toml`, "-o", OUTPUT, "about.hbs"],
+  { stdio: "inherit" },
 );
+const crates = readFileSync(OUTPUT, "utf8");
 const packages = readFileSync(`${APP}/dist/.vite/license.md`, "utf8");
 const font = readFileSync(`${APP}/node_modules/@fontsource-variable/vazirmatn/LICENSE`, "utf8");
 
 writeFileSync(
-  "THIRD_PARTY_NOTICES.md",
+  OUTPUT,
   `# Third-party notices\n\nSaykey is GPL-3.0-or-later and includes the software below.\n\n${crates}\n# User interface\n\n${packages}\n# Vazirmatn font\n\n${font}`,
 );
