@@ -3,11 +3,44 @@
 /// One physical key event from the global hook.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct KeyEvent {
-    /// Virtual-key code.
+    /// Windows virtual-key code; the other platforms translate theirs.
     pub vk: u16,
     pub down: bool,
     /// The event's timestamp (ms, wraps).
     pub time_ms: u32,
+}
+
+/// The key code reported for the shortcut a Wayland desktop watches for us (unassigned on Windows).
+pub const DESKTOP_SHORTCUT_VK: u16 = 0xE8;
+
+/// A hotkey with a non-modifier key, which the focused app must not see.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[expect(clippy::struct_excessive_bools, reason = "one flag per modifier key")]
+pub struct Chord {
+    pub ctrl: bool,
+    pub win: bool,
+    pub alt: bool,
+    pub shift: bool,
+    /// Virtual-key code.
+    pub key: u16,
+}
+
+/// Whether the system lets Saykey see the hotkey and type into other apps.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TypingPermission {
+    /// This system does not ask.
+    NotNeeded,
+    Granted,
+    Missing,
+}
+
+/// The shortcut as the desktop knows it, on systems where the desktop watches it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct DesktopShortcut {
+    /// The keys, in the desktop's words (`Press <Control><Super>space`).
+    pub label: Option<String>,
+    /// Why there is no shortcut.
+    pub error: Option<String>,
 }
 
 /// The hook's answer to one key event.
@@ -63,7 +96,7 @@ pub type MouseHandler = Box<dyn FnMut(MouseEvent) -> MouseResponse + Send>;
 pub struct Foreground {
     pub hwnd: isize,
     pub pid: u32,
-    /// Executable file name (`notepad.exe`).
+    /// Executable file name (`notepad.exe`, `gedit`, `TextEdit`).
     pub exe: Option<String>,
     /// The desktop or the taskbar: nothing to type into.
     pub is_shell: bool,
@@ -79,12 +112,77 @@ pub struct Rect {
     pub bottom: i32,
 }
 
+impl Rect {
+    pub fn contains(&self, (x, y): (i32, i32)) -> bool {
+        (self.left..self.right).contains(&x) && (self.top..self.bottom).contains(&y)
+    }
+
+    /// The part both cover, or `self` if they do not meet.
+    #[must_use]
+    pub fn intersection(self, other: Self) -> Self {
+        let both = Self {
+            left: self.left.max(other.left),
+            top: self.top.max(other.top),
+            right: self.right.min(other.right),
+            bottom: self.bottom.min(other.bottom),
+        };
+        if both.left < both.right && both.top < both.bottom {
+            both
+        } else {
+            self
+        }
+    }
+
+    /// The top-left corner that centres a window of `size` in here, `margin` px from the bottom or top.
+    pub fn place(&self, (width, height): (i32, i32), top: bool, margin: i32) -> (i32, i32) {
+        let x = self.left + (self.right - self.left - width) / 2;
+        let y = if top {
+            self.top + margin
+        } else {
+            self.bottom - height - margin
+        };
+        (x, y)
+    }
+}
+
 #[derive(Debug, thiserror::Error)]
 pub enum PlatformError {
-    #[error("not supported on this platform yet")]
-    Unsupported,
+    #[error("not supported here: {0}")]
+    Unsupported(&'static str),
+    #[error("the system has not allowed Saykey to type into other apps")]
+    NotAllowed,
     #[error("the clipboard is busy")]
     ClipboardBusy,
     #[error("{0}")]
     Os(String),
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Rect;
+
+    const SCREEN: Rect = Rect {
+        left: 0,
+        top: 0,
+        right: 1920,
+        bottom: 1080,
+    };
+
+    #[test]
+    fn the_hud_is_centred_at_an_edge() {
+        assert_eq!(SCREEN.place((480, 84), false, 16), (720, 980));
+        assert_eq!(SCREEN.place((480, 84), true, 16), (720, 16));
+    }
+
+    #[test]
+    fn a_work_area_elsewhere_does_not_empty_the_monitor() {
+        let elsewhere = Rect {
+            left: 1920,
+            right: 3840,
+            ..SCREEN
+        };
+        assert_eq!(SCREEN.intersection(elsewhere), SCREEN);
+        let below_panel = Rect { top: 32, ..SCREEN };
+        assert_eq!(SCREEN.intersection(below_panel), below_panel);
+    }
 }

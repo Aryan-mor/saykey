@@ -12,8 +12,10 @@ use saykey_core::settings::limits::MOUSE_CHORD_WINDOW_MS;
 use saykey_core::settings::schema::{HotkeyBinding, HotkeySettings};
 use saykey_core::sync::lock;
 use saykey_platform::focus;
-use saykey_platform::hook::InputHook;
-use saykey_platform::types::{HookResponse, KeyEvent, MouseButton, MouseEvent, MouseInput, MouseResponse};
+use saykey_platform::hook::{self, InputHook};
+use saykey_platform::types::{
+    Chord, DESKTOP_SHORTCUT_VK, HookResponse, KeyEvent, MouseButton, MouseEvent, MouseInput, MouseResponse,
+};
 use tauri::{Emitter, Manager};
 
 use crate::dictation::engine::Job;
@@ -47,7 +49,7 @@ pub fn install(state: &Arc<AppState>, jobs: Sender<Job>) -> Result<InputHook, St
     let (machine, recorder) = (Arc::clone(&state.machine), Arc::clone(&state.recorder));
     let mouse = Box::new(move |e: MouseEvent| on_mouse(&machine, &recorder, &tx, e));
     let hook = InputHook::install(keys, mouse).map_err(|e| e.to_string())?;
-    hook.watch_mouse(wants_mouse(&state.settings().hotkey));
+    follow_settings(&hook, &state.settings().hotkey);
     let state = Arc::clone(state);
     std::thread::Builder::new()
         .name("saykey-dispatch".into())
@@ -60,10 +62,49 @@ fn wants_mouse(hotkey: &HotkeySettings) -> bool {
     hotkey.mouse_chord && !hotkey.paused
 }
 
-/// Installs or removes the mouse hook to match the settings.
-pub fn sync_mouse(state: &AppState, hotkey: &HotkeySettings) {
+/// The keys Saykey itself must not leave to the focused app; modifiers alone do no harm there.
+fn reserved_chord(hotkey: &HotkeySettings) -> Option<Chord> {
+    let b = hotkey.binding;
+    let key = b.key.filter(|_| !hotkey.paused)?;
+    Some(Chord {
+        ctrl: b.ctrl,
+        win: b.win,
+        alt: b.alt,
+        shift: b.shift,
+        key,
+    })
+}
+
+fn follow_settings(hook: &InputHook, hotkey: &HotkeySettings) {
+    hook.watch_mouse(wants_mouse(hotkey));
+    hook.reserve(reserved_chord(hotkey));
+}
+
+/// Brings the hook in line with changed settings.
+pub fn sync(state: &AppState, hotkey: &HotkeySettings) {
     if let Some(hook) = state.app.try_state::<InputHook>() {
-        hook.watch_mouse(wants_mouse(hotkey));
+        follow_settings(&hook, hotkey);
+    }
+}
+
+/// Tells the hook that a recording began or ended.
+pub fn set_recording(state: &AppState, on: bool) {
+    if let Some(hook) = state.app.try_state::<InputHook>() {
+        hook.set_recording(on);
+    }
+}
+
+/// The keys to listen for: the user's choice, unless the desktop watches its own shortcut.
+pub fn active_binding(hotkey: &HotkeySettings) -> HotkeyBinding {
+    if hook::desktop_shortcut().is_none() {
+        return hotkey.binding;
+    }
+    HotkeyBinding {
+        ctrl: false,
+        win: false,
+        alt: false,
+        shift: false,
+        key: Some(DESKTOP_SHORTCUT_VK),
     }
 }
 

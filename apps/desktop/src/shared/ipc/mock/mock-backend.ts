@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { CommandArgs, CommandName, Commands } from "../commands";
 import type { EventName, Events } from "../events";
 import type { AppStatus } from "../generated/AppStatus";
@@ -6,6 +7,7 @@ import type { ArtifactStatus } from "../generated/ArtifactStatus";
 import type { HistoryEntry } from "../generated/HistoryEntry";
 import type { HotkeyBinding } from "../generated/HotkeyBinding";
 import type { Settings } from "../generated/Settings";
+import type { SystemHints } from "../generated/SystemHints";
 import { emit, on } from "./emitter";
 import {
   CATALOG_FIXTURE,
@@ -33,6 +35,7 @@ interface MockState {
   last: string | null;
   micTimer: number;
   practice: boolean;
+  typingAllowed: boolean;
   history: HistoryEntry[];
 }
 
@@ -43,7 +46,26 @@ const state: MockState = {
   last: null,
   micTimer: 0,
   practice: false,
+  typingAllowed: false,
   history: [],
+};
+
+const osSchema = z.enum(["windows", "macos", "linux"]).catch("windows");
+
+/** `?os=macos`, `linux` or `wayland` previews the app as it is there; the default is Windows. */
+const mockSystem = (): SystemHints => {
+  const preview = new URLSearchParams(window.location.search).get("os");
+  const wayland = preview === "wayland";
+  const os = wayland ? "linux" : osSchema.parse(preview);
+  return {
+    os,
+    asksForTyping: os === "macos" || wayland,
+    desktopShortcut: wayland,
+    mouseChord: os !== "linux",
+    suggested: ["en", "fa"],
+    ramBytes: 16 * 1024 ** 3,
+    cpuThreads: 12,
+  };
 };
 
 const plan = () =>
@@ -217,7 +239,7 @@ const handlers: Handlers = {
       modelsDir: "%LOCALAPPDATA%\\Saykey\\models",
       logsDir: "%LOCALAPPDATA%\\app.saykey.desktop\\logs",
     },
-    system: { suggested: ["en", "fa"], ramBytes: 16 * 1024 ** 3, cpuThreads: 12 },
+    system: mockSystem(),
     limits: LIMITS_FIXTURE,
     autostart: state.settings.general.startWithWindows,
   }),
@@ -238,6 +260,11 @@ const handlers: Handlers = {
     return rows.slice(offset, offset + limit);
   },
   hudCancel: () => null,
+  inputStatus: () => ({
+    typingMissing: mockSystem().asksForTyping && !state.typingAllowed,
+    shortcutLabel: "Press <Control><Super>space",
+    shortcutError: null,
+  }),
   installModels: () => {
     void install();
     return null;
@@ -271,6 +298,10 @@ const handlers: Handlers = {
   },
   removeModel: ({ id }) => {
     state.installed.delete(id);
+    return null;
+  },
+  requestTyping: () => {
+    state.typingAllowed = true;
     return null;
   },
   saveSettings: ({ settings }) => {

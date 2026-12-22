@@ -8,19 +8,21 @@ import { useApp } from "@/shared/state/app-store";
 import { Button } from "@/shared/ui/button";
 import { KeyCombo } from "@/shared/ui/kbd";
 import { bindingProblem } from "./binding-rules";
+import { DesktopShortcut } from "./desktop-shortcut";
 
 /** The keys Saykey sees right now, so a key that never arrives is easy to spot. */
 const HeldKeys = ({ held }: { held: HotkeyBinding | null }) => {
-  const keys = held === null ? [] : bindingKeys(held);
+  const { os } = useApp().boot.system;
+  const keys = held === null ? [] : bindingKeys(held, os);
   if (keys.length === 0) {
     return <p className="text-[12.5px] text-muted-foreground">Waiting for keys…</p>;
   }
   return <KeyCombo keys={keys} />;
 };
 
-/** Shows the hotkey big, and records a new one on request. */
-export const HotkeyRecorder = ({ className }: { className?: string }) => {
-  const { settings, patch } = useApp();
+const KeyRecorder = ({ className }: { className?: string }) => {
+  const { settings, patch, boot } = useApp();
+  const { os } = boot.system;
   const [recording, setRecording] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [held, setHeld] = useState<HotkeyBinding | null>(null);
@@ -35,7 +37,7 @@ export const HotkeyRecorder = ({ className }: { className?: string }) => {
       if (r.kind === "cancelled") {
         return;
       }
-      const issue = bindingProblem(r.binding);
+      const issue = bindingProblem(r.binding, os);
       setProblem(issue);
       if (issue === null) {
         patch("hotkey", { binding: r.binding });
@@ -46,7 +48,7 @@ export const HotkeyRecorder = ({ className }: { className?: string }) => {
       offHeld();
       void call("recordHotkeyCancel");
     };
-  }, [recording, patch]);
+  }, [recording, patch, os]);
 
   const start = () => {
     setProblem(null);
@@ -87,7 +89,7 @@ export const HotkeyRecorder = ({ className }: { className?: string }) => {
         </>
       ) : (
         <>
-          <KeyCombo keys={bindingKeys(settings.hotkey.binding)} size="lg" />
+          <KeyCombo keys={bindingKeys(settings.hotkey.binding, os)} size="lg" />
           <Button variant="outline" size="sm" onClick={start}>
             Change shortcut
           </Button>
@@ -99,5 +101,15 @@ export const HotkeyRecorder = ({ className }: { className?: string }) => {
         </p>
       )}
     </div>
+  );
+};
+
+/** Shows the hotkey big, and records a new one on request if Saykey is the one watching it. */
+export const HotkeyRecorder = ({ className }: { className?: string }) => {
+  const { desktopShortcut } = useApp().boot.system;
+  return desktopShortcut ? (
+    <DesktopShortcut className={className} />
+  ) : (
+    <KeyRecorder className={className} />
   );
 };

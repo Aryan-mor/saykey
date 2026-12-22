@@ -1,4 +1,5 @@
 import { CheckCircle2Icon, MicIcon } from "lucide-react";
+import { OS_NAMES } from "@/shared/lib/os-names";
 import { useApp } from "@/shared/state/app-store";
 import { Callout } from "@/shared/ui/callout";
 import { PageHeader } from "@/shared/ui/page-header";
@@ -9,11 +10,12 @@ import { useMicTest } from "./use-mic-test";
 
 const DeviceCheck = ({ deviceId }: { deviceId: string | null }) => {
   const test = useMicTest(deviceId);
+  const { os } = useApp().boot.system;
   if (test.error !== null) {
     return (
       <Callout tone="danger" title="This microphone is not working">
-        {test.error}. Check that it is plugged in and that apps may use the microphone in Windows
-        Settings → Privacy & security → Microphone.
+        {test.error}. Check that it is plugged in and that apps may use the microphone in{" "}
+        {OS_NAMES[os].microphoneAccess}.
       </Callout>
     );
   }

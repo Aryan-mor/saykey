@@ -1,10 +1,11 @@
 import { HandIcon, LockIcon, RepeatIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
+import { TypingAccess } from "@/features/input-access/typing-access";
 import type { HotkeyMode } from "@/shared/ipc/generated/HotkeyMode";
 import { cn } from "@/shared/lib/cn";
-import { bindingKeys } from "@/shared/lib/hotkey-label";
 import { useApp } from "@/shared/state/app-store";
+import { useHotkeyKeys } from "@/shared/state/use-hotkey-keys";
 import { Kbd, KeyCombo } from "@/shared/ui/kbd";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SettingRow, SettingsSection } from "@/shared/ui/settings-section";
@@ -79,10 +80,12 @@ export const HotkeyPage = () => {
   const [hold, setHold] = useState(hk.holdThresholdMs);
   const [silence, setSilence] = useState(hk.eouSilenceMs);
   const lim = boot.limits;
-  const keys = bindingKeys(hk.binding);
+  const keys = useHotkeyKeys();
+  const { desktopShortcut, mouseChord } = boot.system;
   return (
     <>
       <PageHeader title="Hotkey" description="The shortcut you hold while speaking." />
+      <TypingAccess />
       <HotkeyRecorder />
       <SettingsSection title="Recording mode">
         <div className="p-3">
@@ -108,19 +111,21 @@ export const HotkeyPage = () => {
             {hold} ms
           </span>
         </SettingRow>
-        <SettingRow
-          label="Hold left + right mouse buttons"
-          description="Press both together over a text field to talk, and let go to finish. Right-clicks respond slightly later while this is on."
-          htmlFor="mouse-chord"
-        >
-          <Switch
-            id="mouse-chord"
-            checked={hk.mouseChord}
-            onCheckedChange={(v) => {
-              patch("hotkey", { mouseChord: v });
-            }}
-          />
-        </SettingRow>
+        {mouseChord ? (
+          <SettingRow
+            label="Hold left + right mouse buttons"
+            description="Press both together over a text field to talk, and let go to finish. Right-clicks respond slightly later while this is on."
+            htmlFor="mouse-chord"
+          >
+            <Switch
+              id="mouse-chord"
+              checked={hk.mouseChord}
+              onCheckedChange={(v) => {
+                patch("hotkey", { mouseChord: v });
+              }}
+            />
+          </SettingRow>
+        ) : null}
         <SettingRow
           label="Pause hotkey"
           description="Ignore the shortcut until you turn this off."
@@ -168,15 +173,17 @@ export const HotkeyPage = () => {
       </SettingsSection>
       <SettingsSection title="While recording">
         <div className="divide-y">
-          <Shortcut keys={<Kbd>Esc</Kbd>}>Cancel and discard</Shortcut>
-          {hk.mode === "holdAndTap" ? (
+          {desktopShortcut ? null : <Shortcut keys={<Kbd>Esc</Kbd>}>Cancel and discard</Shortcut>}
+          {hk.mode === "holdAndTap" && !desktopShortcut ? (
             <Shortcut keys={<KeyCombo keys={[...keys, "Space"]} />}>
               Keep listening hands-free
             </Shortcut>
           ) : null}
-          <Shortcut keys={<KeyCombo keys={[...keys, "Shift"]} />}>
-            Switch language (Auto → each language)
-          </Shortcut>
+          {desktopShortcut ? null : (
+            <Shortcut keys={<KeyCombo keys={[...keys, "Shift"]} />}>
+              Switch language (Auto → each language)
+            </Shortcut>
+          )}
           <Shortcut keys={<KeyCombo keys={keys} />}>
             {hk.mode === "holdOnly" ? "Release to finish" : "Tap again to finish hands-free"}
           </Shortcut>

@@ -137,6 +137,7 @@ impl AppState {
             changed
         };
         if changed {
+            crate::hotkey::set_recording(self, next == AppStatus::Recording);
             let _ = self.app.emit(APP_STATUS, next);
             crate::tray::refresh(self);
         }

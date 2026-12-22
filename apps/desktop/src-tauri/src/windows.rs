@@ -3,6 +3,7 @@
 
 use tauri::{AppHandle, Emitter, Manager, WebviewUrl, WebviewWindowBuilder};
 
+use crate::dictation::hud_surface::HudSurface;
 use crate::events::NAVIGATE;
 
 pub const MAIN: &str = "main";
@@ -10,8 +11,8 @@ pub const HUD: &str = "hud";
 
 const HUD_SIZE: (f64, f64) = (480.0, 84.0);
 
-/// Creates the hidden HUD window and gives it non-activating styles; returns its handle.
-pub fn create_hud(app: &AppHandle) -> tauri::Result<isize> {
+/// Creates the hidden HUD window, which never takes the focus.
+pub fn create_hud(app: &AppHandle) -> tauri::Result<HudSurface> {
     let window = WebviewWindowBuilder::new(app, HUD, WebviewUrl::App("hud.html".into()))
         .title("Saykey HUD")
         .inner_size(HUD_SIZE.0, HUD_SIZE.1)
@@ -25,21 +26,7 @@ pub fn create_hud(app: &AppHandle) -> tauri::Result<isize> {
         .focusable(false)
         .visible(false)
         .build()?;
-    let raw = hud_handle(&window);
-    if let Err(e) = saykey_platform::hud_window::make_hud(raw) {
-        log::warn!("HUD styles not applied: {e}");
-    }
-    Ok(raw)
-}
-
-#[cfg(windows)]
-fn hud_handle(window: &tauri::WebviewWindow) -> isize {
-    window.hwnd().map_or(0, |h| h.0 as isize)
-}
-
-#[cfg(not(windows))]
-fn hud_handle(_window: &tauri::WebviewWindow) -> isize {
-    0
+    Ok(HudSurface::new(window))
 }
 
 /// Shows the settings window at `route` (e.g. `settings/languages`, `onboarding`).

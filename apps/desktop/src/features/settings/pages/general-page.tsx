@@ -1,4 +1,5 @@
 import { MonitorIcon, MoonIcon, PanelBottomIcon, PanelTopIcon, SunIcon } from "lucide-react";
+import { OS_NAMES } from "@/shared/lib/os-names";
 import { useApp } from "@/shared/state/app-store";
 import { PageHeader } from "@/shared/ui/page-header";
 import { Segmented } from "@/shared/ui/segmented";
@@ -7,14 +8,15 @@ import { Switch } from "@/shared/ui/switch";
 
 /** Start-up, appearance and sounds. */
 export const GeneralPage = () => {
-  const { settings, patch } = useApp();
+  const { settings, patch, boot } = useApp();
+  const names = OS_NAMES[boot.system.os];
   const g = settings.general;
   return (
     <>
       <PageHeader title="General" description="How Saykey starts and looks." />
       <SettingsSection title="Startup">
         <SettingRow
-          label="Start with Windows"
+          label={names.autostart}
           description="Be ready to dictate as soon as you sign in."
           htmlFor="autostart"
         >
@@ -28,7 +30,7 @@ export const GeneralPage = () => {
         </SettingRow>
         <SettingRow
           label="Start in the tray"
-          description="Open quietly in the notification area instead of showing this window."
+          description={`Open quietly in the ${names.tray} instead of showing this window.`}
           htmlFor="hidden"
         >
           <Switch

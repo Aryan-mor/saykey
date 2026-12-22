@@ -2,9 +2,9 @@ import { CheckCircle2Icon, SparklesIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { call, isTauri, subscribe } from "@/shared/ipc/transport";
 import { formatPercent } from "@/shared/lib/format";
-import { bindingKeys } from "@/shared/lib/hotkey-label";
 import { useApp } from "@/shared/state/app-store";
 import { installProgress } from "@/shared/state/model-progress";
+import { useHotkeyKeys } from "@/shared/state/use-hotkey-keys";
 import { Button } from "@/shared/ui/button";
 import { Textarea } from "@/shared/ui/input";
 import { KeyCombo } from "@/shared/ui/kbd";
@@ -28,12 +28,12 @@ const usePracticeText = () => {
 
 /** A safe place for the first dictation. */
 export const TryStep = ({ onBack, onNext }: { onBack: () => void; onNext: () => void }) => {
-  const { settings, boot, plan, statuses } = useApp();
+  const { boot, plan, statuses } = useApp();
   const [text, setText] = usePracticeText();
   const area = useRef<HTMLTextAreaElement>(null);
   const progress = installProgress(boot.catalog, plan, statuses);
   const ready = progress.complete;
-  const keys = bindingKeys(settings.hotkey.binding);
+  const keys = useHotkeyKeys();
   const success = text.trim() !== "";
 
   useEffect(() => {

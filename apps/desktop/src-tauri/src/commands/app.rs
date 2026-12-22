@@ -9,7 +9,8 @@ use saykey_core::settings::limits;
 use saykey_core::settings::schema::Settings;
 use saykey_core::store::model_store::ArtifactStatus;
 use saykey_core::sync::lock;
-use saykey_platform::system;
+use saykey_platform::types::TypingPermission;
+use saykey_platform::{hook, permission, system};
 use serde::Serialize;
 use tauri::AppHandle;
 use tauri_plugin_autostart::ManagerExt;
@@ -43,11 +44,49 @@ pub struct AppInfo {
     pub logs_dir: String,
 }
 
+/// The operating system, for its names of keys and settings.
+#[derive(Clone, Copy, Debug, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub enum Os {
+    Windows,
+    Macos,
+    Linux,
+}
+
+impl Os {
+    const CURRENT: Self = if cfg!(windows) {
+        Self::Windows
+    } else if cfg!(target_os = "macos") {
+        Self::Macos
+    } else {
+        Self::Linux
+    };
+}
+
+/// Whether the hotkey and typing work, on systems that ask the user first.
+#[derive(Clone, Debug, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export)]
+pub struct InputStatus {
+    /// The user still has to allow Saykey to type into other apps.
+    pub typing_missing: bool,
+    /// The desktop's words for the shortcut it watches.
+    pub shortcut_label: Option<String>,
+    pub shortcut_error: Option<String>,
+}
+
 #[derive(Clone, Debug, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub struct SystemHints {
-    /// Languages suggested from the keyboard layouts and the Windows display language.
+    pub os: Os,
+    /// The system asks the user before an app may type into others.
+    pub asks_for_typing: bool,
+    /// The desktop chooses and watches the hotkey (Wayland), not Saykey.
+    pub desktop_shortcut: bool,
+    pub mouse_chord: bool,
+    /// Languages suggested from the keyboard layouts and the display language.
     pub suggested: Vec<String>,
     #[ts(type = "number")]
     pub ram_bytes: u64,
@@ -172,6 +211,10 @@ pub fn get_bootstrap(state: AppStateArg<'_>) -> Bootstrap {
         status: state.status(),
         app: app_info(&state),
         system: SystemHints {
+            os: Os::CURRENT,
+            asks_for_typing: permission::typing() != TypingPermission::NotNeeded,
+            desktop_shortcut: hook::desktop_shortcut().is_some(),
+            mouse_chord: hook::SUPPORTS_MOUSE_CHORD,
             suggested: suggested_languages(state.catalog),
             ram_bytes: system::total_ram_bytes(),
             cpu_threads: threads,
@@ -242,6 +285,22 @@ pub fn hud_cancel(state: AppStateArg<'_>) {
 #[tauri::command]
 pub fn cycle_language(state: AppStateArg<'_>) {
     crate::hotkey::cycle_language(&state);
+}
+
+#[tauri::command(async)]
+pub fn input_status() -> InputStatus {
+    let shortcut = hook::desktop_shortcut().unwrap_or_default();
+    InputStatus {
+        typing_missing: permission::typing() == TypingPermission::Missing,
+        shortcut_label: shortcut.label,
+        shortcut_error: shortcut.error,
+    }
+}
+
+/// Has the system ask the user to let Saykey type into other apps.
+#[tauri::command]
+pub fn request_typing() {
+    permission::request_typing();
 }
 
 /// Starts recording a new hotkey; the next chord is reported as a `hotkey://recorded` event.

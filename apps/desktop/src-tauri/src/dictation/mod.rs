@@ -2,6 +2,7 @@
 
 pub mod engine;
 pub mod hud;
+pub mod hud_surface;
 pub mod insert;
 pub mod pump;
 

@@ -1,4 +1,6 @@
 import type { HotkeyBinding } from "@/shared/ipc/generated/HotkeyBinding";
+import type { Os } from "@/shared/ipc/generated/Os";
+import { OS_NAMES } from "./os-names";
 
 const NAMED_KEYS: Readonly<Record<number, string>> = {
   0x08: "Backspace",
@@ -50,19 +52,20 @@ export const keyLabel = (vk: number): string => {
 };
 
 /** The keys of a chord in Windows order: Ctrl, Win, Alt, Shift, then the key. */
-export const bindingKeys = (b: HotkeyBinding): string[] => {
+export const bindingKeys = (b: HotkeyBinding, os: Os): string[] => {
+  const names = OS_NAMES[os].modifiers;
   const keys: string[] = [];
   if (b.ctrl) {
-    keys.push("Ctrl");
+    keys.push(names.ctrl);
   }
   if (b.win) {
-    keys.push("Win");
+    keys.push(names.win);
   }
   if (b.alt) {
-    keys.push("Alt");
+    keys.push(names.alt);
   }
   if (b.shift) {
-    keys.push("Shift");
+    keys.push(names.shift);
   }
   if (b.key !== null) {
     keys.push(keyLabel(b.key));
@@ -70,5 +73,8 @@ export const bindingKeys = (b: HotkeyBinding): string[] => {
   return keys;
 };
 
-/** `Ctrl + Win`. */
-export const bindingLabel = (b: HotkeyBinding): string => bindingKeys(b).join(" + ");
+/** The keys in a desktop's own wording: `Press <Control><Super>space` or `Ctrl+Meta+Space`. */
+export const desktopKeys = (label: string | null): string[] => {
+  const keys = (label ?? "").split(/[\s<>+]+/).filter((k) => k !== "" && k !== "Press");
+  return keys.length === 0 ? ["your shortcut"] : keys;
+};

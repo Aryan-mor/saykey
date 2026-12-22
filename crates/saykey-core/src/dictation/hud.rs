@@ -11,6 +11,8 @@ pub enum CopyReason {
     Elevated,
     /// No text field to insert into (desktop, Saykey itself).
     NoTarget,
+    /// The user has not allowed Saykey to type into other apps yet.
+    NotAllowed,
     /// Typing or pasting failed.
     InsertFailed,
     /// The user asked for a copy ("Copy last").

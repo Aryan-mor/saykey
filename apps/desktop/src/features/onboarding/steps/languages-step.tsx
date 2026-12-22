@@ -1,6 +1,7 @@
 import { ArrowRightIcon } from "lucide-react";
 import { useEffect } from "react";
 import { LanguagePicker } from "@/features/languages/language-picker";
+import { supportedLanguages } from "@/features/languages/language-utils";
 import { MissingLanguages, PlanCard } from "@/features/languages/plan-card";
 import { call } from "@/shared/ipc/transport";
 import { formatBytes } from "@/shared/lib/format";
@@ -10,17 +11,20 @@ import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { StepFrame } from "../step-frame";
 
+const DEFAULT_LANGUAGE = "en";
+
 /** Choose languages; starts the model download. */
 export const LanguagesStep = ({ onBack, onNext }: { onBack: () => void; onNext: () => void }) => {
   const { settings, patch, plan, boot, statuses } = useApp();
   const selected = settings.languages.selected;
+  const languageCount = supportedLanguages(boot.catalog).length;
   const progress = installProgress(boot.catalog, plan, statuses);
 
   useEffect(() => {
-    if (selected.length === 0 && boot.system.suggested.length > 0) {
-      patch("languages", { selected: boot.system.suggested.slice(0, boot.limits.maxLanguages) });
+    if (selected.length === 0) {
+      patch("languages", { selected: [DEFAULT_LANGUAGE] });
     }
-    // Only on first show: suggest languages from the keyboard layouts once.
+    // Only on first show: removing every language later must not bring English back.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount
   }, []);
 
@@ -34,7 +38,7 @@ export const LanguagesStep = ({ onBack, onNext }: { onBack: () => void; onNext: 
   return (
     <StepFrame
       title="Which languages do you speak?"
-      description="Add every language you might dictate in. Saykey detects which one you are speaking."
+      description={`English is ready to go. Add any of the ${languageCount} languages you also dictate in, and Saykey detects which one you are speaking.`}
       footer={
         <>
           <Button variant="ghost" onClick={onBack}>

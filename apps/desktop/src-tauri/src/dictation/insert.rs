@@ -1,5 +1,5 @@
 //! Delivering text to the focused app: paste (keeping the user's clipboard), type, or fall back to the
-//! clipboard when Windows would block input.
+//! clipboard when the system would block input.
 
 use std::time::Duration;
 
@@ -115,7 +115,11 @@ pub fn deliver(state: &AppState, text: &str) -> Delivered {
         Ok(()) => Delivered::Inserted,
         Err(e) => {
             log::error!("inserting failed: {e}");
-            fallback(text, CopyReason::InsertFailed)
+            let reason = match e {
+                PlatformError::NotAllowed => CopyReason::NotAllowed,
+                _ => CopyReason::InsertFailed,
+            };
+            fallback(text, reason)
         }
     }
 }

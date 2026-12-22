@@ -46,7 +46,7 @@ const Path = ({ label, path, onOpen }: { label: string; path: string; onOpen?: (
   </SettingRow>
 );
 
-/** What stays on this PC, and where. */
+/** What stays on this computer, and where. */
 export const PrivacyPage = () => {
   const { boot } = useApp();
   const source = boot.catalog.source;
@@ -54,7 +54,7 @@ export const PrivacyPage = () => {
     <>
       <PageHeader title="Privacy" description="Saykey is built to work without the internet." />
       <Card className="grid gap-5 p-5 sm:grid-cols-2">
-        <Pledge icon={<CloudOffIcon />} title="Your voice never leaves this PC">
+        <Pledge icon={<CloudOffIcon />} title="Your voice never leaves this computer">
           Speech recognition, language detection and cleanup all run locally.
         </Pledge>
         <Pledge icon={<EyeOffIcon />} title="No accounts, no telemetry">

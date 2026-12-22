@@ -13,6 +13,21 @@ publish.workspace = true
 log.workspace = true
 thiserror.workspace = true
 
+[target.'cfg(target_os = "linux")'.dependencies]
+arboard = { version = "3.7", default-features = false, features = ["image-data", "wayland-data-control"] }
+ashpd = { version = "0.14", default-features = false, features = ["tokio", "clipboard", "global_shortcuts", "remote_desktop", "screencast"] }
+futures-util = { version = "0.3", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
+x11rb = { version = "0.14", features = ["randr", "xinput", "xkb", "xtest"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = "0.3"
+objc2-application-services = "0.3"
+objc2-core-foundation = "0.3"
+objc2-core-graphics = "0.3"
+objc2-foundation = "0.3"
+
 [target.'cfg(windows)'.dependencies.windows]
 version = "0.62"
 features = [

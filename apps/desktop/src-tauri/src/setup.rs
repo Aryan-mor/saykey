@@ -14,6 +14,7 @@ use saykey_core::settings::schema::{HudPosition, Settings};
 use saykey_core::store::model_store::ModelStore;
 use saykey_core::store::residency::Residency;
 use saykey_core::sync::lock;
+use saykey_platform::permission;
 use tauri::{App, Manager};
 use tauri_plugin_autostart::ManagerExt;
 
@@ -31,7 +32,7 @@ const IDLE_CHECK: Duration = Duration::from_secs(60);
 
 fn machine_for(settings: &Settings) -> HotkeyMachine {
     let hk = &settings.hotkey;
-    let mut machine = HotkeyMachine::new(hk.binding, hk.mode, hk.hold_threshold_ms);
+    let mut machine = HotkeyMachine::new(hotkey::active_binding(hk), hk.mode, hk.hold_threshold_ms);
     machine.set_paused(hk.paused);
     machine
 }
@@ -125,7 +126,11 @@ fn sync_autostart(state: &AppState) {
 }
 
 pub fn run(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
+    // Saykey lives in the menu bar, not in the Dock.
+    #[cfg(target_os = "macos")]
+    app.set_activation_policy(tauri::ActivationPolicy::Accessory);
     let state = build_state(app);
+    permission::init(&state.paths.data);
     app.manage(Arc::clone(&state));
     state.hud.attach(create_hud(app.handle())?);
     tray::create(&state)?;

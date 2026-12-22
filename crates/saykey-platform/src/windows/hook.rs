@@ -23,7 +23,9 @@ use windows::core::w;
 
 use super::inject::{OWN_INPUT_TAG, send_mask_key};
 use super::mouse_hook;
-use crate::types::{KeyEvent, KeyHandler, MouseHandler, PlatformError};
+use crate::types::{Chord, DesktopShortcut, KeyEvent, KeyHandler, MouseHandler, PlatformError};
+
+pub const SUPPORTS_MOUSE_CHORD: bool = true;
 
 const WTS_SESSION_UNLOCK: usize = 0x8;
 const PBT_APMRESUMEAUTOMATIC: usize = 0x12;
@@ -155,6 +157,11 @@ fn run_messages() {
     }
 }
 
+/// Windows lets Saykey watch the keys itself.
+pub fn desktop_shortcut() -> Option<DesktopShortcut> {
+    None
+}
+
 /// The installed hooks; dropping it removes them and ends their thread.
 pub struct InputHook {
     thread_id: u32,
@@ -203,6 +210,11 @@ impl InputHook {
             log::error!("the input hook thread is gone: {e}");
         }
     }
+
+    /// The hook holds keys back as they come.
+    pub fn reserve(&self, _chord: Option<Chord>) {}
+
+    pub fn set_recording(&self, _on: bool) {}
 }
 
 impl Drop for InputHook {

@@ -46,11 +46,15 @@ export const HIDDEN_VIEW: HudView = {
 
 const COPIED: Record<CopyReason, Pick<HudFinal, "title" | "detail">> = {
   elevated: {
-    title: "Copied. Press Ctrl+V",
+    title: "Copied. Now paste it",
     detail: "This app runs as administrator, so Saykey can’t type into it.",
   },
   noTarget: { title: "Copied to clipboard", detail: "No text field was focused." },
-  insertFailed: { title: "Copied. Press Ctrl+V", detail: "Typing into this app didn’t work." },
+  notAllowed: {
+    title: "Copied. Now paste it",
+    detail: "To have Saykey type it, allow typing in Settings → Hotkey.",
+  },
+  insertFailed: { title: "Copied. Now paste it", detail: "Typing into this app didn’t work." },
   requested: { title: "Copied to clipboard", detail: null },
 };
 

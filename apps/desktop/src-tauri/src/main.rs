@@ -20,7 +20,15 @@ use tauri_plugin_autostart::MacosLauncher;
 
 use crate::commands::{app, audio, history, models as model_cmds, transcript};
 
+/// Wayland lets no app place a window or keep it on top, so the HUD needs `XWayland` where it exists.
+#[cfg(target_os = "linux")]
+fn prefer_x11() {
+    gtk::gdk::set_allowed_backends("x11,*");
+}
+
 fn main() {
+    #[cfg(target_os = "linux")]
+    prefer_x11();
     let log = tauri_plugin_log::Builder::new()
         .level(log::LevelFilter::Info)
         .max_file_size(2_000_000)
@@ -49,6 +57,8 @@ fn main() {
             app::set_practice,
             app::cycle_language,
             app::hud_cancel,
+            app::input_status,
+            app::request_typing,
             app::record_hotkey_start,
             app::record_hotkey_cancel,
             app::quit,

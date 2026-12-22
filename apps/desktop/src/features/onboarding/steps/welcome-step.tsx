@@ -38,7 +38,7 @@ export const WelcomeStep = ({ onNext }: { onNext: () => void }) => (
     </div>
     <ul className="grid w-full gap-2.5">
       <Feature icon={<LockIcon />} title="Private by design">
-        Runs entirely on this PC. Your voice is never uploaded.
+        Runs entirely on this computer. Your voice is never uploaded.
       </Feature>
       <Feature icon={<LanguagesIcon />} title="Multilingual">
         Switch languages mid-thought. Saykey follows you.
