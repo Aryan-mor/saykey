@@ -3425,7 +3425,7 @@ dependencies = [
 
 [[package]]
 name = "saykey"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "crossbeam-channel",
  "gtk",
@@ -3446,7 +3446,7 @@ dependencies = [
 
 [[package]]
 name = "saykey-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "crossbeam-channel",
  "hound",
@@ -3456,7 +3456,7 @@ dependencies = [
 
 [[package]]
 name = "saykey-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cpal",
  "crossbeam-channel",
@@ -3479,7 +3479,7 @@ dependencies = [
 
 [[package]]
 name = "saykey-platform"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "arboard",
  "ashpd",
