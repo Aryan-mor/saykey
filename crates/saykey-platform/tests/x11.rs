@@ -9,7 +9,7 @@ use std::thread::sleep;
 use std::time::{Duration, Instant};
 
 use saykey_platform::hook::InputHook;
-use saykey_platform::types::{HookResponse, KeyEvent, MouseResponse};
+use saykey_platform::types::{Chord, HookResponse, KeyEvent, MouseResponse};
 use saykey_platform::{clipboard, focus, inject};
 
 const RETRIES: u32 = 5;
@@ -90,6 +90,41 @@ fn the_hook_sees_the_hotkey_whatever_is_focused() {
     let expected = [(0xA2, true), (0x5B, true), (0x5B, false), (0xA2, false)];
     assert_eq!(seen(&keys), expected);
     submit(field);
+}
+
+#[test]
+#[ignore = "needs an X server of its own"]
+fn a_hotkey_with_a_letter_is_held_back_and_its_release_is_seen() {
+    let field = open_field();
+    let (hook, keys) = watch_keys();
+    hook.reserve(Some(Chord {
+        ctrl: true,
+        win: false,
+        alt: false,
+        shift: true,
+        key: u16::from(b'D'),
+    }));
+    sleep(SETTLE);
+    run(
+        "xdotool",
+        &["keydown", "Control_L", "keydown", "Shift_L", "keydown", "d"],
+    );
+    // Long enough for the key to repeat.
+    sleep(SETTLE * 3);
+    let held = seen(&keys);
+    assert!(held.contains(&(0x44, true)), "{held:x?}");
+    assert!(
+        held.iter().all(|&(_, down)| down),
+        "released too early: {held:x?}"
+    );
+    run(
+        "xdotool",
+        &["keyup", "d", "keyup", "Shift_L", "keyup", "Control_L"],
+    );
+    assert_eq!(seen(&keys), [(0x44, false), (0xA0, false), (0xA2, false)]);
+    hook.reserve(None);
+    run("xdotool", &["type", "ok"]);
+    assert_eq!(submit(field), "ok");
 }
 
 #[test]

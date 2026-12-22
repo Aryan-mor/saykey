@@ -8,6 +8,7 @@ use std::thread::JoinHandle;
 use x11rb::connection::{Connection as _, RequestConnection as _};
 use x11rb::protocol::Event;
 use x11rb::protocol::xinput::{self, ConnectionExt as _, Device, EventMask, XIEventMask};
+use x11rb::protocol::xkb::{BoolCtrl, ConnectionExt as _, ID, PerClientFlag};
 use x11rb::protocol::xproto::{
     ClientMessageEvent, ConnectionExt as _, CreateWindowAux, EventMask as CoreMask, GrabMode, Keycode,
     ModMask, Window, WindowClass,
@@ -76,6 +77,7 @@ impl KeyWatcher {
     pub fn start(on_key: KeyHandler) -> Result<Self, PlatformError> {
         let x = Arc::new(X11::connect()?);
         let mailbox = select_events(&x)?;
+        one_release_per_press(&x)?;
         let keys = Keys::load(&x)?;
         let watched = Arc::clone(&x);
         let thread = std::thread::Builder::new()
@@ -197,12 +199,31 @@ fn select_events(x: &X11) -> Result<Window, PlatformError> {
     Ok(mailbox)
 }
 
+/// Without this, a held key that repeats also reports a release before each repeat.
+fn one_release_per_press(x: &X11) -> Result<(), PlatformError> {
+    x.conn
+        .xkb_use_extension(1, 0)
+        .map_err(os_err)?
+        .reply()
+        .map_err(os_err)?;
+    let repeat = PerClientFlag::DETECTABLE_AUTO_REPEAT;
+    let none = BoolCtrl::from(0u32);
+    x.conn
+        .xkb_per_client_flags(ID::USE_CORE_KBD.into(), repeat, repeat, none, none, none)
+        .map_err(os_err)?
+        .reply()
+        .map_err(os_err)?;
+    Ok(())
+}
+
 fn run(x: &X11, mut keys: Keys, mut on_key: KeyHandler) {
     let mut pressed = [false; 256];
     loop {
-        let (event, down) = match x.conn.wait_for_event() {
-            Ok(Event::XinputRawKeyPress(e)) => (e, true),
-            Ok(Event::XinputRawKeyRelease(e)) => (e, false),
+        let (key, time_ms, down) = match x.conn.wait_for_event() {
+            Ok(Event::XinputRawKeyPress(e)) => (e.detail, e.time, true),
+            Ok(Event::XinputRawKeyRelease(e)) => (e.detail, e.time, false),
+            // While a key is grabbed, releases may only be reported this way.
+            Ok(Event::KeyRelease(e)) => (e.detail.into(), e.time, false),
             Ok(Event::MappingNotify(_)) => {
                 if let Ok(fresh) = Keys::load(x) {
                     keys = fresh;
@@ -216,23 +237,19 @@ fn run(x: &X11, mut keys: Keys, mut on_key: KeyHandler) {
                 return;
             }
         };
-        let Ok(keycode) = Keycode::try_from(event.detail) else {
+        let Ok(keycode) = Keycode::try_from(key) else {
             continue;
         };
         if input::was_ours(keycode, down) {
             continue;
         }
         let was_pressed = std::mem::replace(&mut pressed[usize::from(keycode)], down);
-        // The server can report one release twice.
+        // One release can be reported twice.
         if !down && !was_pressed {
             continue;
         }
         if let Some(vk) = keys.vk(keycode) {
-            on_key(KeyEvent {
-                vk,
-                down,
-                time_ms: event.time,
-            });
+            on_key(KeyEvent { vk, down, time_ms });
         }
     }
 }
