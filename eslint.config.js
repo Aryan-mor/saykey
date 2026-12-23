@@ -3,7 +3,7 @@ import globals from "globals";
 import base from "./eslint.base.js";
 
 /**
- * Saykey's ESLint config: the shared base rules, plus browser globals and React hooks for the
+ * Sayra's ESLint config: the shared base rules, plus browser globals and React hooks for the
  * desktop app's web UI.
  *
  * @type {import("eslint").Linter.Config[]}

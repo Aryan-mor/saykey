@@ -1,6 +1,6 @@
 # Phase 0 findings
 
-Measured on the development machine (Windows 11, `saykey-cli` release build, 4 threads unless
+Measured on the development machine (Windows 11, `sayra-cli` release build, 4 threads unless
 noted). Audio was synthetic English speech (SAPI voices); no German or Persian recordings were
 available, so those rows are still open.
 
@@ -8,7 +8,7 @@ available, so those rows are still open.
 
 | Question                   | Answer                                                                                       |
 | -------------------------- | -------------------------------------------------------------------------------------------- |
-| Model licence              | GPL-3.0 (Hugging Face card of `TelegramMessenger/TinyASR`), compatible with Saykey           |
+| Model licence              | GPL-3.0 (Hugging Face card of `TelegramMessenger/TinyASR`), compatible with Sayra            |
 | Pinned revision            | `444b8ff30da9237f4b0e9532bf483d158dde40cb`                                                   |
 | File location              | `models/` prefix: `https://huggingface.co/{repo}/resolve/{rev}/models/{file}`                |
 | Dedicated `en`, `de` packs | Do not exist. English comes from `en-*` multi packs, German from `fr-de`                     |

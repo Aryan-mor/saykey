@@ -3,8 +3,8 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use saykey_core::store::model_store::{ArtifactStatus, ProgressFn};
-use saykey_core::sync::lock;
+use sayra_core::store::model_store::{ArtifactStatus, ProgressFn};
+use sayra_core::sync::lock;
 use tauri::Emitter;
 
 use crate::events::MODELS_STATUS;
@@ -23,7 +23,7 @@ pub fn install(state: &Arc<AppState>) {
     state.refresh_status();
     let state = Arc::clone(state);
     std::thread::Builder::new()
-        .name("saykey-install".into())
+        .name("sayra-install".into())
         .spawn(move || run(&state))
         .map_err(|e| log::error!("install thread: {e}"))
         .ok();

@@ -121,20 +121,20 @@ const AddRuleDialog = ({
   );
 };
 
-/** What this system keeps Saykey from doing. */
+/** What this system keeps Sayra from doing. */
 const SystemLimits = () => {
   const { os, desktopShortcut } = useApp().boot.system;
   if (os === "windows") {
     return (
       <Callout title="Apps running as administrator">
-        Windows does not let normal apps type into elevated windows. Saykey copies the text instead
+        Windows does not let normal apps type into elevated windows. Sayra copies the text instead
         and tells you to press Ctrl+V.
       </Callout>
     );
   }
   return desktopShortcut ? (
     <Callout title="App rules on Wayland">
-      Wayland does not tell Saykey which app you are using, so rules only work in older (X11) apps.
+      Wayland does not tell Sayra which app you are using, so rules only work in older (X11) apps.
       In a terminal, press Ctrl+Shift+V to paste the text yourself.
     </Callout>
   ) : null;

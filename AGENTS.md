@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Rules for AI coding agents in Saykey: a Rust workspace (`crates/*`) plus a Tauri v2 app
+Rules for AI coding agents in Sayra: a Rust workspace (`crates/*`) plus a Tauri v2 app
 (`apps/desktop`) whose UI is React 19 + Tailwind v4. pnpm + TypeScript (strict, ESM) + ESLint + Prettier.
 
 ## Commands
@@ -57,14 +57,14 @@ changes.
   never hand-write their TypeScript. Commands are listed once in
   `apps/desktop/src/shared/ipc/commands.ts` (camelCase; the transport maps to the Rust name),
   events in `events.ts`. Call Rust only through `call()` / `subscribe()`.
-- **Limits live in `crates/saykey-core/src/settings/limits.rs`.** The UI reads them from the
+- **Limits live in `crates/sayra-core/src/settings/limits.rs`.** The UI reads them from the
   bootstrap (`boot.limits`); settings are clamped by `Settings::sanitized()` on save.
 - **Mock backend:** `shared/ipc/mock` answers in a plain browser. Its fixtures
   (`default-settings.json`, `ui-limits.json`) are written by the app crate's tests; keep new
   commands working there too.
 - **Features own their folder** (`features/<name>/`), shared UI primitives are in `shared/ui`.
 - **Rust:** `thiserror` errors in libraries, no `unwrap()` outside tests, no `unsafe` outside
-  `crates/saykey-platform/src/windows` and `src/macos` (AppKit and CoreGraphics need it; Linux does
-  not). Platform code is behind `saykey-platform`'s API, with the same functions on every OS. The hook callback must return in well under a millisecond: hand work
+  `crates/sayra-platform/src/windows` and `src/macos` (AppKit and CoreGraphics need it; Linux does
+  not). Platform code is behind `sayra-platform`'s API, with the same functions on every OS. The hook callback must return in well under a millisecond: hand work
   to the dispatcher thread.
 - **Licence:** GPL-3.0-or-later. New dependencies must be compatible (`cargo deny check`).

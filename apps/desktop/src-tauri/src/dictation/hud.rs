@@ -4,7 +4,7 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::Duration;
 
-use saykey_core::dictation::hud::HudEvent;
+use sayra_core::dictation::hud::HudEvent;
 use tauri::{AppHandle, Emitter};
 
 use super::hud_surface::HudSurface;

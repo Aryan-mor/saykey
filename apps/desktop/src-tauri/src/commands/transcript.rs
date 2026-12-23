@@ -1,7 +1,7 @@
 //! "Paste last" and "Copy last".
 
-use saykey_core::dictation::hud::{CopyReason, HudEvent};
-use saykey_core::sync::lock;
+use sayra_core::dictation::hud::{CopyReason, HudEvent};
+use sayra_core::sync::lock;
 
 use super::{AppStateArg, fail};
 use crate::dictation::insert;

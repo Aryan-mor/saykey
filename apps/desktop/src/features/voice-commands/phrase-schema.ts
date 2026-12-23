@@ -10,7 +10,7 @@ interface PhraseLimits {
   taken: readonly string[];
 }
 
-/** Letters and digits only: Saykey ignores case, spaces and punctuation when it listens for a phrase. */
+/** Letters and digits only: Sayra ignores case, spaces and punctuation when it listens for a phrase. */
 const spoken = (phrase: string) => phrase.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 /** The new phrases in one field, separated by commas; if one is refused, all are. */

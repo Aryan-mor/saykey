@@ -28,7 +28,7 @@ export const AboutPage = () => {
       <Card className="flex items-center gap-5 p-6">
         <Logo className="size-16 drop-shadow-md" />
         <div className="flex flex-1 flex-col gap-1">
-          <h1 className="font-display text-2xl font-semibold">Saykey</h1>
+          <h1 className="font-display text-2xl font-semibold">Sayra</h1>
           <p className="text-[13px] text-muted-foreground">Local, multilingual voice dictation.</p>
           <p className="selectable text-xs text-muted-foreground tabular-nums">
             Version {app.version} · {app.commit}
@@ -46,7 +46,7 @@ export const AboutPage = () => {
       <SettingsSection title="Project">
         <SettingRow
           label="Source code"
-          description="Saykey is free software under the GNU GPL, version 3 or later."
+          description="Sayra is free software under the GNU GPL, version 3 or later."
         >
           <Button
             size="sm"

@@ -18,5 +18,5 @@ const font = readFileSync(`${APP}/node_modules/@fontsource-variable/vazirmatn/LI
 
 writeFileSync(
   OUTPUT,
-  `# Third-party notices\n\nSaykey is GPL-3.0-or-later and includes the software below.\n\n${crates}\n# User interface\n\n${packages}\n# Vazirmatn font\n\n${font}`,
+  `# Third-party notices\n\nSayra is GPL-3.0-or-later and includes the software below.\n\n${crates}\n# User interface\n\n${packages}\n# Vazirmatn font\n\n${font}`,
 );

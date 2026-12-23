@@ -20,7 +20,7 @@ import { EntryDialog } from "./entry-dialog";
 
 type Editing = { entry: DictionaryEntry | null } | null;
 
-/** Words and names Saykey should always write a certain way. */
+/** Words and names Sayra should always write a certain way. */
 export const DictionaryPage = () => {
   const { settings, update, boot } = useApp();
   const [query, setQuery] = useState("");
@@ -39,7 +39,7 @@ export const DictionaryPage = () => {
     <>
       <PageHeader
         title="Dictionary"
-        description="Names, jargon and spellings Saykey should always get right."
+        description="Names, jargon and spellings Sayra should always get right."
         action={
           <Button
             disabled={full}
@@ -68,8 +68,7 @@ export const DictionaryPage = () => {
       <Card className="overflow-hidden">
         {entries.length === 0 ? (
           <EmptyState icon={BookTextIcon} title="Your dictionary is empty">
-            Add a word when Saykey keeps writing it wrong, like a product name or a colleague’s
-            name.
+            Add a word when Sayra keeps writing it wrong, like a product name or a colleague’s name.
           </EmptyState>
         ) : (
           <ul className="divide-y">

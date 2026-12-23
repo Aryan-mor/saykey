@@ -3,8 +3,8 @@
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use saykey_core::settings::schema::{HudPosition, Settings};
-use saykey_core::sync::{lock, write};
+use sayra_core::settings::schema::{HudPosition, Settings};
+use sayra_core::sync::{lock, write};
 use tauri::Emitter;
 use tauri_plugin_autostart::ManagerExt;
 

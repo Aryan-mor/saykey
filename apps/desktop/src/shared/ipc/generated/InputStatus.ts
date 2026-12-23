@@ -5,7 +5,7 @@
  */
 export type InputStatus = { 
 /**
- * The user still has to allow Saykey to type into other apps.
+ * The user still has to allow Sayra to type into other apps.
  */
 typingMissing: boolean, 
 /**

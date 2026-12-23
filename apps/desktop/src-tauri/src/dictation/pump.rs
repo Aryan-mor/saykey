@@ -6,13 +6,13 @@ use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
 use crossbeam_channel::{Receiver, Sender, TryRecvError};
-use saykey_core::audio::TARGET_RATE;
-use saykey_core::audio::capture::{self, MicStream};
-use saykey_core::audio::levels::LevelMeter;
-use saykey_core::audio::resample::Resampler;
-use saykey_core::dictation::controller::AudioInput;
-use saykey_core::settings::limits;
-use saykey_core::sync::lock;
+use sayra_core::audio::TARGET_RATE;
+use sayra_core::audio::capture::{self, MicStream};
+use sayra_core::audio::levels::LevelMeter;
+use sayra_core::audio::resample::Resampler;
+use sayra_core::dictation::controller::AudioInput;
+use sayra_core::settings::limits;
+use sayra_core::sync::lock;
 
 use super::{Control, JobFlags};
 use crate::state::AppState;
@@ -60,7 +60,7 @@ pub fn spawn(
     flags: Arc<JobFlags>,
 ) {
     std::thread::Builder::new()
-        .name("saykey-pump".into())
+        .name("sayra-pump".into())
         .spawn(move || run(&state, device.as_deref(), &control, &audio, &flags))
         .map_err(|e| log::error!("pump thread: {e}"))
         .ok();

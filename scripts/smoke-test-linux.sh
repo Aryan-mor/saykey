@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the .deb, starts Saykey on a throwaway X server and presses the hotkey; then starts the
+# Installs the .deb, starts Sayra on a throwaway X server and presses the hotkey; then starts the
 # AppImage. Usage, on a clean CI machine: xvfb-run -a dbus-run-session smoke-test-linux.sh <deb> <appimage>
 # Needs openbox, picom, xdotool and imagemagick, and a 1280x800 screen. Leaves screenshots in $SHOTS.
 set -euo pipefail
@@ -12,7 +12,7 @@ mkdir -p "$shots"
 fail() {
   echo "$1" >&2
   import -window root "$shots/failed.png" || true
-  cat "$HOME"/.local/share/app.saykey.desktop/logs/*.log >&2 || true
+  cat "$HOME"/.local/share/app.sayra.desktop/logs/*.log >&2 || true
   exit 1
 }
 
@@ -34,19 +34,19 @@ check_hud_place() {
 start_and_check() {
   local name=$1
   shift
-  rm -rf "$HOME/.config/Saykey"
+  rm -rf "$HOME/.config/Sayra"
   "$@" &
   local app=$!
-  wait_for_window '^Saykey$' || fail "$name opened no window"
+  wait_for_window '^Sayra$' || fail "$name opened no window"
   sleep 5
   import -window root "$shots/$name-window.png"
   xdotool keydown Control_L keydown Super_L
   sleep 0.6
   xdotool keyup Super_L keyup Control_L
-  wait_for_window '^Saykey HUD$' || fail "$name showed no recording bar after the hotkey"
+  wait_for_window '^Sayra HUD$' || fail "$name showed no recording bar after the hotkey"
   import -window root "$shots/$name-hud.png"
   local hud
-  hud=$(xdotool search --onlyvisible --name '^Saykey HUD$' | head -1)
+  hud=$(xdotool search --onlyvisible --name '^Sayra HUD$' | head -1)
   [[ "$(xdotool getactivewindow)" != "$hud" ]] || fail "$name: the recording bar took the focus"
   check_hud_place "$name" "$hud"
   sleep 10
@@ -62,9 +62,9 @@ picom --backend xrender &
 sleep 1
 sudo apt-get install -y "$deb"
 for file in LICENSE THIRD_PARTY_NOTICES.md; do
-  dpkg -L saykey | grep -q "/$file$" || fail "$file was not installed"
+  dpkg -L sayra | grep -q "/$file$" || fail "$file was not installed"
 done
-start_and_check deb saykey
-sudo apt-get remove -y saykey
+start_and_check deb sayra
+sudo apt-get remove -y sayra
 chmod +x "$appimage"
 start_and_check appimage "$appimage" --appimage-extract-and-run

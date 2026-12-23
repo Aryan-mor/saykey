@@ -18,7 +18,7 @@ export const LanguagesPage = () => {
     <>
       <PageHeader
         title="Languages & models"
-        description="Speak any of your languages. Saykey detects which one and switches by itself."
+        description="Speak any of your languages. Sayra detects which one and switches by itself."
       />
       <SettingsSection title="Your languages">
         <div className="p-4">

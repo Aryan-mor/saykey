@@ -3424,14 +3424,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "saykey"
-version = "0.2.0"
+name = "sayra"
+version = "0.3.0"
 dependencies = [
  "crossbeam-channel",
  "gtk",
  "log",
- "saykey-core",
- "saykey-platform",
+ "sayra-core",
+ "sayra-platform",
  "serde",
  "serde_json",
  "tauri",
@@ -3444,18 +3444,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "saykey-cli"
-version = "0.2.0"
+name = "sayra-cli"
+version = "0.3.0"
 dependencies = [
  "crossbeam-channel",
  "hound",
  "memory-stats",
- "saykey-core",
+ "sayra-core",
 ]
 
 [[package]]
-name = "saykey-core"
-version = "0.2.0"
+name = "sayra-core"
+version = "0.3.0"
 dependencies = [
  "cpal",
  "crossbeam-channel",
@@ -3477,8 +3477,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "saykey-platform"
-version = "0.2.0"
+name = "sayra-platform"
+version = "0.3.0"
 dependencies = [
  "arboard",
  "ashpd",

@@ -1,8 +1,8 @@
 //! The HUD's window on each system: shown and hidden from any thread, without taking the focus.
 
-use saykey_platform::hud_window;
+use sayra_platform::hud_window;
 #[cfg(not(target_os = "linux"))]
-use saykey_platform::types::PlatformError;
+use sayra_platform::types::PlatformError;
 use tauri::WebviewWindow;
 
 #[cfg(target_os = "linux")]

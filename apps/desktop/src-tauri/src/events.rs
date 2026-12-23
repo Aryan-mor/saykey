@@ -1,6 +1,6 @@
 //! Event names and payloads sent to the windows.
 
-use saykey_core::dictation::hud::HudEvent;
+use sayra_core::dictation::hud::HudEvent;
 use serde::Serialize;
 use ts_rs::TS;
 
@@ -43,7 +43,7 @@ pub enum AppStatus {
 #[ts(export)]
 pub enum HotkeyRecorded {
     Binding {
-        binding: saykey_core::settings::schema::HotkeyBinding,
+        binding: sayra_core::settings::schema::HotkeyBinding,
     },
     Cancelled,
 }

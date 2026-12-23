@@ -4,17 +4,17 @@ use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, RwLock};
 
-use saykey_core::audio::capture::DeviceInfo;
-use saykey_core::catalog::manifest::Catalog;
-use saykey_core::catalog::select::{Plan, select};
-use saykey_core::history::repo::HistoryRepo;
-use saykey_core::hotkey::machine::HotkeyMachine;
-use saykey_core::hotkey::recorder::ChordRecorder;
-use saykey_core::settings::file::SettingsFile;
-use saykey_core::settings::schema::Settings;
-use saykey_core::store::model_store::ModelStore;
-use saykey_core::store::residency::{LoadConfig, Residency};
-use saykey_core::sync::{lock, read, write};
+use sayra_core::audio::capture::DeviceInfo;
+use sayra_core::catalog::manifest::Catalog;
+use sayra_core::catalog::select::{Plan, select};
+use sayra_core::history::repo::HistoryRepo;
+use sayra_core::hotkey::machine::HotkeyMachine;
+use sayra_core::hotkey::recorder::ChordRecorder;
+use sayra_core::settings::file::SettingsFile;
+use sayra_core::settings::schema::Settings;
+use sayra_core::store::model_store::ModelStore;
+use sayra_core::store::residency::{LoadConfig, Residency};
+use sayra_core::sync::{lock, read, write};
 use tauri::{AppHandle, Emitter};
 
 use crate::audio_test::MicTest;

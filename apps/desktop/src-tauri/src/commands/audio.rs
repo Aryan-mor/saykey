@@ -1,7 +1,7 @@
 //! Microphones and the microphone test.
 
-use saykey_core::audio::capture::{DeviceInfo, input_devices};
-use saykey_core::sync::lock;
+use sayra_core::audio::capture::{DeviceInfo, input_devices};
+use sayra_core::sync::lock;
 use tauri::AppHandle;
 
 use super::AppStateArg;

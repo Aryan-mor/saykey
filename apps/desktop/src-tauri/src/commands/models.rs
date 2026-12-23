@@ -1,8 +1,8 @@
 //! Language plans and model files.
 
-use saykey_core::catalog::select::{Plan, select};
-use saykey_core::settings::limits;
-use saykey_core::store::model_store::ArtifactStatus;
+use sayra_core::catalog::select::{Plan, select};
+use sayra_core::settings::limits;
+use sayra_core::store::model_store::ArtifactStatus;
 
 use super::{AppStateArg, fail};
 use crate::models;

@@ -38,7 +38,7 @@ export const LanguagesStep = ({ onBack, onNext }: { onBack: () => void; onNext: 
   return (
     <StepFrame
       title="Which languages do you speak?"
-      description={`English is ready to go. Add any of the ${languageCount} languages you also dictate in, and Saykey detects which one you are speaking.`}
+      description={`English is ready to go. Add any of the ${languageCount} languages you also dictate in, and Sayra detects which one you are speaking.`}
       footer={
         <>
           <Button variant="ghost" onClick={onBack}>

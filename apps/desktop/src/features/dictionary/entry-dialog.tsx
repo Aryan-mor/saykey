@@ -69,7 +69,7 @@ export const EntryDialog = ({ entry, open, onOpenChange }: EntryDialogProps) => 
       open={open}
       onOpenChange={onOpenChange}
       title={entry === null ? "Add a word" : "Edit word"}
-      description="Saykey replaces what it hears with what you write here."
+      description="Sayra replaces what it hears with what you write here."
       footer={
         <>
           <Button
@@ -96,7 +96,7 @@ export const EntryDialog = ({ entry, open, onOpenChange }: EntryDialogProps) => 
           <Input
             autoFocus
             value={from}
-            placeholder="say key"
+            placeholder="say ra"
             aria-invalid={errors.from !== undefined}
             onChange={(e) => {
               setFrom(e.target.value);
@@ -111,7 +111,7 @@ export const EntryDialog = ({ entry, open, onOpenChange }: EntryDialogProps) => 
           Write
           <Input
             value={to}
-            placeholder="Saykey"
+            placeholder="Sayra"
             aria-invalid={errors.to !== undefined}
             onChange={(e) => {
               setTo(e.target.value);

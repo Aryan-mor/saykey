@@ -5,7 +5,7 @@ import { useApp } from "./app-store";
 
 const POLL_MS = 2000;
 
-/** Whether typing and the desktop's shortcut work; both change outside Saykey, so it keeps asking. */
+/** Whether typing and the desktop's shortcut work; both change outside Sayra, so it keeps asking. */
 export const useInputStatus = (): InputStatus | null => {
   const { asksForTyping, desktopShortcut } = useApp().boot.system;
   const changes = asksForTyping || desktopShortcut;

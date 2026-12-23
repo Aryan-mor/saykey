@@ -72,28 +72,28 @@ jobs:
           mkdir release
           case "$RUNNER_OS" in
             Windows)
-              cp target/release/bundle/nsis/*-setup.exe release/Saykey-windows-x64-setup.exe
+              cp target/release/bundle/nsis/*-setup.exe release/Sayra-windows-x64-setup.exe
               cp THIRD_PARTY_NOTICES.md release ;;
             Linux)
-              cp target/release/bundle/appimage/*.AppImage release/Saykey-linux-x64.AppImage
-              cp target/release/bundle/deb/*.deb release/Saykey-linux-x64.deb
-              cp target/release/bundle/rpm/*.rpm release/Saykey-linux-x64.rpm ;;
+              cp target/release/bundle/appimage/*.AppImage release/Sayra-linux-x64.AppImage
+              cp target/release/bundle/deb/*.deb release/Sayra-linux-x64.deb
+              cp target/release/bundle/rpm/*.rpm release/Sayra-linux-x64.rpm ;;
             macOS)
-              cp target/universal-apple-darwin/release/bundle/dmg/*.dmg release/Saykey-macos-universal.dmg ;;
+              cp target/universal-apple-darwin/release/bundle/dmg/*.dmg release/Sayra-macos-universal.dmg ;;
           esac
           ls -la release
       - name: Install, start and uninstall it (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: ./scripts/smoke-test-windows.ps1 release/Saykey-windows-x64-setup.exe
+        run: ./scripts/smoke-test-windows.ps1 release/Sayra-windows-x64-setup.exe
       - name: Install it and press the hotkey (Linux)
         if: runner.os == 'Linux'
         run: |
           xvfb-run -a -s "-screen 0 1280x800x24" dbus-run-session \
-            ./scripts/smoke-test-linux.sh release/Saykey-linux-x64.deb release/Saykey-linux-x64.AppImage
+            ./scripts/smoke-test-linux.sh release/Sayra-linux-x64.deb release/Sayra-linux-x64.AppImage
       - name: Install and start it (macOS)
         if: runner.os == 'macOS'
-        run: ./scripts/smoke-test-macos.sh release/Saykey-macos-universal.dmg
+        run: ./scripts/smoke-test-macos.sh release/Sayra-macos-universal.dmg
       - uses: actions/upload-artifact@v7
         if: always() && runner.os != 'Windows'
         with:
@@ -124,10 +124,10 @@ jobs:
       - name: Checksums
         working-directory: release
         run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
-      # Proves the files were built here, from this commit: gh attestation verify <file> -R Aryan-mor/saykey
+      # Proves the files were built here, from this commit: gh attestation verify <file> -R Aryan-mor/sayra
       - uses: actions/attest-build-provenance@v4
         with:
-          subject-path: release/Saykey-*
-      - run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "Saykey $GITHUB_REF_NAME" --notes-file .github/release-notes.md --generate-notes
+          subject-path: release/Sayra-*
+      - run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "Sayra $GITHUB_REF_NAME" --notes-file .github/release-notes.md --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

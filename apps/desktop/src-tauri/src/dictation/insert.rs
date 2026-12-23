@@ -3,11 +3,11 @@
 
 use std::time::Duration;
 
-use saykey_core::dictation::hud::CopyReason;
-use saykey_core::settings::limits;
-use saykey_core::settings::schema::{InsertMethod, InsertionSettings};
-use saykey_platform::types::{Foreground, PlatformError};
-use saykey_platform::{clipboard, focus, inject, uipi};
+use sayra_core::dictation::hud::CopyReason;
+use sayra_core::settings::limits;
+use sayra_core::settings::schema::{InsertMethod, InsertionSettings};
+use sayra_platform::types::{Foreground, PlatformError};
+use sayra_platform::{clipboard, focus, inject, uipi};
 use tauri::Emitter;
 
 use crate::events::PRACTICE_TEXT;
