@@ -7,7 +7,7 @@ export type SystemHints = { os: Os,
  */
 asksForTyping: boolean, 
 /**
- * The desktop chooses and watches the hotkey (Wayland), not Saykey.
+ * The desktop chooses and watches the hotkey (Wayland), not Sayra.
  */
 desktopShortcut: boolean, mouseChord: boolean, 
 /**

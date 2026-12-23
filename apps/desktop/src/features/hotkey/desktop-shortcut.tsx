@@ -18,8 +18,8 @@ export const DesktopShortcut = ({ className }: { className?: string }) => {
       {label === null ? null : <KeyCombo keys={desktopKeys(label)} size="lg" />}
       <p className="max-w-md text-[13px] text-muted-foreground">
         {label === null
-          ? "Your desktop has not set a shortcut for Saykey yet. Accept its dialog, or look for Saykey in its keyboard settings."
-          : "Your desktop watches this shortcut for Saykey. Change it in the desktop's keyboard settings."}
+          ? "Your desktop has not set a shortcut for Sayra yet. Accept its dialog, or look for Sayra in its keyboard settings."
+          : "Your desktop watches this shortcut for Sayra. Change it in the desktop's keyboard settings."}
       </p>
       {error === null ? null : (
         <p className="text-[13px] text-destructive" role="alert">

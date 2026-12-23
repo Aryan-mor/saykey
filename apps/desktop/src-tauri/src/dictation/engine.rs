@@ -5,17 +5,17 @@ use std::sync::atomic::Ordering;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crossbeam_channel::{Receiver, Sender, unbounded};
-use saykey_core::dictation::controller::{AudioInput, EouConfig, Outcome, UtteranceConfig, run_utterance};
-use saykey_core::dictation::hud::HudEvent;
-use saykey_core::history::repo::NewEntry;
-use saykey_core::lid::decision::prior_from_counts;
-use saykey_core::postproc::assemble::assemble;
-use saykey_core::postproc::commands::contains_command;
-use saykey_core::postproc::pipeline::process;
-use saykey_core::settings::limits;
-use saykey_core::settings::schema::Settings;
-use saykey_core::sync::lock;
-use saykey_platform::system;
+use sayra_core::dictation::controller::{AudioInput, EouConfig, Outcome, UtteranceConfig, run_utterance};
+use sayra_core::dictation::hud::HudEvent;
+use sayra_core::history::repo::NewEntry;
+use sayra_core::lid::decision::prior_from_counts;
+use sayra_core::postproc::assemble::assemble;
+use sayra_core::postproc::commands::contains_command;
+use sayra_core::postproc::pipeline::process;
+use sayra_core::settings::limits;
+use sayra_core::settings::schema::Settings;
+use sayra_core::sync::lock;
+use sayra_platform::system;
 
 use super::JobFlags;
 use super::insert::{Delivered, deliver};
@@ -27,7 +27,7 @@ pub struct Job {
     pub id: u64,
     pub audio: Receiver<AudioInput>,
     pub flags: Arc<JobFlags>,
-    /// The app dictated into; `None` for Saykey itself.
+    /// The app dictated into; `None` for Sayra itself.
     pub app_exe: Option<String>,
     /// The language chosen for that app; `None` detects it.
     pub pinned: Option<String>,
@@ -35,7 +35,7 @@ pub struct Job {
 
 pub fn spawn(state: Arc<AppState>, jobs: Receiver<Job>) {
     std::thread::Builder::new()
-        .name("saykey-engine".into())
+        .name("sayra-engine".into())
         .spawn(move || {
             for job in &jobs {
                 run_job(&state, &job);

@@ -23,7 +23,7 @@ const Feature = ({
   </li>
 );
 
-/** The first screen: what Saykey is. */
+/** The first screen: what Sayra is. */
 export const WelcomeStep = ({ onNext }: { onNext: () => void }) => (
   <div className="flex flex-col items-center gap-6 text-center animate-in fade-in-0 zoom-in-[0.98] duration-500">
     <Logo className="size-16 drop-shadow-xl" />
@@ -32,7 +32,7 @@ export const WelcomeStep = ({ onNext }: { onNext: () => void }) => (
         Talk instead of typing.
       </h1>
       <p className="mx-auto max-w-md text-[15px] leading-relaxed text-muted-foreground">
-        Hold a shortcut, speak in any of your languages, and Saykey types it into whatever app you
+        Hold a shortcut, speak in any of your languages, and Sayra types it into whatever app you
         are using.
       </p>
     </div>
@@ -41,7 +41,7 @@ export const WelcomeStep = ({ onNext }: { onNext: () => void }) => (
         Runs entirely on this computer. Your voice is never uploaded.
       </Feature>
       <Feature icon={<LanguagesIcon />} title="Multilingual">
-        Switch languages mid-thought. Saykey follows you.
+        Switch languages mid-thought. Sayra follows you.
       </Feature>
       <Feature icon={<MousePointerClickIcon />} title="Works everywhere">
         Email, chat, documents, code editors, any text field.

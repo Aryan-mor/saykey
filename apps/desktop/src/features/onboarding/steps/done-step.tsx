@@ -36,7 +36,7 @@ export const DoneStep = ({
         </span>
         <h1 className="font-display text-[26px] font-semibold tracking-tight">You’re all set</h1>
         <p className="max-w-md text-[14px] text-muted-foreground">
-          Saykey lives in the {names.tray}. Dictate in {langs || "your languages"} from any app.
+          Sayra lives in the {names.tray}. Dictate in {langs || "your languages"} from any app.
         </p>
       </div>
       <Card className="divide-y">

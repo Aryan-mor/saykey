@@ -13,7 +13,7 @@ export const GeneralPage = () => {
   const g = settings.general;
   return (
     <>
-      <PageHeader title="General" description="How Saykey starts and looks." />
+      <PageHeader title="General" description="How Sayra starts and looks." />
       <SettingsSection title="Startup">
         <SettingRow
           label={names.autostart}

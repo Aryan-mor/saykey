@@ -15,7 +15,7 @@ pub const HUD_SIZE: (f64, f64) = (480.0, 84.0);
 /// Creates the hidden HUD window, which never takes the focus.
 pub fn create_hud(app: &AppHandle) -> tauri::Result<HudSurface> {
     let window = WebviewWindowBuilder::new(app, HUD, WebviewUrl::App("hud.html".into()))
-        .title("Saykey HUD")
+        .title("Sayra HUD")
         .inner_size(HUD_SIZE.0, HUD_SIZE.1)
         .resizable(false)
         .decorations(false)
@@ -42,7 +42,7 @@ pub fn open_main(app: &AppHandle, route: Option<&str>) {
     }
     let url = WebviewUrl::App(format!("index.html#/{route}").into());
     let built = WebviewWindowBuilder::new(app, MAIN, url)
-        .title("Saykey")
+        .title("Sayra")
         .inner_size(980.0, 700.0)
         .min_inner_size(820.0, 580.0)
         .center()

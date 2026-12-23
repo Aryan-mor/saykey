@@ -103,7 +103,7 @@ export const TextPage = () => {
     <>
       <PageHeader
         title="Text & cleanup"
-        description="What Saykey does to the words before they are inserted."
+        description="What Sayra does to the words before they are inserted."
       />
       <SettingsSection title="Formatting">
         <Toggles specs={GENERAL} />

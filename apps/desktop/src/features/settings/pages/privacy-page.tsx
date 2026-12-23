@@ -52,13 +52,13 @@ export const PrivacyPage = () => {
   const source = boot.catalog.source;
   return (
     <>
-      <PageHeader title="Privacy" description="Saykey is built to work without the internet." />
+      <PageHeader title="Privacy" description="Sayra is built to work without the internet." />
       <Card className="grid gap-5 p-5 sm:grid-cols-2">
         <Pledge icon={<CloudOffIcon />} title="Your voice never leaves this computer">
           Speech recognition, language detection and cleanup all run locally.
         </Pledge>
         <Pledge icon={<EyeOffIcon />} title="No accounts, no telemetry">
-          Saykey does not collect usage data or crash reports.
+          Sayra does not collect usage data or crash reports.
         </Pledge>
         <Pledge icon={<DownloadIcon />} title="Network only for models">
           Model files come from {source.repo} on Hugging Face, pinned to one revision and checked by

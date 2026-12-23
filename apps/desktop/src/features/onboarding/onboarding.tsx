@@ -44,7 +44,7 @@ export const Onboarding = ({ navigate }: { navigate: (r: Route) => void }) => {
       <header className="relative flex h-16 shrink-0 items-center justify-between px-8">
         <div className="flex items-center gap-2">
           <Logo className="size-7" />
-          <span className="font-display text-[15px] font-semibold">Saykey</span>
+          <span className="font-display text-[15px] font-semibold">Sayra</span>
         </div>
         {step >= 0 ? <Stepper steps={STEPS} current={step} /> : null}
         <div className="w-24" />

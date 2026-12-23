@@ -4,17 +4,17 @@ use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::Duration;
 
-use saykey_core::audio::capture::input_devices;
-use saykey_core::catalog::manifest::Catalog;
-use saykey_core::catalog::select::select;
-use saykey_core::history::repo::HistoryRepo;
-use saykey_core::hotkey::machine::HotkeyMachine;
-use saykey_core::settings::file::SettingsFile;
-use saykey_core::settings::schema::{HudPosition, Settings};
-use saykey_core::store::model_store::ModelStore;
-use saykey_core::store::residency::Residency;
-use saykey_core::sync::lock;
-use saykey_platform::permission;
+use sayra_core::audio::capture::input_devices;
+use sayra_core::catalog::manifest::Catalog;
+use sayra_core::catalog::select::select;
+use sayra_core::history::repo::HistoryRepo;
+use sayra_core::hotkey::machine::HotkeyMachine;
+use sayra_core::settings::file::SettingsFile;
+use sayra_core::settings::schema::{HudPosition, Settings};
+use sayra_core::store::model_store::ModelStore;
+use sayra_core::store::residency::Residency;
+use sayra_core::sync::lock;
+use sayra_platform::permission;
 use tauri::{App, Manager};
 use tauri_plugin_autostart::ManagerExt;
 
@@ -126,7 +126,7 @@ fn sync_autostart(state: &AppState) {
 }
 
 pub fn run(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
-    // Saykey lives in the menu bar, not in the Dock.
+    // Sayra lives in the menu bar, not in the Dock.
     #[cfg(target_os = "macos")]
     app.set_activation_policy(tauri::ActivationPolicy::Accessory);
     let state = build_state(app);

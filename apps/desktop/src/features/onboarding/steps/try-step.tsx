@@ -47,7 +47,7 @@ export const TryStep = ({ onBack, onNext }: { onBack: () => void; onNext: () => 
         ready ? (
           <>
             Hold <KeyCombo keys={keys} className="mx-0.5 align-middle" /> and say something like
-            “Saykey is ready to go.”
+            “Sayra is ready to go.”
           </>
         ) : (
           "Almost there. The speech models are still downloading."

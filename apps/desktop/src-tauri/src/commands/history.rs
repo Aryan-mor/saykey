@@ -1,11 +1,11 @@
 //! The dictation history.
 
-use saykey_core::history::repo::HistoryEntry;
-use saykey_core::settings::limits;
+use sayra_core::history::repo::HistoryEntry;
+use sayra_core::settings::limits;
 
 use super::{AppStateArg, fail};
 
-fn repo<'a>(state: &'a AppStateArg<'_>) -> Result<&'a saykey_core::history::repo::HistoryRepo, String> {
+fn repo<'a>(state: &'a AppStateArg<'_>) -> Result<&'a sayra_core::history::repo::HistoryRepo, String> {
     state
         .history
         .as_ref()

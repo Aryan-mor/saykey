@@ -6,8 +6,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use crossbeam_channel::bounded;
-use saykey_core::audio::capture::{DISCONNECTED, MicStream};
-use saykey_core::audio::levels::LevelMeter;
+use sayra_core::audio::capture::{DISCONNECTED, MicStream};
+use sayra_core::audio::levels::LevelMeter;
 use tauri::{AppHandle, Emitter};
 
 use crate::events::{MIC_ERROR, MIC_LEVEL};
@@ -33,7 +33,7 @@ impl MicTest {
         let stopped = Arc::clone(&stop);
         let (ready_tx, ready_rx) = bounded::<Result<(), String>>(1);
         std::thread::Builder::new()
-            .name("saykey-mic-test".into())
+            .name("sayra-mic-test".into())
             .spawn(move || {
                 let mut mic = match MicStream::open(device.as_deref()) {
                     Ok(m) => m,

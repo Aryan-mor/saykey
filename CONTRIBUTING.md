@@ -1,4 +1,4 @@
-# Contributing to Saykey
+# Contributing to Sayra
 
 Thank you for helping. Bug reports from real computers are as useful as code, above all from macOS,
 Linux with X11 and Linux with Wayland.
@@ -8,8 +8,8 @@ privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Reporting a bug or suggesting a feature
 
-Search the [existing issues](https://github.com/Aryan-mor/saykey/issues) first, then open a new one
-with a [template](https://github.com/Aryan-mor/saykey/issues/new/choose). Do not paste private
+Search the [existing issues](https://github.com/Aryan-mor/sayra/issues) first, then open a new one
+with a [template](https://github.com/Aryan-mor/sayra/issues/new/choose). Do not paste private
 dictation into an issue.
 
 For a larger change, open an issue before you write the code, so we can agree on the design.
@@ -60,4 +60,4 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 Branch from `main`, keep each pull request about one thing, and fill in the template. Say on which
 systems you tried the change. A pull request is merged when the `ci-ok` check passes.
 
-Contributions are licensed under [GPL-3.0-or-later](LICENSE), like the rest of Saykey.
+Contributions are licensed under [GPL-3.0-or-later](LICENSE), like the rest of Sayra.

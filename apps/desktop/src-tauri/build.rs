@@ -8,7 +8,7 @@ fn main() {
             || "unknown".into(),
             |o| String::from_utf8_lossy(&o.stdout).trim().to_string(),
         );
-    println!("cargo:rustc-env=SAYKEY_COMMIT={commit}");
+    println!("cargo:rustc-env=SAYRA_COMMIT={commit}");
     println!("cargo:rerun-if-changed=../../../.git/HEAD");
     // The icons are compiled into the exe, and Cargo does not track them by itself.
     println!("cargo:rerun-if-changed=icons");

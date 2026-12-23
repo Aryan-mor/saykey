@@ -1,8 +1,9 @@
-//! Where Saykey keeps its files: settings and history in `%APPDATA%\Saykey`, models in
-//! `%LOCALAPPDATA%\Saykey\models`.
+//! Where Sayra keeps its files: settings and history in `%APPDATA%\Sayra`, models in
+//! `%LOCALAPPDATA%\Sayra\models`.
 
 use std::path::PathBuf;
 
+use sayra_core::legacy::adopt_dir;
 use tauri::{AppHandle, Manager};
 
 #[derive(Clone, Debug)]
@@ -27,10 +28,14 @@ impl Paths {
             .unwrap_or_default();
         let logs = resolver
             .app_log_dir()
-            .unwrap_or_else(|_| local.join("Saykey").join("logs"));
+            .unwrap_or_else(|_| local.join("Sayra").join("logs"));
         Self {
-            data: roaming.join("Saykey"),
-            models: local.join("Saykey").join("models"),
+            data: adopt_dir(&roaming.join("Saykey"), roaming.join("Sayra")),
+            // Only `models`: on Windows its parent is also where the former app is installed.
+            models: adopt_dir(
+                &local.join("Saykey").join("models"),
+                local.join("Sayra").join("models"),
+            ),
             logs,
         }
     }

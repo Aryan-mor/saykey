@@ -4,16 +4,16 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crossbeam_channel::{Receiver, Sender, bounded, unbounded};
-use saykey_core::dictation::hud::HudEvent;
-use saykey_core::hotkey::machine::{Action, HotkeyMachine};
-use saykey_core::hotkey::mouse::{Button, Replay};
-use saykey_core::hotkey::recorder::{ChordRecorder, Recorded};
-use saykey_core::settings::limits::MOUSE_CHORD_WINDOW_MS;
-use saykey_core::settings::schema::{HotkeyBinding, HotkeySettings};
-use saykey_core::sync::lock;
-use saykey_platform::focus;
-use saykey_platform::hook::{self, InputHook};
-use saykey_platform::types::{
+use sayra_core::dictation::hud::HudEvent;
+use sayra_core::hotkey::machine::{Action, HotkeyMachine};
+use sayra_core::hotkey::mouse::{Button, Replay};
+use sayra_core::hotkey::recorder::{ChordRecorder, Recorded};
+use sayra_core::settings::limits::MOUSE_CHORD_WINDOW_MS;
+use sayra_core::settings::schema::{HotkeyBinding, HotkeySettings};
+use sayra_core::sync::lock;
+use sayra_platform::focus;
+use sayra_platform::hook::{self, InputHook};
+use sayra_platform::types::{
     Chord, DESKTOP_SHORTCUT_VK, HookResponse, KeyEvent, MouseButton, MouseEvent, MouseInput, MouseResponse,
 };
 use tauri::{Emitter, Manager};
@@ -52,7 +52,7 @@ pub fn install(state: &Arc<AppState>, jobs: Sender<Job>) -> Result<InputHook, St
     follow_settings(&hook, &state.settings().hotkey);
     let state = Arc::clone(state);
     std::thread::Builder::new()
-        .name("saykey-dispatch".into())
+        .name("sayra-dispatch".into())
         .spawn(move || dispatch_loop(&state, &rx, &jobs))
         .map_err(|e| e.to_string())?;
     Ok(hook)
@@ -62,7 +62,7 @@ fn wants_mouse(hotkey: &HotkeySettings) -> bool {
     hotkey.mouse_chord && !hotkey.paused
 }
 
-/// The keys Saykey itself must not leave to the focused app; modifiers alone do no harm there.
+/// The keys Sayra itself must not leave to the focused app; modifiers alone do no harm there.
 fn reserved_chord(hotkey: &HotkeySettings) -> Option<Chord> {
     let b = hotkey.binding;
     let key = b.key.filter(|_| !hotkey.paused)?;

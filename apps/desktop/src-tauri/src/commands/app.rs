@@ -2,15 +2,15 @@
 
 use std::sync::atomic::Ordering;
 
-use saykey_core::catalog::manifest::Catalog;
-use saykey_core::catalog::select::Plan;
-use saykey_core::dictation::hud::HudEvent;
-use saykey_core::settings::limits;
-use saykey_core::settings::schema::Settings;
-use saykey_core::store::model_store::ArtifactStatus;
-use saykey_core::sync::lock;
-use saykey_platform::types::TypingPermission;
-use saykey_platform::{hook, permission, system};
+use sayra_core::catalog::manifest::Catalog;
+use sayra_core::catalog::select::Plan;
+use sayra_core::dictation::hud::HudEvent;
+use sayra_core::settings::limits;
+use sayra_core::settings::schema::Settings;
+use sayra_core::store::model_store::ArtifactStatus;
+use sayra_core::sync::lock;
+use sayra_platform::types::TypingPermission;
+use sayra_platform::{hook, permission, system};
 use serde::Serialize;
 use tauri::AppHandle;
 use tauri_plugin_autostart::ManagerExt;
@@ -27,7 +27,7 @@ use crate::windows::open_main;
 const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 /// Links the app may open in the browser.
 const ALLOWED_URL_PREFIXES: [&str; 3] = [
-    "https://github.com/Aryan-mor/saykey",
+    "https://github.com/Aryan-mor/sayra",
     "https://huggingface.co/TelegramMessenger/TinyASR",
     "https://www.gnu.org/licenses/",
 ];
@@ -69,7 +69,7 @@ impl Os {
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub struct InputStatus {
-    /// The user still has to allow Saykey to type into other apps.
+    /// The user still has to allow Sayra to type into other apps.
     pub typing_missing: bool,
     /// The desktop's words for the shortcut it watches.
     pub shortcut_label: Option<String>,
@@ -83,7 +83,7 @@ pub struct SystemHints {
     pub os: Os,
     /// The system asks the user before an app may type into others.
     pub asks_for_typing: bool,
-    /// The desktop chooses and watches the hotkey (Wayland), not Saykey.
+    /// The desktop chooses and watches the hotkey (Wayland), not Sayra.
     pub desktop_shortcut: bool,
     pub mouse_chord: bool,
     /// Languages suggested from the keyboard layouts and the display language.
@@ -192,7 +192,7 @@ fn app_info(state: &AppState) -> AppInfo {
     let path = |p: &std::path::Path| p.display().to_string();
     AppInfo {
         version: env!("CARGO_PKG_VERSION").into(),
-        commit: env!("SAYKEY_COMMIT").into(),
+        commit: env!("SAYRA_COMMIT").into(),
         repository: REPOSITORY.into(),
         data_dir: path(&state.paths.data),
         models_dir: path(&state.paths.models),
@@ -297,7 +297,7 @@ pub fn input_status() -> InputStatus {
     }
 }
 
-/// Has the system ask the user to let Saykey type into other apps.
+/// Has the system ask the user to let Sayra type into other apps.
 #[tauri::command]
 pub fn request_typing() {
     permission::request_typing();
@@ -306,7 +306,7 @@ pub fn request_typing() {
 /// Starts recording a new hotkey; the next chord is reported as a `hotkey://recorded` event.
 #[tauri::command]
 pub fn record_hotkey_start(state: AppStateArg<'_>) {
-    *lock(&state.recorder) = Some(saykey_core::hotkey::recorder::ChordRecorder::new());
+    *lock(&state.recorder) = Some(sayra_core::hotkey::recorder::ChordRecorder::new());
 }
 
 #[tauri::command]
@@ -321,7 +321,7 @@ pub fn quit(app: AppHandle) {
 
 #[cfg(test)]
 mod tests {
-    use saykey_core::settings::schema::Settings;
+    use sayra_core::settings::schema::Settings;
 
     use super::ui_limits;
 

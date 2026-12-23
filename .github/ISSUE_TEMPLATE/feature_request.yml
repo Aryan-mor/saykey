@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something Saykey should do
+description: Suggest something Sayra should do
 labels: [enhancement]
 body:
   - type: textarea

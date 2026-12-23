@@ -1,10 +1,10 @@
 import type { Os } from "@/shared/ipc/generated/Os";
 
-/** What each system calls the things Saykey talks about. */
+/** What each system calls the things Sayra talks about. */
 interface OsNames {
   modifiers: { ctrl: string; win: string; alt: string; shift: string };
   autostart: string;
-  /** Where the Saykey icon is. */
+  /** Where the Sayra icon is. */
   tray: string;
   microphoneAccess: string;
   programExample: string;

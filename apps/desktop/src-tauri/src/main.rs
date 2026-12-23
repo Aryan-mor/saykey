@@ -1,4 +1,4 @@
-//! Saykey: hold a hotkey, speak, and the text appears where you type.
+//! Sayra: hold a hotkey, speak, and the text appears where you type.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -82,7 +82,7 @@ fn main() {
     let app = match built {
         Ok(app) => app,
         Err(e) => {
-            log::error!("Saykey could not start: {e}");
+            log::error!("Sayra could not start: {e}");
             std::process::exit(1);
         }
     };

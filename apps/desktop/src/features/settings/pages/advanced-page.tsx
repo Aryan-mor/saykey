@@ -108,7 +108,7 @@ export const AdvancedPage = () => {
       <SettingsSection title="Language detection">
         <SettingRow
           label="Switch confidence"
-          description="How sure Saykey must be before switching to another language mid-sentence."
+          description="How sure Sayra must be before switching to another language mid-sentence."
         >
           <Slider
             ariaLabel="Switch confidence"

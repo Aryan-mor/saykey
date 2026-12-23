@@ -73,7 +73,7 @@ export const Sidebar = ({
       <Logo className="size-9" />
       {collapsed ? null : (
         <div className="flex flex-col items-start gap-1">
-          <span className="font-display text-[15px] leading-none font-bold">Saykey</span>
+          <span className="font-display text-[15px] leading-none font-bold">Sayra</span>
           <StatusPill />
         </div>
       )}

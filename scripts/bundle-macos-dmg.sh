@@ -11,7 +11,7 @@ for attempt in 1 2 3 4 5; do
   fi
   echo "Attempt $attempt failed; trying again" >&2
   sleep $((attempt * 10))
-  for volume in /Volumes/dmg.* /Volumes/Saykey*; do
+  for volume in /Volumes/dmg.* /Volumes/Sayra*; do
     [[ -d "$volume" ]] && { hdiutil detach -force "$volume" || true; }
   done
   rm -f target/"$1"/release/bundle/macos/rw.*.dmg target/"$1"/release/bundle/dmg/*.dmg

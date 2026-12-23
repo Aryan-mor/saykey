@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs what building Saykey needs on Debian and Ubuntu.
+# Installs what building Sayra needs on Debian and Ubuntu.
 set -euo pipefail
 
 sudo apt-get update

@@ -25,7 +25,7 @@ const DeviceCheck = ({ deviceId }: { deviceId: string | null }) => {
       <p className="flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
         {test.heard ? (
           <>
-            <CheckCircle2Icon className="size-3.5 text-success" /> Sounds good. Saykey can hear you.
+            <CheckCircle2Icon className="size-3.5 text-success" /> Sounds good. Sayra can hear you.
           </>
         ) : (
           <>
@@ -47,7 +47,7 @@ export const MicCheck = () => {
 /** Input device and a live test. */
 export const MicrophonePage = () => (
   <>
-    <PageHeader title="Microphone" description="Saykey listens only while you hold the hotkey." />
+    <PageHeader title="Microphone" description="Sayra listens only while you hold the hotkey." />
     <SettingsSection title="Input">
       <SettingRow label="Microphone">
         <MicPicker />

@@ -3,7 +3,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use saykey_core::sync::lock;
+use sayra_core::sync::lock;
 use tauri::image::Image;
 use tauri::menu::{CheckMenuItem, IsMenuItem, Menu, MenuEvent, MenuItem, PredefinedMenuItem, Submenu};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
@@ -16,7 +16,7 @@ use crate::windows::open_main;
 use crate::{commands, settings_sync};
 
 const TRAY_ID: &str = "main";
-const RELEASES_URL: &str = "https://github.com/Aryan-mor/saykey/releases";
+const RELEASES_URL: &str = "https://github.com/Aryan-mor/sayra/releases";
 
 fn status_label(status: AppStatus) -> &'static str {
     match status {
@@ -125,7 +125,7 @@ fn build_menu(state: &AppState) -> tauri::Result<Menu<Wry>> {
             &check(app, "pause", "Pause hotkey", paused)?,
             &item(app, "updates", "Check for updates…", true)?,
             &sep()?,
-            &item(app, "quit", "Quit Saykey", true)?,
+            &item(app, "quit", "Quit Sayra", true)?,
         ],
     )
 }
@@ -190,7 +190,7 @@ fn on_icon(app: &AppHandle, event: &TrayIconEvent) {
 /// Creates the tray icon.
 pub fn create(state: &AppState) -> tauri::Result<()> {
     let mut builder = TrayIconBuilder::with_id(TRAY_ID)
-        .tooltip("Saykey")
+        .tooltip("Sayra")
         .menu(&build_menu(state)?)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| on_menu(app, &event))
@@ -211,7 +211,7 @@ pub fn refresh(state: &Arc<AppState>) {
             return;
         };
         let status = state.status();
-        let _ = tray.set_tooltip(Some(format!("Saykey: {}", status_label(status))));
+        let _ = tray.set_tooltip(Some(format!("Sayra: {}", status_label(status))));
         if let Some(base) = state.app.default_window_icon() {
             let icon =
                 status_color(status).map_or_else(|| base.clone().to_owned(), |c| icon_with_dot(base, c));

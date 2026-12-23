@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>NSMicrophoneUsageDescription</key>
-  <string>Saykey listens while you hold the hotkey and turns your speech into text on this Mac.</string>
+  <string>Sayra listens while you hold the hotkey and turns your speech into text on this Mac.</string>
   <key>LSUIElement</key>
   <true/>
 </dict>

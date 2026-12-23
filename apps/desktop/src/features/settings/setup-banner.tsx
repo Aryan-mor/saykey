@@ -57,7 +57,7 @@ export const SetupBanner = ({
       }
     >
       {noLanguages
-        ? "Saykey needs to know which languages you speak."
+        ? "Sayra needs to know which languages you speak."
         : `${formatBytes(plan.downloadBytes)} to download, then everything runs offline.`}
     </Callout>
   );

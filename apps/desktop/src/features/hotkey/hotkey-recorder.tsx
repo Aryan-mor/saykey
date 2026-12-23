@@ -10,7 +10,7 @@ import { KeyCombo } from "@/shared/ui/kbd";
 import { bindingProblem } from "./binding-rules";
 import { DesktopShortcut } from "./desktop-shortcut";
 
-/** The keys Saykey sees right now, so a key that never arrives is easy to spot. */
+/** The keys Sayra sees right now, so a key that never arrives is easy to spot. */
 const HeldKeys = ({ held }: { held: HotkeyBinding | null }) => {
   const { os } = useApp().boot.system;
   const keys = held === null ? [] : bindingKeys(held, os);
@@ -104,7 +104,7 @@ const KeyRecorder = ({ className }: { className?: string }) => {
   );
 };
 
-/** Shows the hotkey big, and records a new one on request if Saykey is the one watching it. */
+/** Shows the hotkey big, and records a new one on request if Sayra is the one watching it. */
 export const HotkeyRecorder = ({ className }: { className?: string }) => {
   const { desktopShortcut } = useApp().boot.system;
   return desktopShortcut ? (

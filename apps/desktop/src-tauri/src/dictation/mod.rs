@@ -10,7 +10,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 
 use crossbeam_channel::Sender;
-use saykey_core::sync::lock;
+use sayra_core::sync::lock;
 
 /// Controls for the recording in progress, sent to its audio pump.
 #[derive(Clone, Debug, PartialEq, Eq)]

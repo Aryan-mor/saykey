@@ -8,9 +8,9 @@ import { Callout } from "@/shared/ui/callout";
 const HOW: Record<Os, string> = {
   windows: "",
   macos:
-    "macOS needs your OK before Saykey can notice the shortcut and type for you. Turn Saykey on in System Settings → Privacy & Security → Accessibility.",
+    "macOS needs your OK before Sayra can notice the shortcut and type for you. Turn Sayra on in System Settings → Privacy & Security → Accessibility.",
   linux:
-    "Your desktop needs your OK before Saykey can type for you. It calls this remote control or remote interaction. Until then, Saykey copies the text and you paste it.",
+    "Your desktop needs your OK before Sayra can type for you. It calls this remote control or remote interaction. Until then, Sayra copies the text and you paste it.",
 };
 
 /** Asks for the permission to type into other apps, where the system wants one and it is missing. */
@@ -21,7 +21,7 @@ export const TypingAccess = () => {
     return null;
   }
   return (
-    <Callout title="Let Saykey type into other apps">
+    <Callout title="Let Sayra type into other apps">
       <p>{HOW[os]}</p>
       <Button
         size="sm"

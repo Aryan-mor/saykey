@@ -8,4 +8,4 @@ openbox &
 wm=$!
 trap 'kill "$wm"' EXIT
 sleep 1
-cargo test -p saykey-platform --test x11 -- --ignored --test-threads=1
+cargo test -p sayra-platform --test x11 -- --ignored --test-threads=1

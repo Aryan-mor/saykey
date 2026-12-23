@@ -1,21 +1,21 @@
 [workspace]
 resolver = "3"
-members = ["crates/saykey-core", "crates/saykey-platform", "crates/saykey-cli", "apps/desktop/src-tauri"]
+members = ["crates/sayra-core", "crates/sayra-platform", "crates/sayra-cli", "apps/desktop/src-tauri"]
 exclude = ["vendor/tinyasr"]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 rust-version = "1.89"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/Aryan-mor/saykey"
+repository = "https://github.com/Aryan-mor/sayra"
 authors = ["Aryan"]
 publish = false
 
 [workspace.dependencies]
 tinyasr = { path = "vendor/tinyasr" }
-saykey-core = { path = "crates/saykey-core" }
-saykey-platform = { path = "crates/saykey-platform" }
+sayra-core = { path = "crates/sayra-core" }
+sayra-platform = { path = "crates/sayra-platform" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"

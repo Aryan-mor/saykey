@@ -18,7 +18,7 @@ import {
 import { startHudDemo } from "./hud-demo";
 import { mockSelect } from "./mock-plan";
 
-const STORAGE_KEY = "saykey.preview.settings";
+const STORAGE_KEY = "sayra.preview.settings";
 const DOWNLOAD_TICK_MS = 120;
 const DOWNLOAD_STEP = 0.07;
 
@@ -203,7 +203,7 @@ const startMicTest = () => {
   }, 50);
 };
 
-const PRACTICE_SAMPLE = "This is Saykey, typing what I say.";
+const PRACTICE_SAMPLE = "This is Sayra, typing what I say.";
 
 /** Ctrl+Shift+Space in the browser preview stands in for a dictation into the practice box. */
 window.addEventListener("keydown", (e) => {
@@ -234,10 +234,10 @@ const handlers: Handlers = {
     app: {
       version: "0.1.0",
       commit: "preview",
-      repository: "https://github.com/Aryan-mor/saykey",
-      dataDir: "%APPDATA%\\Saykey",
-      modelsDir: "%LOCALAPPDATA%\\Saykey\\models",
-      logsDir: "%LOCALAPPDATA%\\app.saykey.desktop\\logs",
+      repository: "https://github.com/Aryan-mor/sayra",
+      dataDir: "%APPDATA%\\Sayra",
+      modelsDir: "%LOCALAPPDATA%\\Sayra\\models",
+      logsDir: "%LOCALAPPDATA%\\app.sayra.desktop\\logs",
     },
     system: mockSystem(),
     limits: LIMITS_FIXTURE,
