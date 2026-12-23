@@ -35,34 +35,17 @@ jobs:
       fail-fast: false
       matrix:
         # The oldest Ubuntu runner, so the Linux build also runs on older distributions.
-        os: [windows-latest, ubuntu-22.04, macos-latest, macos-15-intel]
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@v7
-      - name: Linux libraries
-        if: runner.os == 'Linux'
-        run: ./scripts/linux-deps.sh
-      # The toolchain comes from rust-toolchain.toml.
-      - run: rustup show
-      - uses: Swatinem/rust-cache@v2
-      - run: cargo fmt --all -- --check
-      # tauri::generate_context! needs frontendDist to exist; it is a gitignored build output.
-      - run: mkdir -p apps/desktop/dist
-      - run: cargo clippy --workspace --no-deps --all-targets -- -D warnings
-      - run: cargo test --workspace
-      - name: Hotkey, clipboard and typing on a real X server
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get install -y --no-install-recommends openbox xclip xdotool xvfb zenity
-          xvfb-run -a ./scripts/test-x11.sh
-      - name: Hotkey, clipboard and typing on macOS
-        if: runner.os == 'macOS'
-        run: cargo test -p sayra-platform --test macos -- --ignored --test-threads=1 --nocapture
-      - name: Generated IPC types are committed
-        run: git diff --exit-code -- apps/desktop/src/shared/ipc/generated
+        os: [windows-latest, ubuntu-22.04, macos-15-intel]
+    uses: ./.github/workflows/rust.yml
+    with:
+      os: ${{ matrix.os }}
+
+  # Not in ci-ok: GitHub often has no Apple silicon runner free, which would block every merge.
+  # Look at its result yourself; the Intel Mac job still checks that Apple silicon builds.
+  rust-apple-silicon:
+    uses: ./.github/workflows/rust.yml
+    with:
+      os: macos-latest
 
   licenses:
     runs-on: ubuntu-latest
