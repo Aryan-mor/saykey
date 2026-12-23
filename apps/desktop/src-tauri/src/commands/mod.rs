@@ -10,6 +10,7 @@ pub mod audio;
 pub mod history;
 pub mod models;
 pub mod transcript;
+pub mod updates;
 
 use std::fmt::Display;
 use std::sync::Arc;

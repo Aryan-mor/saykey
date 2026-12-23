@@ -62,7 +62,11 @@ jobs:
       - run: cargo test --workspace --lib
       - run: pnpm --filter @apps/desktop build:web
       - run: pnpm notices
+      # Signs the files installed apps update from; they accept nothing signed with another key.
       - run: pnpm build --config src-tauri/tauri.release.conf.json ${{ matrix.args }}
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
       - name: Disk image (macOS)
         if: runner.os == 'macOS'
         run: ./scripts/bundle-macos-dmg.sh universal-apple-darwin
@@ -73,13 +77,17 @@ jobs:
           case "$RUNNER_OS" in
             Windows)
               cp target/release/bundle/nsis/*-setup.exe release/Sayra-windows-x64-setup.exe
+              cp target/release/bundle/nsis/*-setup.exe.sig release/Sayra-windows-x64-setup.exe.sig
               cp THIRD_PARTY_NOTICES.md release ;;
             Linux)
               cp target/release/bundle/appimage/*.AppImage release/Sayra-linux-x64.AppImage
+              cp target/release/bundle/appimage/*.AppImage.sig release/Sayra-linux-x64.AppImage.sig
               cp target/release/bundle/deb/*.deb release/Sayra-linux-x64.deb
               cp target/release/bundle/rpm/*.rpm release/Sayra-linux-x64.rpm ;;
             macOS)
-              cp target/universal-apple-darwin/release/bundle/dmg/*.dmg release/Sayra-macos-universal.dmg ;;
+              cp target/universal-apple-darwin/release/bundle/dmg/*.dmg release/Sayra-macos-universal.dmg
+              cp target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz release/Sayra-macos-universal.app.tar.gz
+              cp target/universal-apple-darwin/release/bundle/macos/*.app.tar.gz.sig release/Sayra-macos-universal.app.tar.gz.sig ;;
           esac
           ls -la release
       - name: Install, start and uninstall it (Windows)
@@ -121,6 +129,8 @@ jobs:
           pattern: release-*
           path: release
           merge-multiple: true
+      - name: Update manifest
+        run: node scripts/update-manifest.mjs release "$GITHUB_REF_NAME"
       - name: Checksums
         working-directory: release
         run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt

@@ -15,6 +15,7 @@ pub const PRACTICE_TEXT: &str = "practice://text";
 pub const SETTINGS_CHANGED: &str = "settings://changed";
 pub const APP_STATUS: &str = "app://status";
 pub const NAVIGATE: &str = "app://navigate";
+pub const UPDATE_STATUS: &str = "update://status";
 
 /// A HUD state; `ttl_ms`: the HUD hides itself after this long (final states only).
 #[derive(Clone, Debug, Serialize, TS)]

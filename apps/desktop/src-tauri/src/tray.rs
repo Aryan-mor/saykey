@@ -12,6 +12,7 @@ use tauri::{AppHandle, Manager, Wry};
 use crate::dictation::insert;
 use crate::events::AppStatus;
 use crate::state::AppState;
+use crate::updates::{self, UpdateStatus, Updates};
 use crate::windows::open_main;
 use crate::{commands, settings_sync};
 
@@ -104,6 +105,37 @@ fn microphone_menu(state: &AppState) -> tauri::Result<Submenu<Wry>> {
     Submenu::with_id_and_items(app, "microphone", "Microphone", true, &refs)
 }
 
+fn update_status(app: &AppHandle) -> UpdateStatus {
+    app.try_state::<Updates>().map(|u| u.status()).unwrap_or_default()
+}
+
+fn update_label(app: &AppHandle) -> String {
+    match update_status(app) {
+        UpdateStatus::Ready { version, .. } => format!("Restart to update to {version}"),
+        UpdateStatus::Available { version } => format!("Download Sayra {version}…"),
+        _ => "Check for updates…".into(),
+    }
+}
+
+/// The tray's update item: install what is ready, or show the About page while looking.
+fn on_updates(app: &AppHandle) {
+    let app = app.clone();
+    match update_status(&app) {
+        UpdateStatus::Ready { .. } => {
+            std::thread::spawn(move || {
+                if updates::install(&app).is_err() {
+                    open_main(&app, Some("settings/about"));
+                }
+            });
+        }
+        UpdateStatus::Available { .. } => commands::open_external(&app, RELEASES_URL),
+        _ => {
+            open_main(&app, Some("settings/about"));
+            tauri::async_runtime::spawn(updates::check(app));
+        }
+    }
+}
+
 fn build_menu(state: &AppState) -> tauri::Result<Menu<Wry>> {
     let app = &state.app;
     let has_last = lock(&state.last).is_some();
@@ -123,7 +155,7 @@ fn build_menu(state: &AppState) -> tauri::Result<Menu<Wry>> {
             &item(app, "history", "History…", true)?,
             &item(app, "settings", "Settings…", true)?,
             &check(app, "pause", "Pause hotkey", paused)?,
-            &item(app, "updates", "Check for updates…", true)?,
+            &item(app, "updates", &update_label(app), true)?,
             &sep()?,
             &item(app, "quit", "Quit Sayra", true)?,
         ],
@@ -158,7 +190,7 @@ fn on_menu(app: &AppHandle, event: &MenuEvent) {
             next.hotkey.paused = !next.hotkey.paused;
             let _ = settings_sync::apply(&state, next);
         }
-        "updates" => commands::open_external(app, RELEASES_URL),
+        "updates" => on_updates(app),
         "quit" => app.exit(0),
         _ => {}
     }
