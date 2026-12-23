@@ -100,14 +100,21 @@ impl WarmMic {
             }
             mic.rate()
         };
-        // Stop the idle drain before clearing leftover samples, so it cannot eat the first speech.
-        self.recording.store(true, Ordering::Relaxed);
+        // Claiming stops the idle drain before leftovers are cleared, so it cannot eat the first speech.
+        if !self.claim() {
+            return None;
+        }
         drain_samples(&stream);
         Some(Capture::Warm {
             stream,
             hub: Arc::clone(self),
             rate,
         })
+    }
+
+    /// Takes the warm stream for one recording; false while the previous one still records its tail.
+    fn claim(&self) -> bool {
+        !self.recording.swap(true, Ordering::Relaxed)
     }
 
     fn release(self: &Arc<Self>) {
@@ -250,4 +257,18 @@ fn spawn_drain(
 fn drain_samples(stream: &Mutex<MicStream>) {
     let mut junk = Vec::new();
     lock(stream).read(&mut junk);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::WarmMic;
+
+    #[test]
+    fn only_one_recording_at_a_time_owns_the_warm_stream() {
+        let mic = WarmMic::new();
+        assert!(mic.claim());
+        assert!(!mic.claim());
+        mic.release();
+        assert!(mic.claim());
+    }
 }
