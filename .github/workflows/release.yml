@@ -1,7 +1,8 @@
 name: Release
 
-# A tag such as v0.2.0 builds, tests and publishes a release for all three systems. A manual run does
-# the same without publishing, and leaves the installers as workflow artifacts.
+# A manual run builds and tests the installers for all three systems and keeps them as artifacts. A
+# tag such as v0.2.0 publishes them. For a fast release, run this by hand on the pull request, merge
+# it, then tag: the tag publishes what that run built if the source is the same, else it builds.
 on:
   push:
     tags: ["v*"]
@@ -14,7 +15,29 @@ concurrency:
   group: release-${{ github.ref }}
 
 jobs:
+  find:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      run: ${{ steps.find.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag matches the version in Cargo.toml
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - name: Look for a tested build of this source
+        id: find
+        run: |
+          run=$(node scripts/find-tested-build.mjs "$GITHUB_REPOSITORY" "$(git rev-parse 'HEAD^{tree}')")
+          echo "run=$run" | tee -a "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build:
+    needs: find
+    if: ${{ !cancelled() && needs.find.result != 'failure' && !needs.find.outputs.run }}
     strategy:
       fail-fast: false
       matrix:
@@ -37,9 +60,6 @@ jobs:
       SHOTS: ${{ github.workspace }}/shots
     steps:
       - uses: actions/checkout@v7
-      - name: The tag matches the version in Cargo.toml
-        if: github.ref_type == 'tag'
-        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
       - name: Linux libraries
         if: runner.os == 'Linux'
         run: |
@@ -53,7 +73,10 @@ jobs:
       - name: Both Mac architectures
         if: runner.os == 'macOS'
         run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      # A tag's cache cannot be used by any later run and would push out useful ones.
       - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref_type != 'tag' }}
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-about@0.9.3
@@ -115,10 +138,13 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.ref_type == 'tag'
-    needs: build
+    if: >-
+      ${{ !cancelled() && github.ref_type == 'tag' && needs.find.result == 'success' &&
+      (needs.build.result == 'success' || needs.find.outputs.run) }}
+    needs: [find, build]
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
       id-token: write
       attestations: write
@@ -129,12 +155,15 @@ jobs:
           pattern: release-*
           path: release
           merge-multiple: true
+          run-id: ${{ needs.find.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Update manifest
         run: node scripts/update-manifest.mjs release "$GITHUB_REF_NAME"
       - name: Checksums
         working-directory: release
         run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
-      # Proves the files were built here, from this commit: gh attestation verify <file> -R Aryan-mor/sayra
+      # Proves the files were built by this workflow, from this source:
+      # gh attestation verify <file> -R Aryan-mor/sayra
       - uses: actions/attest-build-provenance@v4
         with:
           subject-path: release/Sayra-*
