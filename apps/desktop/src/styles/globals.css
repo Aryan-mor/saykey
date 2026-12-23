@@ -43,6 +43,9 @@
 }
 
 :root {
+  --title-bar-height: 2.75rem;
+  /* Room that title bars leave for the window buttons; none where the system draws them. */
+  --window-controls-width: 0rem;
   --radius: 0.75rem;
   --background: #fffdfa;
   --foreground: #2b2723;
@@ -142,6 +145,10 @@
   ::-webkit-scrollbar-thumb:hover {
     background-color: color-mix(in oklch, var(--foreground) 30%, transparent);
   }
+}
+
+:root:has([data-window-chrome="controls"]) {
+  --window-controls-width: 8.625rem;
 }
 
 /* The HUD window is transparent: only the pill is painted. */

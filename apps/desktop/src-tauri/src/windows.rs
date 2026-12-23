@@ -45,6 +45,8 @@ pub fn open_main(app: &AppHandle, route: Option<&str>) {
         .title("Sayra")
         .inner_size(980.0, 700.0)
         .min_inner_size(820.0, 580.0)
+        // On Windows the UI draws the title bar itself (`window-controls.tsx`).
+        .decorations(!cfg!(windows))
         .center()
         .visible(true)
         .build();
