@@ -29,7 +29,8 @@ tauri-plugin-autostart = "2.7"
 tauri-plugin-log = "2.10"
 tauri-plugin-opener = "2.7"
 ts-rs = "12"
-tauri-plugin-updater = "2"
+# No `zip` feature: no update is a .zip, and the zip version it needs has known vulnerabilities.
+tauri-plugin-updater = { version = "2", default-features = false, features = ["rustls-tls", "system-proxy"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gtk = "0.19"
