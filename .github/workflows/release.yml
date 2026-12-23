@@ -1,8 +1,7 @@
 name: Release
 
-# A manual run builds and tests the installers for all three systems and keeps them as artifacts. A
-# tag such as v0.2.0 publishes them. For a fast release, run this by hand on the pull request, merge
-# it, then tag: the tag publishes what that run built if the source is the same, else it builds.
+# A manual run builds and tests the installers; a tag such as v0.2.0 publishes those of a run with the
+# same source, or builds them. So for a fast release, run this on the pull request before merging.
 on:
   push:
     tags: ["v*"]
@@ -137,17 +136,34 @@ jobs:
           path: release
           if-no-files-found: error
 
+  # In the run that built the files, and apart from the build, whose dependencies must not sign.
+  attest:
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          path: release
+          merge-multiple: true
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: release/Sayra-*
+
   publish:
     if: >-
       ${{ !cancelled() && github.ref_type == 'tag' && needs.find.result == 'success' &&
-      (needs.build.result == 'success' || needs.find.outputs.run) }}
-    needs: [find, build]
+      (needs.attest.result == 'success' || needs.find.outputs.run) }}
+    needs: [find, attest]
     runs-on: ubuntu-latest
     permissions:
       actions: read
+      attestations: read
       contents: write
-      id-token: write
-      attestations: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -157,16 +173,19 @@ jobs:
           merge-multiple: true
           run-id: ${{ needs.find.outputs.run || github.run_id }}
           github-token: ${{ github.token }}
+      - name: The files come from this workflow
+        run: |
+          for file in release/Sayra-*; do
+            gh attestation verify "$file" -R "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Update manifest
         run: node scripts/update-manifest.mjs release "$GITHUB_REF_NAME"
       - name: Checksums
         working-directory: release
         run: sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
-      # Proves the files were built by this workflow, from this source:
-      # gh attestation verify <file> -R Aryan-mor/sayra
-      - uses: actions/attest-build-provenance@v4
-        with:
-          subject-path: release/Sayra-*
       - run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "Sayra $GITHUB_REF_NAME" --notes-file .github/release-notes.md --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
