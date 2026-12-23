@@ -4,4 +4,8 @@ export type MicrophoneSettings = {
 /**
  * `None`: the system default input device.
  */
-deviceId: string | null, keepWarm: boolean, };
+deviceId: string | null, 
+/**
+ * Keep the capture stream open so dictation starts immediately. Off by default.
+ */
+keepWarm: boolean, };

@@ -7,13 +7,14 @@ use std::time::{Duration, Instant};
 
 use crossbeam_channel::{Receiver, Sender, TryRecvError};
 use sayra_core::audio::TARGET_RATE;
-use sayra_core::audio::capture::{self, MicStream};
+use sayra_core::audio::capture;
 use sayra_core::audio::levels::LevelMeter;
 use sayra_core::audio::resample::Resampler;
 use sayra_core::dictation::controller::AudioInput;
 use sayra_core::settings::limits;
 use sayra_core::sync::lock;
 
+use super::warm_mic::Capture;
 use super::{Control, JobFlags};
 use crate::state::AppState;
 
@@ -21,7 +22,7 @@ const POLL: Duration = Duration::from_millis(10);
 const LEVELS_EVERY: Duration = Duration::from_millis(33);
 
 struct Pump {
-    mic: MicStream,
+    mic: Capture,
     resampler: Resampler,
     meter: LevelMeter,
     raw: Vec<f32>,
@@ -73,7 +74,7 @@ fn run(
     audio: &Sender<AudioInput>,
     flags: &JobFlags,
 ) {
-    let mic = match MicStream::open(device) {
+    let mic = match state.warm_mic.acquire(device) {
         Ok(m) => m,
         Err(e) => {
             log::error!("{e}");
@@ -91,8 +92,12 @@ fn run(
         last_levels: Instant::now(),
     };
     let mut tail_until: Option<Instant> = None;
+    let mut wait = false;
     loop {
-        std::thread::sleep(POLL);
+        if wait {
+            std::thread::sleep(POLL);
+        }
+        wait = true;
         let samples = pump.read();
         pump.levels(state);
         if !samples.is_empty() && audio.send(AudioInput::Samples(samples)).is_err() {

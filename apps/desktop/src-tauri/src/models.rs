@@ -69,6 +69,7 @@ pub fn warm_up(state: &Arc<AppState>) {
     let packs = state.plan().packs;
     state.residency.retain(&packs);
     state.residency.preload(&packs);
+    crate::dictation::warm_mic::sync(state);
 }
 
 /// Warms up on a background thread.

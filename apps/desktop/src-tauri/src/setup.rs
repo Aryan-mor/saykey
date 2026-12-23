@@ -80,6 +80,7 @@ fn build_state(app: &App) -> Arc<AppState> {
         residency,
         recorder: Arc::default(),
         dictation: Dictation::new(),
+        warm_mic: crate::dictation::warm_mic::WarmMic::new(),
         hud,
         last: Mutex::default(),
         langs: Mutex::new(LangMemory::default()),
@@ -151,6 +152,7 @@ pub fn run(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
         models::install(&state);
     } else {
         models::warm_up_later(&state);
+        crate::dictation::warm_mic::sync_later(&state);
     }
     state.refresh_status();
     tray::refresh(&state);

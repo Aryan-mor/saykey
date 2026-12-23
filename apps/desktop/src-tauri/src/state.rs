@@ -20,6 +20,7 @@ use tauri::{AppHandle, Emitter};
 use crate::audio_test::MicTest;
 use crate::dictation::Dictation;
 use crate::dictation::hud::Hud;
+use crate::dictation::warm_mic::WarmMic;
 use crate::events::{APP_STATUS, AppStatus};
 use crate::paths::Paths;
 
@@ -51,6 +52,7 @@ pub struct AppState {
     pub machine: Arc<Mutex<HotkeyMachine>>,
     pub recorder: Arc<Mutex<Option<ChordRecorder>>>,
     pub dictation: Dictation,
+    pub warm_mic: Arc<WarmMic>,
     pub hud: Hud,
     pub last: Mutex<Option<LastTranscript>>,
     pub langs: Mutex<LangMemory>,
