@@ -3,6 +3,7 @@ import type { Route, SettingsPage } from "@/app/routes";
 import { DictionaryPage } from "@/features/dictionary/dictionary-page";
 import { HistoryPage } from "@/features/history/history-page";
 import { HotkeyPage } from "@/features/hotkey/hotkey-page";
+import { TypingAccess } from "@/features/input-access/typing-access";
 import { LanguagesPage } from "@/features/languages/languages-page";
 import { MicrophonePage } from "@/features/microphone/microphone-page";
 import { useApp } from "@/shared/state/app-store";
@@ -60,6 +61,7 @@ export const SettingsLayout = ({
         <main ref={scroller} className="flex-1 overflow-y-auto">
           <div className="mx-auto flex max-w-3xl flex-col gap-7 px-8 py-7">
             <SetupBanner page={page} navigate={navigate} />
+            {page === "hotkey" ? null : <TypingAccess />}
             {saveError === null ? null : (
               <Callout tone="danger" title="Settings were not saved">
                 {saveError}
