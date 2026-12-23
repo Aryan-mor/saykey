@@ -52,6 +52,7 @@ pub fn apply(state: &Arc<AppState>, next: Settings) -> Result<Settings, String> 
         set_autostart(state, next.general.start_with_windows);
     }
     state.hud.set_top(next.general.hud_position == HudPosition::Top);
+    crate::dictation::warm_mic::sync_later(state);
     if prev.history.retention != next.history.retention {
         purge_history(state);
     }

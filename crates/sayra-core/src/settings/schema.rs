@@ -145,6 +145,7 @@ impl Default for HotkeySettings {
 pub struct MicrophoneSettings {
     /// `None`: the system default input device.
     pub device_id: Option<String>,
+    /// Keep the capture stream open so dictation starts immediately. Off by default.
     pub keep_warm: bool,
 }
 

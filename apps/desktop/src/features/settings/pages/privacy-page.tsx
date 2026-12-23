@@ -12,6 +12,7 @@ import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SettingRow, SettingsSection } from "@/shared/ui/settings-section";
+import { Switch } from "@/shared/ui/switch";
 
 const Pledge = ({
   icon,
@@ -48,7 +49,7 @@ const Path = ({ label, path, onOpen }: { label: string; path: string; onOpen?: (
 
 /** What stays on this computer, and where. */
 export const PrivacyPage = () => {
-  const { boot } = useApp();
+  const { boot, settings, patch } = useApp();
   const source = boot.catalog.source;
   return (
     <>
@@ -60,14 +61,29 @@ export const PrivacyPage = () => {
         <Pledge icon={<EyeOffIcon />} title="No accounts, no telemetry">
           Sayra does not collect usage data or crash reports.
         </Pledge>
-        <Pledge icon={<DownloadIcon />} title="Network only for models">
+        <Pledge icon={<DownloadIcon />} title="Network only for models and updates">
           Model files come from {source.repo} on Hugging Face, pinned to one revision and checked by
-          SHA-256.
+          SHA-256. Updates come from GitHub and are checked by signature.
         </Pledge>
         <Pledge icon={<HardDriveIcon />} title="Your history is yours">
           Transcripts are kept in a local file for as long as you choose, or not at all.
         </Pledge>
       </Card>
+      <SettingsSection title="Updates">
+        <SettingRow
+          label="Update automatically"
+          description="Ask GitHub for a new version from time to time and install it."
+          htmlFor="update-checks"
+        >
+          <Switch
+            id="update-checks"
+            checked={settings.privacy.updateChecks}
+            onCheckedChange={(updateChecks) => {
+              patch("privacy", { updateChecks });
+            }}
+          />
+        </SettingRow>
+      </SettingsSection>
       <SettingsSection title="Where your data lives">
         <Path label="Settings and history" path={boot.app.dataDir} />
         <Path

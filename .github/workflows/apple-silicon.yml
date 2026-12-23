@@ -1,0 +1,21 @@
+name: Apple silicon
+
+# Apart from ci.yml: GitHub often has no Apple silicon runner free and then drops the job, which
+# would mark a good commit as failed. Run it by hand after changing macOS code.
+on:
+  schedule:
+    - cron: "17 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-silicon-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    uses: ./.github/workflows/rust.yml
+    with:
+      os: macos-latest

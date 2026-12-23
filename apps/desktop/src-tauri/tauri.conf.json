@@ -16,6 +16,13 @@
       "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
     }
   },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkyRjkzRkIzMDM4QUQ1QTIKUldTaTFZb0Rzei81a29kaWdxd2MwK3ZwSUVpYlJYRDZJUWNUaU5yTUhkTk91ZkhhRTNMb2VWM1IK",
+      "endpoints": ["https://github.com/Aryan-mor/sayra/releases/latest/download/latest.json"],
+      "windows": { "installMode": "quiet" }
+    }
+  },
   "bundle": {
     "active": true,
     "targets": ["nsis"],

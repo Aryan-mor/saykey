@@ -23,6 +23,7 @@ use crate::dictation::{Dictation, engine};
 use crate::events::AppStatus;
 use crate::paths::Paths;
 use crate::state::{AppState, LangMemory};
+use crate::updates::{self, Updates};
 use crate::windows::{create_hud, open_main};
 use crate::{hotkey, models, settings_sync, tray};
 
@@ -80,6 +81,7 @@ fn build_state(app: &App) -> Arc<AppState> {
         residency,
         recorder: Arc::default(),
         dictation: Dictation::new(),
+        warm_mic: crate::dictation::warm_mic::WarmMic::new(),
         hud,
         last: Mutex::default(),
         langs: Mutex::new(LangMemory::default()),
@@ -132,6 +134,7 @@ pub fn run(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     let state = build_state(app);
     permission::init(&state.paths.data);
     app.manage(Arc::clone(&state));
+    app.manage(Updates::default());
     state.hud.attach(create_hud(app.handle())?);
     tray::create(&state)?;
     let (jobs_tx, jobs_rx) = engine::channel();
@@ -146,18 +149,21 @@ pub fn run(app: &mut App) -> Result<(), Box<dyn std::error::Error>> {
     settings_sync::purge_history(&state);
     spawn_device_scan(&state);
     spawn_idle_unloader(&state);
+    updates::spawn(&state);
     let settings = state.settings();
     if settings.onboarding_done && !state.models_ready() {
         models::install(&state);
     } else {
         models::warm_up_later(&state);
+        crate::dictation::warm_mic::sync_later(&state);
     }
     state.refresh_status();
     tray::refresh(&state);
     let started_hidden = std::env::args().any(|a| a == HIDDEN_ARG);
+    let updated_quietly = updates::take_quiet_relaunch(&state);
     if !settings.onboarding_done {
         open_main(app.handle(), Some("onboarding"));
-    } else if !(started_hidden && settings.general.launch_hidden) {
+    } else if !(updated_quietly || started_hidden && settings.general.launch_hidden) {
         open_main(app.handle(), None);
     }
     Ok(())

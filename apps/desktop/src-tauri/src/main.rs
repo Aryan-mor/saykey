@@ -13,12 +13,13 @@ mod settings_sync;
 mod setup;
 mod state;
 mod tray;
+mod updates;
 mod windows;
 
 use tauri::{DeviceEventFilter, RunEvent};
 use tauri_plugin_autostart::MacosLauncher;
 
-use crate::commands::{app, audio, history, models as model_cmds, transcript};
+use crate::commands::{app, audio, history, models as model_cmds, transcript, updates as update_cmds};
 
 /// Wayland lets no app place a window or keep it on top, so the HUD needs `XWayland` where it exists.
 #[cfg(target_os = "linux")]
@@ -47,6 +48,7 @@ fn main() {
         ))
         .plugin(log)
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             app::get_bootstrap,
             app::save_settings,
@@ -76,6 +78,9 @@ fn main() {
             history::history_clear,
             transcript::copy_last,
             transcript::last_transcript,
+            update_cmds::update_status,
+            update_cmds::check_for_updates,
+            update_cmds::install_update,
         ])
         .setup(|app| setup::run(app))
         .build(tauri::generate_context!());

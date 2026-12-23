@@ -14,6 +14,7 @@ const listeners: Listeners = {
   "models://status": new Set(),
   "practice://text": new Set(),
   "settings://changed": new Set(),
+  "update://status": new Set(),
 };
 
 /** Delivers a mock event to its subscribers. */

@@ -5,6 +5,7 @@ pub mod hud;
 pub mod hud_surface;
 pub mod insert;
 pub mod pump;
+pub mod warm_mic;
 
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};

@@ -222,6 +222,10 @@ type Handlers = {
 
 const handlers: Handlers = {
   cancelInstall: () => null,
+  checkForUpdates: () => {
+    emit("update://status", { kind: "upToDate" });
+    return null;
+  },
   computePlan: ({ langs, preferQuality }) => mockSelect(CATALOG_FIXTURE, langs, preferQuality),
   copyLast: () => state.last !== null,
   cycleLanguage: () => null,
@@ -269,6 +273,7 @@ const handlers: Handlers = {
     void install();
     return null;
   },
+  installUpdate: () => null,
   lastTranscript: () => state.last,
   listMicrophones: () => [
     { id: "mic-array", name: "Microphone Array (Realtek Audio)", isDefault: true },
@@ -315,6 +320,7 @@ const handlers: Handlers = {
     state.practice = active;
     return null;
   },
+  updateStatus: () => ({ kind: "idle" }),
   verifyModels: () => [],
 };
 

@@ -1,6 +1,6 @@
 name: Rust
 
-# The Rust checks on one system; called by ci.yml.
+# The Rust checks on one system; called by ci.yml and apple-silicon.yml.
 on:
   workflow_call:
     inputs:

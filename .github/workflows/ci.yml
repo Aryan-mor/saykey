@@ -35,17 +35,11 @@ jobs:
       fail-fast: false
       matrix:
         # The oldest Ubuntu runner, so the Linux build also runs on older distributions.
+        # Apple silicon runs in apple-silicon.yml; the Intel Mac job checks that it builds.
         os: [windows-latest, ubuntu-22.04, macos-15-intel]
     uses: ./.github/workflows/rust.yml
     with:
       os: ${{ matrix.os }}
-
-  # Not in ci-ok: GitHub often has no Apple silicon runner free, which would block every merge.
-  # Look at its result yourself; the Intel Mac job still checks that Apple silicon builds.
-  rust-apple-silicon:
-    uses: ./.github/workflows/rust.yml
-    with:
-      os: macos-latest
 
   licenses:
     runs-on: ubuntu-latest

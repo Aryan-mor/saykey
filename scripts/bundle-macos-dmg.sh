@@ -6,7 +6,8 @@ set -euo pipefail
 
 for attempt in 1 2 3 4 5; do
   if pnpm --filter @apps/desktop tauri bundle --bundles dmg \
-    --config src-tauri/tauri.release.conf.json --target "$1"; then
+    --config src-tauri/tauri.release.conf.json \
+    --config '{"bundle":{"createUpdaterArtifacts":false}}' --target "$1"; then
     exit 0
   fi
   echo "Attempt $attempt failed; trying again" >&2

@@ -66,7 +66,7 @@ Each [release](https://github.com/Aryan-mor/sayra/releases) has checksums and a 
 ## What it does
 
 - **Push to talk anywhere.** Hold the shortcut and speak, release to insert. Tap it for hands-free mode. `Esc` cancels.
-- **Runs offline.** Speech recognition runs on the CPU with [TinyASR](vendor/tinyasr) models stored on your machine. After the one-time model download, nothing leaves your computer.
+- **Runs offline.** Speech recognition runs on the CPU with [TinyASR](vendor/tinyasr) models stored on your machine. After the one-time model download, your voice and text never leave your computer. The only other network use is asking GitHub for app updates, which you can turn off under Privacy.
 - **73 languages with automatic detection.** Choose the ones you speak; Sayra detects which one you are speaking and uses the right model. See the [full list](#languages).
 - **Stays out of your way.** A small HUD pill shows a live waveform and a streaming preview without taking focus from the app you are typing in.
 - **Clean text.** Post-processing removes filler words, applies your dictionary and adds punctuation. Persian also gets its own letters, half-spaces and punctuation marks.
@@ -127,7 +127,7 @@ Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBU
 
 1. **Three systems, tried by people:** fix what testers find on Windows, macOS, X11 and Wayland.
 2. **Quality:** recognition measured with real recordings in more languages, optional grammar fix.
-3. **v1.0:** signed installers, auto-update, and packages for winget, Scoop, Homebrew and Flathub.
+3. **v1.0:** signed installers, and packages for winget, Scoop, Homebrew and Flathub.
 
 See [PLAN.md](PLAN.md) for the full plan.
 

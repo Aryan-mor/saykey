@@ -1,4 +1,5 @@
 import { ExternalLinkIcon } from "lucide-react";
+import { UpdateAction } from "@/features/updates/update-action";
 import { call } from "@/shared/ipc/transport";
 import { useApp } from "@/shared/state/app-store";
 import { Button } from "@/shared/ui/button";
@@ -34,14 +35,7 @@ export const AboutPage = () => {
             Version {app.version} · {app.commit}
           </p>
         </div>
-        <Button
-          variant="outline"
-          onClick={() => {
-            open(`${app.repository}/releases`);
-          }}
-        >
-          Check for updates <ExternalLinkIcon />
-        </Button>
+        <UpdateAction />
       </Card>
       <SettingsSection title="Project">
         <SettingRow

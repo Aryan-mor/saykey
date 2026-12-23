@@ -4,6 +4,7 @@ import { useApp } from "@/shared/state/app-store";
 import { Callout } from "@/shared/ui/callout";
 import { PageHeader } from "@/shared/ui/page-header";
 import { SettingRow, SettingsSection } from "@/shared/ui/settings-section";
+import { Switch } from "@/shared/ui/switch";
 import { LevelMeter } from "./level-meter";
 import { MicPicker } from "./mic-picker";
 import { useMicTest } from "./use-mic-test";
@@ -44,18 +45,34 @@ export const MicCheck = () => {
   return <DeviceCheck key={deviceId ?? "default"} deviceId={deviceId} />;
 };
 
-/** Input device and a live test. */
-export const MicrophonePage = () => (
-  <>
-    <PageHeader title="Microphone" description="Sayra listens only while you hold the hotkey." />
-    <SettingsSection title="Input">
-      <SettingRow label="Microphone">
-        <MicPicker />
-      </SettingRow>
-      <div className="px-4 py-4">
-        <MicCheck />
-      </div>
-    </SettingsSection>
-    <Callout>A headset or a close microphone gives the best accuracy in noisy rooms.</Callout>
-  </>
-);
+/** Input device, a live test, and whether the microphone stays ready. */
+export const MicrophonePage = () => {
+  const { settings, patch } = useApp();
+  return (
+    <>
+      <PageHeader title="Microphone" description="Sayra listens only while you hold the hotkey." />
+      <SettingsSection title="Input">
+        <SettingRow label="Microphone">
+          <MicPicker />
+        </SettingRow>
+        <div className="px-4 py-4">
+          <MicCheck />
+        </div>
+        <SettingRow
+          label="Keep microphone ready"
+          description="Opening the microphone after the hotkey can delay listening by about a second. Turn this on to keep it ready so dictation starts immediately. Speech is still recognized only while you dictate."
+          htmlFor="keep-warm"
+        >
+          <Switch
+            id="keep-warm"
+            checked={settings.microphone.keepWarm}
+            onCheckedChange={(keepWarm) => {
+              patch("microphone", { keepWarm });
+            }}
+          />
+        </SettingRow>
+      </SettingsSection>
+      <Callout>A headset or a close microphone gives the best accuracy in noisy rooms.</Callout>
+    </>
+  );
+};

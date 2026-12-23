@@ -15,4 +15,6 @@
 3. On macOS and on Wayland, allow Sayra to type for you when it asks. After an update, macOS may ask again.
 4. Hold the shortcut in any app, speak, and let go.
 
+Sayra updates itself from now on: on Windows and the Linux AppImage in the background, on macOS when you click **Restart and update**. The `.deb` and `.rpm` installs tell you when a new version is out. Turn this off under Settings → Privacy. Version 0.3.0 and older have no updater, so install this one by hand.
+
 To check that a file was built by this repository's workflow: `gh attestation verify <file> -R Aryan-mor/sayra`.

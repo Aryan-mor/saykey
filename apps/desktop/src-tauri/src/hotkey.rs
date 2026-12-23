@@ -4,6 +4,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crossbeam_channel::{Receiver, Sender, bounded, unbounded};
+use sayra_core::catalog::manifest::Catalog;
 use sayra_core::dictation::hud::HudEvent;
 use sayra_core::hotkey::machine::{Action, HotkeyMachine};
 use sayra_core::hotkey::mouse::{Button, Replay};
@@ -249,6 +250,13 @@ fn start(state: &Arc<AppState>, jobs: &Sender<Job>) {
     let id = state.dictation.begin(control_tx, exe);
     log::info!("dictation started");
     state.hud.show();
+    state.hud.emit(HudEvent::Listening {
+        rtl: pinned
+            .as_deref()
+            .is_some_and(|lang| Catalog::embedded().is_rtl(lang)),
+        lang: pinned.clone(),
+        pinned: pinned.is_some(),
+    });
     let device = settings.microphone.device_id;
     pump::spawn(
         Arc::clone(state),
