@@ -1,10 +1,11 @@
 import { Onboarding } from "@/features/onboarding/onboarding";
 import { SettingsLayout } from "@/features/settings/settings-layout";
+import { WindowControls } from "@/features/window/window-controls";
 import { AppProvider } from "@/shared/state/app-store";
 import { TooltipProvider } from "@/shared/ui/tooltip";
 import { useRoute } from "./use-route";
 
-const Loading = () => <div className="grid h-full place-items-center" aria-busy />;
+const Loading = () => <div className="h-full" data-tauri-drag-region aria-busy />;
 
 const Screens = () => {
   const [route, navigate] = useRoute();
@@ -16,9 +17,12 @@ const Screens = () => {
 
 /** The settings and onboarding window. */
 export const App = () => (
-  <AppProvider fallback={<Loading />}>
-    <TooltipProvider>
-      <Screens />
-    </TooltipProvider>
-  </AppProvider>
+  <>
+    <AppProvider fallback={<Loading />}>
+      <TooltipProvider>
+        <Screens />
+      </TooltipProvider>
+    </AppProvider>
+    <WindowControls />
+  </>
 );

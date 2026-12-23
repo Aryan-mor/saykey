@@ -69,7 +69,7 @@ export const Sidebar = ({
       collapsed ? "w-15" : "w-58",
     )}
   >
-    <div className="flex h-18 items-center gap-2.5 px-3">
+    <div data-tauri-drag-region="deep" className="flex h-18 items-center gap-2.5 px-3">
       <Logo className="size-9" />
       {collapsed ? null : (
         <div className="flex flex-col items-start gap-1">

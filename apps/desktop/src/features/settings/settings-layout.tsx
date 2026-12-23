@@ -50,7 +50,7 @@ export const SettingsLayout = ({
   return (
     <div className="flex h-full bg-sidebar">
       <Sidebar page={page} collapsed={collapsed} navigate={navigate} />
-      <div className="my-2 me-2 flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-background shadow-sm">
+      <div className="flex min-w-0 flex-1 flex-col">
         <TopBar
           page={page}
           collapsed={collapsed}
@@ -58,7 +58,10 @@ export const SettingsLayout = ({
             setCollapsed((c) => !c);
           }}
         />
-        <main ref={scroller} className="flex-1 overflow-y-auto">
+        <main
+          ref={scroller}
+          className="me-2 mb-2 flex-1 overflow-y-auto rounded-2xl border bg-background shadow-sm"
+        >
           <div className="mx-auto flex max-w-3xl flex-col gap-7 px-8 py-7">
             <SetupBanner page={page} navigate={navigate} />
             {page === "hotkey" ? null : <TypingAccess />}

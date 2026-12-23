@@ -18,7 +18,7 @@ const ThemeToggle = () => {
   );
 };
 
-/** Sidebar toggle, where you are, and the theme switch. */
+/** The window's title bar: sidebar toggle, where you are, and the theme switch. */
 export const TopBar = ({
   page,
   collapsed,
@@ -30,7 +30,10 @@ export const TopBar = ({
 }) => {
   const trail = pageTrail(page);
   return (
-    <div className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
+    <div
+      data-tauri-drag-region="deep"
+      className="flex h-(--title-bar-height) shrink-0 items-center gap-2 pe-[calc(var(--window-controls-width)+0.5rem)]"
+    >
       <Button
         size="icon"
         variant="ghost"
