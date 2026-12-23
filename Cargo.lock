@@ -3556,7 +3556,7 @@ dependencies = [
 
 [[package]]
 name = "sayra"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "crossbeam-channel",
  "gtk",
@@ -3577,7 +3577,7 @@ dependencies = [
 
 [[package]]
 name = "sayra-cli"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "crossbeam-channel",
  "hound",
@@ -3587,7 +3587,7 @@ dependencies = [
 
 [[package]]
 name = "sayra-core"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "cpal",
  "crossbeam-channel",
@@ -3610,7 +3610,7 @@ dependencies = [
 
 [[package]]
 name = "sayra-platform"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "arboard",
  "ashpd",
