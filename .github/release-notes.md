@@ -1,4 +1,4 @@
-**New on Windows:** the window no longer has a separate Windows title bar. The buttons to minimize, maximize and close are part of Sayra and follow its light or dark theme. Version 0.4.0 updates to this one by itself.
+**Less memory on Windows:** while the dictation bar is hidden, Sayra now keeps less of it in RAM. The updater also no longer depends on a package with a known vulnerability. Version 0.4.0 and later update to this one by themselves.
 
 **Saykey is now Sayra.** If you have Saykey installed, quit it and uninstall it first, then install Sayra: the two would otherwise both answer your shortcut. Sayra takes over your settings, history and downloaded models. macOS and Wayland ask for permission to type again.
 

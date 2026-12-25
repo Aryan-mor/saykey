@@ -14,3 +14,7 @@ Notepad stayed the foreground window.
 
 **Consequences:** the ✕ button still receives clicks without activation. The HUD hides itself
 after each final state (`ttl_ms`), and the Rust side hides the window too.
+
+On Windows the hidden HUD's web view is set to WebView2's low memory level, and back to normal
+before it is shown. Its scripts keep running. In a debug build this took WebView2's private
+working set from about 71 MB to 17–36 MB; committed memory did not change.
