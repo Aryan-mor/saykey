@@ -23,10 +23,23 @@ impl HudSurface {
     }
 
     fn prepare(&self) -> Result<(), PlatformError> {
+        self.set_low_memory(true);
         hud_window::make_hud(self.raw())
     }
 
+    fn set_low_memory(&self, low: bool) {
+        let queued = self.window.with_webview(move |webview| {
+            if let Err(e) = hud_window::set_low_memory(&webview.controller(), low) {
+                log::warn!("the HUD's memory level was not changed: {e}");
+            }
+        });
+        if let Err(e) = queued {
+            log::warn!("the HUD's memory level was not changed: {e}");
+        }
+    }
+
     pub fn show(&self, top: bool) {
+        self.set_low_memory(false);
         if let Err(e) = hud_window::show(self.raw(), top, MARGIN_PX) {
             log::warn!("showing the HUD failed: {e}");
         }
@@ -34,6 +47,7 @@ impl HudSurface {
 
     pub fn hide(&self) {
         hud_window::hide(self.raw());
+        self.set_low_memory(true);
     }
 }
 

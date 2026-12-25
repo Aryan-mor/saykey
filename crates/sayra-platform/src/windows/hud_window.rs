@@ -1,5 +1,9 @@
 //! Makes a window a HUD: on top, out of the taskbar and Alt+Tab, and never activated, even when clicked.
 
+use webview2_com::Microsoft::Web::WebView2::Win32::{
+    COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW, COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL,
+    ICoreWebView2_19, ICoreWebView2Controller,
+};
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
 use windows::Win32::UI::WindowsAndMessaging::{
@@ -7,6 +11,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
     SWP_NOSIZE, SWP_SHOWWINDOW, SetWindowLongPtrW, SetWindowPos, ShowWindow, WM_MOUSEACTIVATE,
     WS_EX_APPWINDOW, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
 };
+use windows::core::Interface as _;
 
 use super::{focus, hwnd};
 use crate::types::PlatformError;
@@ -71,4 +76,20 @@ pub fn show(raw: isize, top: bool, margin: i32) -> Result<(), PlatformError> {
 
 pub fn hide(raw: isize) {
     let _ = unsafe { ShowWindow(hwnd(raw), SW_HIDE) };
+}
+
+/// Asks the HUD's web view to give memory back while it is hidden; its scripts keep running.
+pub fn set_low_memory(controller: &ICoreWebView2Controller, low: bool) -> Result<(), PlatformError> {
+    let level = if low {
+        COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW
+    } else {
+        COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL
+    };
+    unsafe {
+        controller
+            .CoreWebView2()
+            .and_then(|view| view.cast::<ICoreWebView2_19>())
+            .and_then(|view| view.SetMemoryUsageTargetLevel(level))
+    }
+    .map_err(|e| super::os_err(&e))
 }

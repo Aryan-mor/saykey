@@ -3604,6 +3604,7 @@ dependencies = [
  "objc2-foundation",
  "thiserror 2.0.21",
  "tokio",
+ "webview2-com",
  "windows",
  "x11rb 0.14.0",
 ]
